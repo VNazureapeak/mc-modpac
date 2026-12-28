@@ -3,206 +3,163 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Phép Thuật &amp; Sách Phép (Cầm Tay Chỉ Việc A→Z) | ConDanMC RPG</title>
-  <style>
-    :root { --bg:#0a0d16; --card:#161c2e; --card2:#1c243a; --border:#2a3450; --text:#eef2fa; --muted:#98a4be; --gold:#f5b942; --cyan:#38bdf8; --green:#4ade80; --violet:#a78bfa; --red:#f87171; }
-    * { box-sizing:border-box; }
-    body { margin:0; background:var(--bg); color:var(--text); font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; line-height:1.65; background-image:radial-gradient(ellipse 75% 40% at 50% -10%,rgba(167,139,250,.15),transparent); }
-    a { color:var(--cyan); text-decoration:none; } a:hover { text-decoration:underline; }
-    code { font-family:ui-monospace,Consolas,monospace; background:#0e1320; border:1px solid var(--border); padding:2px 6px; border-radius:6px; color:var(--gold); font-size:.88em; }
-    .navbar { position:sticky; top:0; z-index:100; background:rgba(10,13,22,.92); backdrop-filter:blur(12px); border-bottom:1px solid var(--border); }
-    .nav-inner { max-width:1160px; margin:0 auto; padding:10px 18px; display:flex; align-items:center; gap:8px; flex-wrap:wrap; }
-    .logo { font-weight:900; font-size:16px; color:var(--gold); margin-right:6px; }
-    .nav-link { color:#cbd5e1; font-size:12.5px; font-weight:700; padding:6px 10px; border-radius:8px; }
-    .nav-link:hover, .nav-link.active { background:#1c243a; color:#fff; text-decoration:none; }
-    .nav-cta { margin-left:auto; background:linear-gradient(135deg,#f5b942,#ea8c25); color:#15120a !important; font-weight:800; font-size:12.5px; padding:7px 13px; border-radius:999px; }
-    .wrap { max-width:1160px; margin:0 auto; padding:24px 18px 80px; }
-    .hero { background:linear-gradient(135deg,#21163c,#13182a); border:1px solid #4d3585; border-radius:18px; padding:26px 28px; margin-bottom:20px; }
-    .hero h1 { margin:0 0 8px; font-size:clamp(24px,3.5vw,34px); font-weight:900; }
-    .hero h1 span { color:#c4b5fd; }
-    .hero p { margin:0; color:#d5deef; max-width:850px; font-size:14.5px; }
-    .tabs { display:flex; gap:8px; flex-wrap:wrap; margin:18px 0; }
-    .tab-btn { background:var(--card2); border:1px solid var(--border); color:#cbd5e1; padding:9px 16px; border-radius:11px; font-size:13.5px; font-weight:700; cursor:pointer; }
-    .tab-btn:hover { border-color:var(--violet); color:#fff; }
-    .tab-btn.active { background:var(--violet); color:#130926; border-color:var(--violet); }
-    .lesson { background:var(--card); border:1px solid var(--border); border-left:4px solid var(--violet); border-radius:14px; padding:18px 20px; margin-bottom:14px; }
-    .lesson-head { display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap; margin-bottom:6px; }
-    .lesson-title { font-size:17px; font-weight:800; color:#fff; }
-    .step-badge { background:var(--violet); color:#140a28; font-size:11.5px; font-weight:900; padding:3px 10px; border-radius:999px; }
-    .do-list { margin:8px 0; padding-left:20px; font-size:14px; color:#e2e8f0; }
-    .do-list li { margin-bottom:6px; }
-    .tip { background:#11231b; border:1px solid #1f5c3e; border-radius:10px; padding:10px 14px; font-size:13.2px; color:#bbf7d0; margin-top:10px; }
-    .warn { background:#2a1815; border:1px solid #6b2c24; border-radius:10px; padding:10px 14px; font-size:13.2px; color:#fecaca; margin-top:10px; }
-    .combo-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(250px,1fr)); gap:10px; margin-top:10px; }
-    .combo { background:#101525; border:1px solid #2e3858; border-radius:10px; padding:10px 12px; font-size:13px; }
-    .combo b { display:block; color:var(--gold); margin-bottom:3px; }
-    .jei-links { display:flex; gap:8px; flex-wrap:wrap; margin-top:10px; }
-    .jei-btn { font-size:12px; font-weight:700; padding:5px 10px; border-radius:8px; background:#121829; border:1px solid var(--border); color:var(--cyan); }
-    .jei-btn:hover { border-color:var(--gold); text-decoration:none; }
-    h2 { margin:30px 0 12px; font-size:19px; color:#c4b5fd; border-bottom:1px solid var(--border); padding-bottom:6px; }
-    details.faq { background:var(--card); border:1px solid var(--border); border-radius:11px; padding:11px 15px; margin-bottom:8px; }
-    details.faq[open] { border-color:var(--violet); }
-    summary { cursor:pointer; font-weight:700; font-size:14px; color:#fff; }
-    .faq-body { margin-top:8px; padding-top:8px; border-top:1px solid #28314c; font-size:13.5px; color:#d5deef; }
-  </style>
+  <title>Phép thuật &amp; Sách phép · ConDanMC RPG</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css?v=7" />
 </head>
 <body>
   <header class="navbar">
     <div class="nav-inner">
-      <div class="logo">⚔️ ConDanMC RPG</div>
-      <a class="nav-link" href="index.html?v=6">Trang chủ</a>
-      <a class="nav-link" href="ngoc.html">💎 Khảm Ngọc</a>
-      <a class="nav-link active" href="phep.html">✨ Phép Thuật</a>
-      <a class="nav-link" href="kynang.html">🌳 Kỹ Năng &amp; Phím</a>
-      <a class="nav-link" href="faq.html">❓ Hỏi Đáp Nhanh</a>
-      <a class="nav-cta" href="items.html?v=6">🧊 Web JEI</a>
+      <a class="brand" href="index.html">ConDanMC <span>RPG</span></a>
+      <nav class="nav-links">
+        <a href="index.html">Trang chủ</a>
+        <a href="ngoc.html">Khảm ngọc</a>
+        <a class="active" href="phep.html">Phép thuật</a>
+        <a href="kynang.html">Kỹ năng &amp; Phím</a>
+        <a href="faq.html">Hỏi đáp</a>
+      </nav>
+      <a class="nav-cta" href="items.html?v=7">Mở Web JEI</a>
     </div>
   </header>
 
+  <div class="hero">
+    <div class="hero-inner">
+      <h1>Làm chủ <span>Sách phép &amp; Phép thuật</span> từng bước</h1>
+      <p>Chọn đúng một hệ phép bạn muốn chơi. Giải thích chi tiết từng vật phẩm đã được gộp sẵn trong Web JEI.</p>
+      <a class="btn-primary" href="items.html?v=7&mod=irons_spellbooks">Xem sách phép trong JEI</a>
+    </div>
+  </div>
+
   <main class="wrap">
-    <div class="hero">
-      <h1>✨ Giáo Trình <span>Sách Phép &amp; Phép Thuật</span> (Cầm Tay Chỉ Việc)</h1>
-      <p><strong>Tách riêng hoàn toàn 4 hệ phép độc lập</strong> — bạn chỉ cần bấm chọn đúng <strong>1 tab</strong> mình muốn chơi và làm theo từng bước 1 → 2 → 3! Muốn tra công thức &amp; công dụng từng cuộn phép/cổ ngữ cụ thể, bấm nút sang <strong>Web JEI</strong> (mọi giải thích đã được gộp sẵn vào đó).</p>
-    </div>
+    <section>
+      <div class="seg-tabs" id="magicTabs">
+        <button class="seg-tab active" data-tab="irons">Iron's Spells (Dễ nhất)</button>
+        <button class="seg-tab" data-tab="ars">Ars Nouveau</button>
+        <button class="seg-tab" data-tab="occult">Occultism</button>
+        <button class="seg-tab" data-tab="rpg">RPG Series</button>
+      </div>
 
-    <div class="tabs" id="magicTabs">
-      <button class="tab-btn active" data-tab="irons">📕 1. Iron's Spells (Dễ nhất)</button>
-      <button class="tab-btn" data-tab="ars">📘 2. Ars Nouveau (Tự ghép phép)</button>
-      <button class="tab-btn" data-tab="occult">🕯️ 3. Occultism (Nghi lễ &amp; Kho đồ)</button>
-      <button class="tab-btn" data-tab="rpg">⚔️ 4. RPG Series (Phép theo vũ khí)</button>
-    </div>
-
-    <!-- TAB 1: IRON'S SPELLS -->
-    <div id="pane-irons">
-      <div class="lesson" style="border-left-color:#f87171">
-        <div class="lesson-head"><span class="lesson-title">Chế Sách Phép Đầu Tiên &amp; 2 Bàn Cơ Bản</span><span class="step-badge">BƯỚC 1</span></div>
-        <ol class="do-list">
-          <li>Tìm hoặc chế 1 cuốn <strong>Sách Phép</strong> (bắt đầu từ <em>Iron/Copper Spell Book</em>, sau này nâng lên <em>Netherite / Dragonskin / Cataclysm Spellbook</em>).</li>
-          <li>Chế đặt cạnh nhau ở nhà: <strong><code>Scroll Forge</code></strong> (làm cuộn phép) và <strong><code>Inscription Table</code></strong> (nạp phép vào sách).</li>
-        </ol>
-        <div class="jei-links">
-          <a class="jei-btn" href="items.html?v=6#irons_spellbooks:scroll_forge">🧊 Scroll Forge</a>
-          <a class="jei-btn" href="items.html?v=6#irons_spellbooks:inscription_table">🧊 Inscription Table</a>
-          <a class="jei-btn" href="items.html?v=6&mod=irons_spellbooks">📦 Toàn bộ đồ Iron's Spells</a>
+      <div id="pane-irons">
+        <div class="lesson">
+          <div class="lesson-head"><span class="lesson-title">Chế sách phép và hai bàn cơ bản</span><span class="lesson-step">Bước 1</span></div>
+          <ol>
+            <li>Chế hoặc nhặt một cuốn Spell Book (Iron/Copper, sau nâng lên Netherite, Dragonskin hoặc Cataclysm Spellbook).</li>
+            <li>Đặt <code>Scroll Forge</code> (làm cuộn phép) cạnh <code>Inscription Table</code> (nạp phép vào sách).</li>
+          </ol>
+          <div class="inline-links">
+            <a href="items.html?v=7#irons_spellbooks:scroll_forge">Scroll Forge</a>
+            <a href="items.html?v=7#irons_spellbooks:inscription_table">Inscription Table</a>
+          </div>
+        </div>
+        <div class="lesson">
+          <div class="lesson-head"><span class="lesson-title">Chế cuộn phép và nâng cấp mực</span><span class="lesson-step">Bước 2</span></div>
+          <ol>
+            <li>Mở <code>Scroll Forge</code>, bỏ Giấy, Mực phép và nguyên liệu hệ (Blaze Rod ra lửa, Snowball ra băng, Lightning ra sét).</li>
+            <li>Để nâng mực cao hơn, đặt <code>Alchemist Cauldron</code> lên lửa trại hoặc lava, đổ mực cấp thấp cùng nguyên liệu rồi dùng bình thủy tinh múc ra.</li>
+          </ol>
+          <div class="inline-links">
+            <a href="items.html?v=7#irons_spellbooks:alchemist_cauldron">Vạc giả kim</a>
+            <a href="items.html?v=7#irons_spellbooks:arcane_anvil">Arcane Anvil</a>
+          </div>
+        </div>
+        <div class="lesson">
+          <div class="lesson-head"><span class="lesson-title">Nạp phép vào sách và tung chiêu</span><span class="lesson-step">Bước 3</span></div>
+          <ol>
+            <li>Mở <code>Inscription Table</code>, đặt sách bên trái và các cuộn phép vào ô bên phải.</li>
+            <li>Ghép 2 cuộn giống nhau hoặc gắn Upgrade Orb tại <code>Arcane Anvil</code> để tăng sức mạnh.</li>
+            <li>Đeo sách vào ô Curios (nút hình nhẫn khi mở túi <code>E</code>), giữ <code>R</code> chọn phép rồi bấm <code>V</code> để tung chiêu.</li>
+          </ol>
+          <div class="note-warn">Nếu bấm R hoặc V không ra phép, kiểm tra sách đã đeo vào ô Curios chưa, đã nạp cuộn chưa, và xem lại trùng phím ở trang Kỹ năng &amp; Phím.</div>
         </div>
       </div>
 
-      <div class="lesson" style="border-left-color:#f87171">
-        <div class="lesson-head"><span class="lesson-title">Chế Cuộn Phép &amp; Nấu Mực Cấp Cao Bằng Vạc Giả Kim</span><span class="step-badge">BƯỚC 2</span></div>
-        <ol class="do-list">
-          <li>Mở <strong><code>Scroll Forge</code></strong> → đặt <strong>Giấy + Mực phép (Common/Rare Ink) + Nguyên liệu hệ</strong> (vd: <em>Blaze Rod</em> ra phép Lửa, <em>Snowball</em> ra phép Băng, <em>Lightning</em> ra phép Sét) → chọn phép và lấy <strong>Scroll</strong>!</li>
-          <li>Muốn nâng cấp mực xịn hơn: đặt <strong><code>Alchemist Cauldron</code> (Vạc Giả Kim)</strong> lên trên <em>Lửa trại / Lava</em> → đổ mực cấp thấp vào → thả nguyên liệu nâng cấp (xem tab <em>Vạc Giả Kim</em> trong Web JEI) → cầm <strong>Bình Thủy Tinh trống</strong> chuột phải múc ra!</li>
-        </ol>
-        <div class="jei-links">
-          <a class="jei-btn" href="items.html?v=6#irons_spellbooks:alchemist_cauldron">🧊 Vạc Giả Kim</a>
-          <a class="jei-btn" href="items.html?v=6#irons_spellbooks:arcane_anvil">🧊 Arcane Anvil</a>
+      <div id="pane-ars" style="display:none">
+        <div class="lesson">
+          <div class="lesson-head"><span class="lesson-title">Chế sách và học cổ ngữ (Glyph)</span><span class="lesson-step">Bước 1</span></div>
+          <ol>
+            <li>Chế <code>Novice Spell Book</code> (sau nâng lên Apprentice rồi Archmage).</li>
+            <li>Chế <code>Scribe's Table</code> để làm cuộn Glyph, nhận xong phải cầm trên tay chuột phải để học vĩnh viễn.</li>
+          </ol>
+          <div class="inline-links">
+            <a href="items.html?v=7#ars_nouveau:novice_spell_book">Novice Spell Book</a>
+            <a href="items.html?v=7#ars_nouveau:scribes_table">Scribe's Table</a>
+          </div>
+        </div>
+        <div class="lesson">
+          <div class="lesson-head"><span class="lesson-title">Tạo năng lượng Source</span><span class="lesson-step">Bước 2</span></div>
+          <ol>
+            <li>Đặt <code>Source Jar</code> cạnh một Sourcelink (Agronomic gần ruộng lúa hoặc Volcanic đốt than/gỗ).</li>
+            <li>Đặt thêm <code>Imbuement Chamber</code> chế Source Gem/Essence và <code>Enchanting Apparatus</code> cùng các bệ Arcane Pedestal xung quanh.</li>
+          </ol>
+          <div class="inline-links">
+            <a href="items.html?v=7#ars_nouveau:source_jar">Source Jar</a>
+            <a href="items.html?v=7#ars_nouveau:imbuement_chamber">Imbuement Chamber</a>
+            <a href="items.html?v=7#ars_nouveau:enchanting_apparatus">Enchanting Apparatus</a>
+          </div>
+        </div>
+        <div class="lesson">
+          <div class="lesson-head"><span class="lesson-title">Cầm sách bấm C và ghép 4 phép mẫu</span><span class="lesson-step">Bước 3</span></div>
+          <p>Quy tắc ghép: <code>[Hình thức] + [Hiệu ứng] + [Cường hóa]</code>. Xếp xong bấm Create rồi chuột phải tung phép.</p>
+          <div class="grid-2" style="margin-top:12px">
+            <div class="panel"><h3>Cầu lửa</h3><p><code>Projectile</code> + <code>Harm</code> + <code>Amplify</code> + <code>Ignite</code></p></div>
+            <div class="panel"><h3>Đào hầm nhanh</h3><p><code>Projectile</code> + <code>Break</code> + <code>AOE</code> + <code>Fortune</code></p></div>
+            <div class="panel"><h3>Tự hồi máu &amp; khiên</h3><p><code>Self</code> + <code>Heal</code> + <code>Amplify</code> + <code>Shield</code></p></div>
+            <div class="panel"><h3>Nhảy cao an toàn</h3><p><code>Self</code> + <code>Leap</code> + <code>Amplify</code> + <code>Slowfall</code></p></div>
+          </div>
         </div>
       </div>
 
-      <div class="lesson" style="border-left-color:#f87171">
-        <div class="lesson-head"><span class="lesson-title">Nạp Phép Vào Sách, Nâng Cấp &amp; Tung Chiêu</span><span class="step-badge">BƯỚC 3</span></div>
-        <ol class="do-list">
-          <li>Mở <strong><code>Inscription Table</code></strong> → đặt <strong>Sách Phép</strong> bên trái + đặt các <strong>Scroll</strong> vào ô trống bên phải.</li>
-          <li>Muốn phép mạnh hơn: ra <strong><code>Arcane Anvil</code></strong> ghép <strong>2 cuộn phép giống nhau</strong> (cấp 1 + cấp 1 → cấp 2!), hoặc gắn <strong><code>Upgrade Orb</code></strong> vào giáp pháp sư để tăng Mana &amp; Sức mạnh phép!</li>
-          <li><strong>Ra trận:</strong> Đeo Sách Phép vào ô <strong>Curios</strong> (nút hình nhẫn góc nhân vật trong túi đồ <code>E</code>) → giữ <strong><code>R</code></strong> xoay bánh xe chọn phép → bấm <strong><code>V</code></strong> để bắn!</li>
-        </ol>
-        <div class="warn">⚠️ <strong>Bấm <code>R</code> hoặc <code>V</code> không ra phép?</strong> Kiểm tra: (1) Sách đã gắn vào ô Curios chưa? (2) Đã nạp ít nhất 1 Scroll chưa? (3) Phím <code>R/V</code> có bị trùng không (xem trang <a href="kynang.html">Kỹ Năng &amp; Phím</a>)!</div>
-      </div>
-    </div>
-
-    <!-- TAB 2: ARS NOUVEAU -->
-    <div id="pane-ars" style="display:none">
-      <div class="lesson" style="border-left-color:#38bdf8">
-        <div class="lesson-head"><span class="lesson-title">Làm Sách Phép &amp; Học Cổ Ngữ (Glyph)</span><span class="step-badge">BƯỚC 1</span></div>
-        <ol class="do-list">
-          <li>Chế <strong><code>Novice Spell Book</code></strong> (sau này nâng lên <em>Apprentice</em> → <em>Archmage</em> để dùng Glyph cấp 2–3).</li>
-          <li>Chế <strong><code>Scribe's Table</code></strong> → chọn Glyph muốn học → bỏ đủ nguyên liệu + XP để chế ra cuộn Glyph.</li>
-          <li><strong>Bước cực quan trọng:</strong> Cầm cuộn Glyph trên tay → <strong>chuột phải</strong> để học vĩnh viễn vào nhân vật!</li>
-        </ol>
-        <div class="jei-links">
-          <a class="jei-btn" href="items.html?v=6#ars_nouveau:novice_spell_book">🧊 Novice Spell Book</a>
-          <a class="jei-btn" href="items.html?v=6#ars_nouveau:scribes_table">🧊 Scribe's Table</a>
-          <a class="jei-btn" href="items.html?v=6&mod=ars_nouveau">📦 Toàn bộ Glyph &amp; đồ Ars</a>
+      <div id="pane-occult" style="display:none">
+        <div class="lesson">
+          <div class="lesson-head"><span class="lesson-title">Tạo lửa linh hồn tím (Spirit Fire)</span><span class="lesson-step">Bước 1</span></div>
+          <ol>
+            <li>Tìm hạt Demon's Dream Seed từ cỏ dại, trồng thu quả <code>Demon's Dream Fruit</code>.</li>
+            <li>Ném quả xuống đất rồi châm bật lửa để biến thành lửa tím vĩnh cửu, thả phấn hoặc đá vào luyện nguyên liệu nghi lễ.</li>
+          </ol>
+          <div class="inline-links">
+            <a href="items.html?v=7#occultism:dictionary_of_spirits">Dictionary of Spirits</a>
+            <a href="items.html?v=7#occultism:datura">Demon's Dream Fruit</a>
+          </div>
+        </div>
+        <div class="lesson">
+          <div class="lesson-head"><span class="lesson-title">Vẽ trận pháp và gọi tinh linh</span><span class="lesson-step">Bước 2</span></div>
+          <ol>
+            <li>Mở sách <code>Dictionary of Spirits</code> xem sơ đồ Pentacles để vẽ phấn và đặt nến đúng vị trí.</li>
+            <li>Đặt Golden Sacrificial Bowl ở giữa và bát thường xung quanh chứa nguyên liệu, rồi chuột phải <code>Book of Binding</code> vào bát vàng.</li>
+          </ol>
         </div>
       </div>
 
-      <div class="lesson" style="border-left-color:#38bdf8">
-        <div class="lesson-head"><span class="lesson-title">Tạo Nguồn Năng Lượng Source</span><span class="step-badge">BƯỚC 2</span></div>
-        <ol class="do-list">
-          <li>Chế 1 cái <strong><code>Source Jar</code></strong> (bình chứa tím) đặt cạnh 1 máy tạo năng lượng như <strong><em>Agronomic Sourcelink</em></strong> (đặt gần ruộng lúa) hoặc <strong><em>Volcanic Sourcelink</em></strong> (đốt than/gỗ).</li>
-          <li>Đặt <strong><code>Imbuement Chamber</code></strong> cạnh đó để chế <em>Source Gem</em> &amp; các <em>Essence</em>.</li>
-          <li>Đặt <strong><code>Enchanting Apparatus</code></strong> + các bệ <strong><code>Arcane Pedestal</code></strong> xung quanh để chế đồ phép, nhẫn, bình thuốc 8 ngụm (<em>Potion Flask</em>) và nâng cấp sách!</li>
-        </ol>
-        <div class="jei-links">
-          <a class="jei-btn" href="items.html?v=6#ars_nouveau:source_jar">🧊 Source Jar</a>
-          <a class="jei-btn" href="items.html?v=6#ars_nouveau:imbuement_chamber">🧊 Imbuement Chamber</a>
-          <a class="jei-btn" href="items.html?v=6#ars_nouveau:enchanting_apparatus">🧊 Enchanting Apparatus</a>
+      <div id="pane-rpg" style="display:none">
+        <div class="lesson">
+          <div class="lesson-head"><span class="lesson-title">Gắn kỹ năng vào vũ khí hoặc sách phép</span><span class="lesson-step">Bước 1 đến 3</span></div>
+          <ol>
+            <li>Chọn nhánh trang bị: Paladins &amp; Priests, Archers, hoặc Rogues &amp; Warriors.</li>
+            <li>Chế <code>Rune</code> tại Rune Crafting Altar làm năng lượng thi triển.</li>
+            <li>Mở <code>Spell Binding Table</code> gắn phép vào sách/vũ khí rồi bấm trực tiếp phím trên thanh Spell Hotbar.</li>
+          </ol>
+          <div class="inline-links"><a href="kynang.html">Xem danh sách kỹ năng RPG Series</a></div>
         </div>
       </div>
+    </section>
 
-      <div class="lesson" style="border-left-color:#38bdf8">
-        <div class="lesson-head"><span class="lesson-title">Cầm Sách Bấm <code>C</code> &amp; Ghép Thử 4 Phép Thực Chiến</span><span class="step-badge">BƯỚC 3</span></div>
-        <p style="margin:4px 0;font-size:14px">Quy tắc duy nhất: <strong><code>[Hình thức (Form)] + [Hiệu ứng (Effect)] + [Cường hóa (Augment)]</code></strong>. Xếp xong bấm <strong>Create</strong> rồi cầm sách <strong>chuột phải</strong> để bắn!</p>
-        <div class="combo-grid">
-          <div class="combo"><b>🔥 Cầu Lửa Hủy Diệt</b><code>Projectile</code> + <code>Harm</code> + <code>Amplify</code> + <code>Ignite</code></div>
-          <div class="combo"><b>⛏️ Đào Hầm Siêu Tốc</b><code>Projectile</code> + <code>Break</code> + <code>AOE</code> + <code>Fortune</code></div>
-          <div class="combo"><b>💚 Tự Hồi Máu &amp; Khiên</b><code>Self</code> + <code>Heal</code> + <code>Amplify</code> + <code>Shield</code></div>
-          <div class="combo"><b>🚀 Nhảy Cao An Toàn</b><code>Self</code> + <code>Leap</code> + <code>Amplify</code> + <code>Slowfall</code></div>
-        </div>
-      </div>
-    </div>
-
-    <!-- TAB 3: OCCULTISM -->
-    <div id="pane-occult" style="display:none">
-      <div class="lesson">
-        <div class="lesson-head"><span class="lesson-title">Luyện Lửa Linh Hồn Tím (Spirit Fire)</span><span class="step-badge">BƯỚC 1</span></div>
-        <ol class="do-list">
-          <li>Đập cỏ dại tìm hạt <em>Demon's Dream Seed</em> → trồng thu quả <strong><code>Demon's Dream Fruit</code></strong>.</li>
-          <li>Ném quả đó xuống đất → dùng <strong>Bật Lửa (Flint &amp; Steel)</strong> châm vào → xuất hiện <strong>Lửa tím vĩnh cửu!</strong></li>
-          <li>Thả đá/phấn trắng/phấn vàng/đá netherrack vào ngọn lửa tím để luyện thành nguyên liệu nghi lễ (<em>Otherstone, Chalk...</em>).</li>
-        </ol>
-        <div class="jei-links">
-          <a class="jei-btn" href="items.html?v=6#occultism:dictionary_of_spirits">🧊 Dictionary of Spirits</a>
-          <a class="jei-btn" href="items.html?v=6#occultism:datura">🧊 Demon's Dream Fruit</a>
-        </div>
-      </div>
-
-      <div class="lesson">
-        <div class="lesson-head"><span class="lesson-title">Mở Sách Vẽ Trận Pháp &amp; Gọi Tinh Linh Nghiền Quặng</span><span class="step-badge">BƯỚC 2</span></div>
-        <ol class="do-list">
-          <li>Mở sách <strong><code>Dictionary of Spirits</code></strong> → xem mục <em>Pentacles</em> để biết chính xác vị trí đặt nến/đầu lâu và vẽ phấn lên mặt đất.</li>
-          <li>Đặt <strong>Golden Sacrificial Bowl</strong> (bát vàng) ở giữa và các <strong>Sacrificial Bowl</strong> (bát thường) xung quanh chứa nguyên liệu hiến tế.</li>
-          <li>Chuột phải <strong><code>Book of Binding</code></strong> (đã ràng buộc tên) vào bát vàng để triệu hồi tinh linh (nghiền quặng <strong>×2 đến ×6</strong>, tự đào mỏ, hoặc xây <strong>Kho Không Gian <code>Storage Actuator</code></strong> chứa hàng vạn đồ!).</li>
-        </ol>
-        <div class="jei-links"><a class="jei-btn" href="items.html?v=6&mod=occultism">📦 Toàn bộ đồ Occultism</a></div>
-      </div>
-    </div>
-
-    <!-- TAB 4: RPG SERIES -->
-    <div id="pane-rpg" style="display:none">
-      <div class="lesson" style="border-left-color:#4ade80">
-        <div class="lesson-head"><span class="lesson-title">Chọn Nhánh &amp; Gắn Phép Vào Vũ Khí / Sách</span><span class="step-badge">BƯỚC 1→3</span></div>
-        <ol class="do-list">
-          <li>Chọn vũ khí theo nhánh bạn thích: <strong>Paladins &amp; Priests</strong> (Thánh Kỵ Sĩ / Tư Tế), <strong>Archers</strong> (Cung Thủ), <strong>Rogues &amp; Warriors</strong> (Sát Thủ / Chiến Binh).</li>
-          <li>Chế <strong><code>Rune</code></strong> tại <em>Rune Crafting Altar</em> (làm năng lượng thi triển).</li>
-          <li>Đặt Sách Phép / Vũ khí vào <strong><code>Spell Binding Table</code></strong> để mở khóa kỹ năng → sau đó bấm trực tiếp các phím trên thanh <strong>Spell Hotbar</strong> trong lúc đánh boss!</li>
-        </ol>
-        <div class="tip">💡 Muốn xem danh sách toàn bộ 599 kỹ năng RPG Series kèm mô tả? Mở tab <strong>Nhánh 3</strong> tại trang <a href="kynang.html">Kỹ Năng &amp; Phím</a>!</div>
-      </div>
-    </div>
-
-    <h2>Câu Hỏi Hay Gặp Nhất Về Phép Thuật</h2>
-    <details class="faq"><summary>Tại sao tôi ghép phép trong Ars Nouveau mà không lưu được?</summary><div class="faq-body">Bạn phải chế cuộn Glyph tại <strong>Scribe's Table</strong> rồi <strong>cầm cuộn chuột phải</strong> để học trước. Sau đó bấm <code>C</code> → chọn ô số 1–10 → đặt tên rồi bấm nút <strong>Create</strong>!</div></details>
-    <details class="faq"><summary>Bình thuốc Ars Nouveau (Potion Flask) dùng hơn bình thường chỗ nào?</summary><div class="faq-body">Mỗi bình chứa được <strong>8 ngụm thuốc</strong>! Có 2 bản nâng cấp mạnh: <em>Extend Time</em> (kéo dài thời gian) và <em>Amplify</em> (tăng cấp hiệu ứng). Rót thuốc bằng cách ghép tự do <code>[Flask + Potion]</code> trên bàn chế tạo.</div></details>
-    <details class="faq"><summary>Sách phép Iron's Spells hết Mana nhanh quá thì làm sao?</summary><div class="faq-body">Mặc giáp pháp sư Iron's Spells, gắn <strong>Upgrade Orb (Mana / Cooldown)</strong> tại <em>Arcane Anvil</em>, uống thuốc hồi Mana hoặc khảm thêm ngọc tăng Mana Regen.</div></details>
-    <details class="faq"><summary>Chơi song song cả 2 hệ Iron's Spells và Ars Nouveau được không?</summary><div class="faq-body">Được! Chỉ cần chỉnh phím <strong>không bị trùng nhau</strong> (ví dụ: Iron's Spells dùng <code>R / V</code>, Ars Nouveau dùng <code>C / G</code>) theo hướng dẫn tại trang <a href="kynang.html">Kỹ Năng &amp; Phím</a>.</div></details>
+    <section>
+      <h2>Câu hỏi thường gặp về phép thuật</h2>
+      <details class="qa"><summary>Tại sao ghép phép trong Ars Nouveau không lưu được?</summary><div class="ans">Bạn phải chế cuộn Glyph ở Scribe's Table rồi cầm cuộn chuột phải để học trước. Sau đó bấm <code>C</code>, chọn ô từ 1 đến 10, đặt tên rồi bấm Create.</div></details>
+      <details class="qa"><summary>Bình thuốc Ars Nouveau (Potion Flask) khác bình thường ở đâu?</summary><div class="ans">Chứa được 8 ngụm thuốc. Có 2 bản nâng cấp Extend Time (kéo dài thời gian) và Amplify (tăng cấp hiệu ứng). Rót bằng cách ghép tự do Flask + Potion trên bàn chế tạo.</div></details>
+      <details class="qa"><summary>Chơi song song Iron's Spells và Ars Nouveau được không?</summary><div class="ans">Được, chỉ cần tách riêng phím (ví dụ Iron's Spells dùng <code>R / V</code>, Ars Nouveau dùng <code>C / G</code>) theo hướng dẫn tại trang Kỹ năng &amp; Phím.</div></details>
+    </section>
   </main>
+
+  <footer>ConDanMC RPG · <a href="index.html">Trang chủ</a> · <a href="ngoc.html">Khảm ngọc</a> · <a href="kynang.html">Kỹ năng &amp; Phím</a> · <a href="items.html?v=7">Web JEI</a></footer>
 
   <script>
     document.getElementById('magicTabs').addEventListener('click', function(ev) {
-      var b = ev.target.closest('.tab-btn'); if (!b) return;
+      var b = ev.target.closest('.seg-tab'); if (!b) return;
       var t = b.getAttribute('data-tab');
-      document.querySelectorAll('#magicTabs .tab-btn').forEach(function(x){ x.classList.remove('active'); });
+      document.querySelectorAll('#magicTabs .seg-tab').forEach(function(x){ x.classList.remove('active'); });
       b.classList.add('active');
       ['irons','ars','occult','rpg'].forEach(function(id){ document.getElementById('pane-'+id).style.display = (id===t ? '' : 'none'); });
     });

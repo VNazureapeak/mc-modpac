@@ -3,157 +3,130 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Kỹ Năng Từng Nhánh &amp; Sửa Trùng Phím (Cầm Tay Chỉ Việc) | ConDanMC RPG</title>
-  <style>
-    :root { --bg:#0a0d16; --card:#161c2e; --card2:#1c243a; --border:#2a3450; --text:#eef2fa; --muted:#98a4be; --gold:#f5b942; --cyan:#38bdf8; --green:#4ade80; --red:#f87171; }
-    * { box-sizing:border-box; }
-    body { margin:0; background:var(--bg); color:var(--text); font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; line-height:1.65; background-image:radial-gradient(ellipse 75% 40% at 50% -10%,rgba(74,222,128,.12),transparent); }
-    a { color:var(--cyan); text-decoration:none; } a:hover { text-decoration:underline; }
-    code { font-family:ui-monospace,Consolas,monospace; background:#0e1320; border:1px solid var(--border); padding:2px 6px; border-radius:6px; color:var(--gold); font-size:.88em; }
-    .navbar { position:sticky; top:0; z-index:100; background:rgba(10,13,22,.92); backdrop-filter:blur(12px); border-bottom:1px solid var(--border); }
-    .nav-inner { max-width:1160px; margin:0 auto; padding:10px 18px; display:flex; align-items:center; gap:8px; flex-wrap:wrap; }
-    .logo { font-weight:900; font-size:16px; color:var(--gold); margin-right:6px; }
-    .nav-link { color:#cbd5e1; font-size:12.5px; font-weight:700; padding:6px 10px; border-radius:8px; }
-    .nav-link:hover, .nav-link.active { background:#1c243a; color:#fff; text-decoration:none; }
-    .nav-cta { margin-left:auto; background:linear-gradient(135deg,#f5b942,#ea8c25); color:#15120a !important; font-weight:800; font-size:12.5px; padding:7px 13px; border-radius:999px; }
-    .wrap { max-width:1160px; margin:0 auto; padding:24px 18px 80px; }
-    .hero { background:linear-gradient(135deg,#112620,#121828); border:1px solid #22543d; border-radius:18px; padding:26px 28px; margin-bottom:22px; }
-    .hero h1 { margin:0 0 8px; font-size:clamp(24px,3.5vw,34px); font-weight:900; }
-    .hero h1 span { color:var(--green); }
-    .hero p { margin:0; color:#d5deef; max-width:850px; font-size:14.5px; }
-    h2 { margin:30px 0 12px; font-size:20px; color:var(--green); border-bottom:1px solid var(--border); padding-bottom:6px; }
-    .lesson { background:var(--card); border:1px solid var(--border); border-left:4px solid var(--green); border-radius:14px; padding:18px 20px; margin-bottom:14px; }
-    .lesson-head { display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap; margin-bottom:6px; }
-    .lesson-title { font-size:17px; font-weight:800; color:#fff; }
-    .step-badge { background:var(--green); color:#0b1a10; font-size:11.5px; font-weight:900; padding:3px 10px; border-radius:999px; }
-    .do-list { margin:8px 0; padding-left:20px; font-size:14px; color:#e2e8f0; }
-    .do-list li { margin-bottom:6px; }
-    .tip { background:#11231b; border:1px solid #1f5c3e; border-radius:10px; padding:10px 14px; font-size:13.2px; color:#bbf7d0; margin-top:10px; }
-    .grid-2 { display:grid; grid-template-columns:repeat(auto-fit,minmax(320px,1fr)); gap:14px; }
-    .grid-3 { display:grid; grid-template-columns:repeat(auto-fit,minmax(265px,1fr)); gap:12px; }
-    .card { background:var(--card); border:1px solid var(--border); border-radius:14px; padding:16px; }
-    .card h3 { margin:0 0 8px; font-size:15.5px; color:#fff; }
-    .card p, .card li { font-size:13.5px; color:#cbd5e1; }
-    .tbl-wrap { overflow-x:auto; border:1px solid var(--border); border-radius:12px; background:var(--card); }
-    table { width:100%; border-collapse:collapse; font-size:13.5px; }
-    th, td { text-align:left; padding:9px 12px; border-bottom:1px solid var(--border); }
-    th { background:#121726; color:var(--gold); }
-    .tabs { display:flex; gap:6px; flex-wrap:wrap; margin-bottom:12px; }
-    .tab-btn { background:var(--card2); border:1px solid var(--border); color:#cbd5e1; padding:8px 14px; border-radius:10px; font-size:13px; font-weight:700; cursor:pointer; }
-    .tab-btn.active { background:var(--green); color:#0b1a10; border-color:var(--green); }
-    .search-bar { display:flex; gap:8px; flex-wrap:wrap; margin-bottom:12px; }
-    .search-bar input, .search-bar select { background:#0e1320; border:1px solid var(--border); color:#fff; padding:9px 13px; border-radius:9px; font-size:13.5px; }
-    .search-bar input { flex:1; min-width:220px; }
-    .d-card { background:#131828; border:1px solid var(--border); border-radius:11px; padding:12px 14px; }
-    .pill { font-size:10.5px; font-weight:700; padding:2px 7px; border-radius:999px; background:#101522; border:1px solid var(--border); color:var(--cyan); }
-  </style>
+  <title>Kỹ năng &amp; Chỉnh trùng phím · ConDanMC RPG</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css?v=7" />
 </head>
 <body>
   <header class="navbar">
     <div class="nav-inner">
-      <div class="logo">⚔️ ConDanMC RPG</div>
-      <a class="nav-link" href="index.html?v=6">Trang chủ</a>
-      <a class="nav-link" href="ngoc.html">💎 Khảm Ngọc</a>
-      <a class="nav-link" href="phep.html">✨ Phép Thuật</a>
-      <a class="nav-link active" href="kynang.html">🌳 Kỹ Năng &amp; Phím</a>
-      <a class="nav-link" href="faq.html">❓ Hỏi Đáp Nhanh</a>
-      <a class="nav-cta" href="items.html?v=6">🧊 Web JEI</a>
+      <a class="brand" href="index.html">ConDanMC <span>RPG</span></a>
+      <nav class="nav-links">
+        <a href="index.html">Trang chủ</a>
+        <a href="ngoc.html">Khảm ngọc</a>
+        <a href="phep.html">Phép thuật</a>
+        <a class="active" href="kynang.html">Kỹ năng &amp; Phím</a>
+        <a href="faq.html">Hỏi đáp</a>
+      </nav>
+      <a class="nav-cta" href="items.html?v=7">Mở Web JEI</a>
     </div>
   </header>
 
+  <div class="hero">
+    <div class="hero-inner">
+      <h1>Kỹ năng từng nhánh &amp; <span>Sửa trùng phím</span></h1>
+      <p>Tách riêng 3 hệ thống kỹ năng độc lập cùng quy trình gỡ sạch lỗi trùng phím bằng mod Controlling.</p>
+      <a class="btn-primary" href="#conflicts">Xem cách gỡ trùng phím</a>
+    </div>
+  </div>
+
   <main class="wrap">
-    <div class="hero">
-      <h1>🌳 Kỹ Năng Từng Nhánh &amp; <span>Sửa Sạch Lỗi Trùng Phím</span></h1>
-      <p>Hướng dẫn từng bước như cầm tay chỉ việc cho cả <strong>3 nhánh kỹ năng độc lập</strong> + cách xử lý triệt để hiện tượng <strong>2 mod giành chung 1 phím</strong> bằng mod <strong>Controlling</strong>.</p>
-    </div>
-
-    <h2>Phần 1 · Chọn &amp; Dùng 3 Nhánh Kỹ Năng Riêng Biệt</h2>
-    <div class="tabs" id="skTabs">
-      <button class="tab-btn active" data-tab="server">🛡️ Nhánh 1: Nghề Server (/class &amp; /sk)</button>
-      <button class="tab-btn" data-tab="puffer">🌳 Nhánh 2: Pufferfish's Skills (Phím K)</button>
-      <button class="tab-btn" data-tab="rpg">⚔️ Nhánh 3: RPG Series (599 kỹ năng)</button>
-    </div>
-
-    <div id="tab-server">
-      <div class="lesson">
-        <div class="lesson-head"><span class="lesson-title">Cách Chọn Nghề &amp; Kích Hoạt Chiêu Chủ Động</span><span class="step-badge">2 BƯỚC</span></div>
-        <ol class="do-list">
-          <li>Gõ <code>/class</code> để xem danh sách → gõ lệnh chọn 1 nghề (lần đầu miễn phí, đổi nghề sau cần <em>Thẻ Đổi Nghề</em>).</li>
-          <li>Vào giao tranh gõ <strong><code>/sk</code></strong> để tung chiêu chủ động!</li>
-        </ol>
+    <section>
+      <h2>Ba nhánh kỹ năng độc lập</h2>
+      <div class="seg-tabs" id="skTabs">
+        <button class="seg-tab active" data-tab="server">Nghề Server (/class &amp; /sk)</button>
+        <button class="seg-tab" data-tab="puffer">Pufferfish's Skills (Phím K)</button>
+        <button class="seg-tab" data-tab="rpg">RPG Series (599 kỹ năng)</button>
       </div>
-      <div class="grid-3">
-        <div class="card"><h3>🛡️ Kị Sĩ (<code>/class kysi</code>)</h3><p>30 HP (15 tim), +8 Giáp, +4 Toughness, -20% DMG, -15% Tốc chạy.<br><b><code>/sk</code> Khiên Thánh (1p30s):</b> Kháng ST IV + Hấp Thụ IV (bản thân) &amp; bảo hộ đội <b>10 block</b>.</p></div>
-        <div class="card"><h3>🔮 Pháp Sư (<code>/class phapsu</code>)</h3><p>12 HP (6 tim), -3 Giáp, +40% DMG.<br><b><code>/sk</code> Thiên Thạch Sấm Sét (2p):</b> Giáng sét 5 quái (35 DMG phép) + <b>buff +70% DMG trong 3s</b>.</p></div>
-        <div class="card"><h3>⚔️ Kiếm Sĩ (<code>/class kiemsi</code>)</h3><p>22 HP (11 tim), +2 Giáp, +30% DMG, -5% Tốc chạy.<br><b><code>/sk</code> Huyết Nộ (3p):</b> Sức Mạnh II (≤50% máu → Sức Mạnh III + hồi 4 HP).</p></div>
-        <div class="card"><h3>🏹 Cung Thủ (<code>/class cungthu</code>)</h3><p>18 HP (9 tim), -2 Giáp, +25% DMG, +10% Tốc chạy.<br><b><code>/sk</code> Né Tránh (2p):</b> Lướt gió + <b>Tốc Độ III (5s) + Nhảy Cao II (5s) + Kháng ST II (3s)</b> (đã bỏ tàng hình).</p></div>
-        <div class="card"><h3>✨ Trị Liệu (<code>/class trilieu</code>)</h3><p>16 HP (8 tim), -2 Giáp, -20% DMG, +25% Tốc chạy, Aura hồi máu <b>10 block</b>.<br><b><code>/sk</code> Phép Màu Hồi Sinh (3p):</b> Trong <b>10b</b> xóa hiệu ứng hại + <b>Hồi Phục III (13s) + Hấp Thụ I (15s) + Sức Mạnh II (12s) + Kháng Cự I (14s)</b>.</p></div>
-      </div>
-    </div>
 
-    <div id="tab-puffer" style="display:none">
-      <div class="lesson">
-        <div class="lesson-head"><span class="lesson-title">Cách Nâng Điểm Cây Kỹ Năng Pufferfish</span><span class="step-badge">3 BƯỚC</span></div>
-        <ol class="do-list">
-          <li>Cày XP (giết quái, đào quặng, nung đồ) để tự tích lũy điểm kỹ năng.</li>
-          <li>Bấm phím <strong><code>K</code></strong> để mở bảng Cây Kỹ Năng.</li>
-          <li>Bấm chọn các nút sáng để cộng chỉ số vĩnh viễn (+Máu, +Sát thương kiếm/cung, +Giáp, +Sức mạnh phép...).</li>
-        </ol>
-        <div class="tip">💡 Nếu bấm <code>K</code> không mở bảng, làm đúng <strong>Phần 2</strong> ngay bên dưới và tìm chữ <code>pufferfish</code>!</div>
+      <div id="tab-server">
+        <div class="tbl-wrap">
+          <table>
+            <thead><tr><th>Nghề</th><th>Chỉ số</th><th>Chiêu chủ động (<code>/sk</code>)</th><th>Hồi chiêu</th></tr></thead>
+            <tbody>
+              <tr><td><strong>Kị Sĩ</strong> (<code>kysi</code>)</td><td>30 HP · +8 Giáp · +4 Tough · -20% DMG · -15% tốc</td><td>Khiên Thánh: Kháng ST IV, Hấp Thụ IV bản thân, bảo hộ đồng đội 10 block</td><td>1p30s</td></tr>
+              <tr><td><strong>Kiếm Sĩ</strong> (<code>kiemsi</code>)</td><td>22 HP · +2 Giáp · +30% DMG · -5% tốc</td><td>Huyết Nộ: Str II, Haste II, Speed I (≤50% máu: Str III &amp; hồi 4 HP)</td><td>3p</td></tr>
+              <tr><td><strong>Pháp Sư</strong> (<code>phapsu</code>)</td><td>12 HP (6 tim) · -3 Giáp · +40% DMG</td><td>Thiên Thạch Sấm Sét: Sét 5 quái (35 DMG phép) + buff +70% DMG trong 3s</td><td>2p</td></tr>
+              <tr><td><strong>Cung Thủ</strong> (<code>cungthu</code>)</td><td>18 HP · -2 Giáp · +25% DMG · +10% tốc</td><td>Bậc Thầy Né Tránh: Lướt gió, Tốc Độ III (5s), Nhảy Cao II (5s), Kháng ST II (3s)</td><td>2p</td></tr>
+              <tr><td><strong>Trị Liệu</strong> (<code>trilieu</code>)</td><td>16 HP · -2 Giáp · -20% DMG · +25% tốc · Aura 10b</td><td>Phép Màu Hồi Sinh (10b): Xóa hiệu ứng hại, Hồi Phục III (13s), Hấp Thụ I (15s), Str II (12s), Kháng Cự I (14s)</td><td>3p</td></tr>
+            </tbody>
+          </table>
+        </div>
       </div>
-    </div>
 
-    <div id="tab-rpg" style="display:none">
-      <div class="search-bar">
-        <input id="rpgSearch" type="search" placeholder="Tìm kỹ năng RPG Series / Skill Tree..." />
-        <select id="rpgMod"><option value="">Tất cả mod</option></select>
+      <div id="tab-puffer" style="display:none">
+        <div class="lesson">
+          <div class="lesson-head"><span class="lesson-title">Nâng điểm cây kỹ năng Pufferfish</span><span class="lesson-step">Phím K</span></div>
+          <ol>
+            <li>Cày XP từ đánh quái, đào quặng, nung đồ để nhận điểm kỹ năng.</li>
+            <li>Bấm <code>K</code> mở cây kỹ năng và chọn các nút sáng để cộng chỉ số vĩnh viễn.</li>
+          </ol>
+          <div class="note-ok">Nếu bấm K không mở được, xem mục Sửa trùng phím bên dưới và tìm từ khóa <code>pufferfish</code>.</div>
+        </div>
       </div>
-      <div class="grid-3" id="rpgGrid"></div>
-      <div style="text-align:center;margin-top:12px" id="rpgMore"></div>
-    </div>
 
-    <h2>Phần 2 · Hướng Dẫn Sửa Sạch Lỗi Trùng Phím (Cầm Tay Chỉ Việc)</h2>
-    <div class="grid-2">
-      <div class="lesson" style="border-left-color:var(--gold);margin:0">
-        <div class="lesson-head"><span class="lesson-title">4 Bước Gỡ Trùng Phím Bằng <code>Controlling</code></span><span class="step-badge" style="background:var(--gold);color:#161208">CẦN LÀM</span></div>
-        <ol class="do-list">
-          <li>Bấm <code>ESC</code> → <strong>Tùy chọn (Options)</strong> → <strong>Điều khiển (Controls)</strong> → <strong>Phím tắt (Key Binds)</strong>.</li>
-          <li>Bấm nút <strong><code>Show Conflicts</code></strong> ở góc dưới → màn hình tự lọc ra <strong>100% phím đang bị đụng màu đỏ/vàng</strong>.</li>
-          <li>Muốn chỉnh riêng mod nào thì gõ vào ô tìm kiếm phía trên (vd: <code>@iron</code>, <code>@ars</code>, <code>@backpack</code>, <code>@xaero</code>).</li>
-          <li>Bấm vào ô bị trùng → ấn 1 phím trống mới (hoặc ấn <code>ESC</code> để tắt tạm nếu không dùng). Bấm <strong>Done</strong> để lưu!</li>
-        </ol>
+      <div id="tab-rpg" style="display:none">
+        <div class="controls">
+          <input id="rpgSearch" type="search" placeholder="Tìm kỹ năng RPG Series hoặc Skill Tree..." />
+          <select id="rpgMod"><option value="">Tất cả mod</option></select>
+        </div>
+        <div class="grid-3" id="rpgGrid"></div>
+        <div style="text-align:center" id="rpgMore"></div>
       </div>
-      <div class="tbl-wrap">
-        <table>
-          <thead><tr><th>Chức năng</th><th>Phím chuẩn (không trùng)</th></tr></thead>
-          <tbody>
-            <tr><td>World Tiers (Apotheosis)</td><td><code>Ctrl + T</code></td></tr>
-            <tr><td>Cây Kỹ Năng (Pufferfish)</td><td><code>K</code></td></tr>
-            <tr><td>Iron's Spells: Chọn / Tung phép</td><td><code>R</code> / <code>V</code> *(hoặc nút hông chuột)*</td></tr>
-            <tr><td>Ars Nouveau: Ghép phép / Đổi ô</td><td><code>C</code> / <code>G</code></td></tr>
-            <tr><td>Ba lô (Sophisticated Backpacks)</td><td><code>B</code></td></tr>
-            <tr><td>Bản đồ lớn / Waypoint (Xaero)</td><td><code>M</code> / <code>J</code></td></tr>
-            <tr><td>JEI xem công thức / dùng làm gì</td><td><code>R</code> / <code>U</code> *(chỉ chạy trong túi <code>E</code>)*</td></tr>
-          </tbody>
-        </table>
-      </div>
-    </div>
+    </section>
 
-    <h2>Phần 3 · Tra Cứu Toàn Bộ Phím Tắt Của Mods (<span id="keyCnt">0</span> phím)</h2>
-    <div class="search-bar">
-      <input id="keySearch" type="search" placeholder="Tìm tên phím tắt hoặc mod (vd: spell, backpack, map, dodge, skill)..." />
-    </div>
-    <div class="grid-3" id="keyGrid"></div>
-    <div style="text-align:center;margin-top:12px" id="keyMore"></div>
+    <section id="conflicts">
+      <h2>Sửa sạch lỗi trùng phím bằng Controlling</h2>
+      <p class="sec-sub">Áp dụng cho toàn bộ 159 mod trong server.</p>
+      <div class="grid-2">
+        <div class="lesson" style="border-bottom:none">
+          <div class="lesson-head"><span class="lesson-title">4 bước xử lý trong 30 giây</span><span class="lesson-step">Controlling</span></div>
+          <ol>
+            <li>Bấm <code>ESC</code>, vào Tùy chọn, chọn Điều khiển, chọn Phím tắt.</li>
+            <li>Bấm nút <code>Show Conflicts</code> ở góc dưới để lọc toàn bộ phím bị trùng.</li>
+            <li>Gõ tên mod (vd: <code>@iron</code>, <code>@ars</code>, <code>@backpack</code>) vào ô tìm kiếm phía trên.</li>
+            <li>Bấm ô bị trùng rồi gán phím trống mới (hoặc ấn <code>ESC</code> để bỏ gán), bấm Done để lưu.</li>
+          </ol>
+        </div>
+        <div class="tbl-wrap">
+          <table>
+            <thead><tr><th>Chức năng</th><th>Phím gợi ý không trùng</th></tr></thead>
+            <tbody>
+              <tr><td>World Tiers (Apotheosis)</td><td><code>Ctrl + T</code></td></tr>
+              <tr><td>Cây kỹ năng (Pufferfish)</td><td><code>K</code></td></tr>
+              <tr><td>Iron's Spells: chọn / tung phép</td><td><code>R</code> / <code>V</code></td></tr>
+              <tr><td>Ars Nouveau: ghép phép / đổi ô</td><td><code>C</code> / <code>G</code></td></tr>
+              <tr><td>Ba lô (Sophisticated Backpacks)</td><td><code>B</code></td></tr>
+              <tr><td>Bản đồ lớn / Waypoint (Xaero)</td><td><code>M</code> / <code>J</code></td></tr>
+              <tr><td>JEI xem công thức / dùng làm gì</td><td><code>R</code> / <code>U</code> (khi mở túi <code>E</code>)</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Tra cứu toàn bộ phím tắt của mods</h2>
+      <p class="sec-sub">Tổng cộng <span id="keyCnt">0</span> phím tắt đã trích xuất từ modpack.</p>
+      <div class="controls">
+        <input id="keySearch" type="search" placeholder="Tìm phím tắt theo tên hoặc tên mod..." />
+      </div>
+      <div class="grid-3" id="keyGrid"></div>
+      <div style="text-align:center" id="keyMore"></div>
+    </section>
   </main>
+
+  <footer>ConDanMC RPG · <a href="index.html">Trang chủ</a> · <a href="ngoc.html">Khảm ngọc</a> · <a href="phep.html">Phép thuật</a> · <a href="items.html?v=7">Web JEI</a></footer>
 
   <script>
     var RPG=[], KEYS=[], RPG_LIM=36, KEY_LIM=36;
     function esc(s){ return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
     document.getElementById('skTabs').addEventListener('click', function(ev){
-      var b=ev.target.closest('.tab-btn'); if(!b) return;
+      var b=ev.target.closest('.seg-tab'); if(!b) return;
       var t=b.getAttribute('data-tab');
-      document.querySelectorAll('#skTabs .tab-btn').forEach(function(x){x.classList.remove('active');});
+      document.querySelectorAll('#skTabs .seg-tab').forEach(function(x){x.classList.remove('active');});
       b.classList.add('active');
       ['server','puffer','rpg'].forEach(function(id){document.getElementById('tab-'+id).style.display=(id===t?'':'none');});
     });
@@ -161,19 +134,19 @@
       var q=(document.getElementById('rpgSearch').value||'').trim().toLowerCase(), m=document.getElementById('rpgMod').value;
       var list=RPG.filter(function(x){ return (!m||x.mod===m) && (!q||(x.vi+' '+x.en+' '+x.desc+' '+x.mod).toLowerCase().indexOf(q)!==-1); });
       document.getElementById('rpgGrid').innerHTML=list.slice(0,RPG_LIM).map(function(x){
-        return '<div class="d-card"><div style="display:flex;justify-content:space-between;gap:6px"><b>'+esc(x.vi)+'</b><span class="pill">'+esc(x.type)+'</span></div><div style="font-size:12.5px;color:#cbd5e1;margin-top:4px">'+esc(x.desc||'Kỹ năng RPG Series.')+'</div><div style="font-size:11px;color:#98a4be;margin-top:4px">@'+esc(x.mod)+'</div></div>';
+        return '<div class="data-item"><div class="data-item-top"><span class="data-item-title">'+esc(x.vi)+'</span><span class="data-item-meta">'+esc(x.mod)+'</span></div><div class="data-item-desc">'+esc(x.desc||'Kỹ năng RPG Series.')+'</div></div>';
       }).join('');
       var mr=document.getElementById('rpgMore');
-      if(list.length>RPG_LIM){mr.innerHTML='<button class="tab-btn" id="rM">Hiện thêm ('+(list.length-RPG_LIM)+')</button>';document.getElementById('rM').onclick=function(){RPG_LIM+=60;renderRpg();};} else mr.innerHTML='';
+      if(list.length>RPG_LIM){mr.innerHTML='<button class="load-more" id="rM">Hiện thêm ('+(list.length-RPG_LIM)+')</button>';document.getElementById('rM').onclick=function(){RPG_LIM+=60;renderRpg();};} else mr.innerHTML='';
     }
     function renderKeys(){
       var q=(document.getElementById('keySearch').value||'').trim().toLowerCase();
       var list=KEYS.filter(function(x){return !q||(x.vi+' '+x.en+' '+x.mod+' '+x.key).toLowerCase().indexOf(q)!==-1;});
       document.getElementById('keyGrid').innerHTML=list.slice(0,KEY_LIM).map(function(x){
-        return '<div class="d-card"><div style="display:flex;justify-content:space-between;gap:6px"><b>'+esc(x.vi)+'</b><span class="pill">@'+esc(x.mod)+'</span></div><div style="margin-top:4px"><code>'+esc(x.key)+'</code></div></div>';
+        return '<div class="data-item"><div class="data-item-top"><span class="data-item-title">'+esc(x.vi)+'</span><span class="data-item-meta">'+esc(x.mod)+'</span></div><div style="margin-top:4px"><code>'+esc(x.key)+'</code></div></div>';
       }).join('');
       var mk=document.getElementById('keyMore');
-      if(list.length>KEY_LIM){mk.innerHTML='<button class="tab-btn" id="kM">Hiện thêm ('+(list.length-KEY_LIM)+')</button>';document.getElementById('kM').onclick=function(){KEY_LIM+=60;renderKeys();};} else mk.innerHTML='';
+      if(list.length>KEY_LIM){mk.innerHTML='<button class="load-more" id="kM">Hiện thêm ('+(list.length-KEY_LIM)+')</button>';document.getElementById('kM').onclick=function(){KEY_LIM+=60;renderKeys();};} else mk.innerHTML='';
     }
     document.getElementById('rpgSearch').addEventListener('input',function(){RPG_LIM=36;renderRpg();});
     document.getElementById('rpgMod').addEventListener('change',function(){RPG_LIM=36;renderRpg();});

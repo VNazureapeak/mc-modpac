@@ -3,19 +3,22 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Web JEI Toàn Năng · Toàn Bộ Vật Phẩm, Hình Ảnh & Công Thức | ConDanMC RPG</title>
+  <title>Web JEI · ConDanMC RPG</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #0f1117;
-      --bg2: #161a24;
-      --card: #1d2230;
-      --border: #2e3548;
-      --text: #eef1f7;
-      --muted: #9aa5b8;
-      --accent: #f5b942;
-      --accent2: #58b4ff;
-      --good: #4ade80;
-      --bad: #f87171;
+      --bg: #0c0f12;
+      --bg2: #11161c;
+      --card: #161c24;
+      --border: rgba(235, 240, 245, 0.10);
+      --text: #eef1f4;
+      --muted: #98a3b3;
+      --accent: #e5b24c;
+      --accent2: #6cb8f0;
+      --good: #5ec289;
+      --bad: #e87a6e;
       --mc-panel: #c6c6c6;
       --mc-dark: #373737;
       --mc-slot: #8b8b8b;
@@ -23,7 +26,7 @@
       --mc-slot-lo: #373737;
     }
     * { box-sizing: border-box; }
-    html, body { margin: 0; padding: 0; background: var(--bg); color: var(--text); font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; height: 100%; }
+    html, body { margin: 0; padding: 0; background: var(--bg); color: var(--text); font-family: "Be Vietnam Pro", system-ui, -apple-system, sans-serif; height: 100%; font-variant-numeric: tabular-nums; }
     a { color: var(--accent2); text-decoration: none; }
     a:hover { text-decoration: underline; }
 
@@ -414,7 +417,7 @@
   <div id="toast" class="toast"></div>
 
   <script>
-    var ASSET_VER = '20261229_v6';
+    var ASSET_VER = '20261229_v7';
     var META = { sheets: 4, cols: 64, tile: 32, ext: 'webp' };
     var ITEMS = {}, TAGS = {}, RECIPES = [];
     var ALL_IDS = [], BY_OUT = {}, BY_IN = {}, BY_MOD = {}, HAS_REC = {};
@@ -960,7 +963,14 @@
         TAGS = d.tags || {};
         ITEMS = d.items || {};
         RECIPES = d.recipes || [];
-        ALL_IDS = Object.keys(ITEMS).sort();
+        ALL_IDS = Object.keys(ITEMS).filter(function(id) {
+          // Hide non-item tooltip/description strings & uninstalled mod compat ghosts without icon/recipe
+          var e = ITEMS[id] || [];
+          var hasIcon = Array.isArray(e[3]);
+          if (id.indexOf('_compat/') !== -1 || id.indexOf('_description') !== -1 || id.indexOf(':example_') !== -1 || id.indexOf('empty_') === 0) return false;
+          if (!hasIcon && (id.indexOf('description') !== -1 || id.indexOf('tooltip') !== -1 || id.indexOf('slot') !== -1)) return false;
+          return true;
+        }).sort();
 
         for (var i = 0; i < ALL_IDS.length; i++) {
           var id = ALL_IDS[i];

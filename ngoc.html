@@ -3,148 +3,114 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Khảm Ngọc &amp; Ép Đá (Apotheosis Cầm Tay Chỉ Việc) | ConDanMC RPG</title>
-  <style>
-    :root { --bg:#0a0d16; --card:#161c2e; --card2:#1c243a; --border:#2a3450; --text:#eef2fa; --muted:#98a4be; --gold:#f5b942; --cyan:#38bdf8; --green:#4ade80; --orange:#fb923c; --violet:#a78bfa; --red:#f87171; }
-    * { box-sizing:border-box; }
-    body { margin:0; background:var(--bg); color:var(--text); font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; line-height:1.65; background-image:radial-gradient(ellipse 70% 40% at 50% -10%,rgba(245,185,66,.13),transparent); }
-    a { color:var(--cyan); text-decoration:none; } a:hover { text-decoration:underline; }
-    code { font-family:ui-monospace,Consolas,monospace; background:#0e1320; border:1px solid var(--border); padding:2px 6px; border-radius:6px; color:var(--gold); font-size:.88em; }
-    .navbar { position:sticky; top:0; z-index:100; background:rgba(10,13,22,.92); backdrop-filter:blur(12px); border-bottom:1px solid var(--border); }
-    .nav-inner { max-width:1160px; margin:0 auto; padding:10px 18px; display:flex; align-items:center; gap:8px; flex-wrap:wrap; }
-    .logo { font-weight:900; font-size:16px; color:var(--gold); margin-right:6px; }
-    .nav-link { color:#cbd5e1; font-size:12.5px; font-weight:700; padding:6px 10px; border-radius:8px; }
-    .nav-link:hover, .nav-link.active { background:#1c243a; color:#fff; text-decoration:none; }
-    .nav-cta { margin-left:auto; background:linear-gradient(135deg,#f5b942,#ea8c25); color:#15120a !important; font-weight:800; font-size:12.5px; padding:7px 13px; border-radius:999px; }
-    .wrap { max-width:1160px; margin:0 auto; padding:24px 18px 80px; }
-    .hero { background:linear-gradient(135deg,#251d10,#141827); border:1px solid #5c4618; border-radius:18px; padding:26px 28px; margin-bottom:24px; }
-    .hero h1 { margin:0 0 8px; font-size:clamp(24px,3.5vw,34px); font-weight:900; }
-    .hero h1 span { color:var(--gold); }
-    .hero p { margin:0; color:#d5deef; max-width:820px; font-size:14.5px; }
-    h2 { margin:32px 0 12px; font-size:20px; color:var(--gold); border-bottom:1px solid var(--border); padding-bottom:6px; }
-    .lesson { background:var(--card); border:1px solid var(--border); border-left:4px solid var(--gold); border-radius:14px; padding:18px 20px; margin-bottom:14px; }
-    .lesson-head { display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap; margin-bottom:8px; }
-    .lesson-title { font-size:17px; font-weight:800; color:#fff; }
-    .step-badge { background:var(--gold); color:#161208; font-size:11.5px; font-weight:900; padding:3px 10px; border-radius:999px; }
-    .do-list { margin:8px 0; padding-left:20px; font-size:14px; color:#e2e8f0; }
-    .do-list li { margin-bottom:6px; }
-    .tip { background:#11231b; border:1px solid #1f5c3e; border-radius:10px; padding:10px 14px; font-size:13.2px; color:#bbf7d0; margin-top:10px; }
-    .warn { background:#2a1815; border:1px solid #6b2c24; border-radius:10px; padding:10px 14px; font-size:13.2px; color:#fecaca; margin-top:10px; }
-    .jei-links { display:flex; gap:8px; flex-wrap:wrap; margin-top:10px; }
-    .jei-btn { font-size:12px; font-weight:700; padding:5px 10px; border-radius:8px; background:#121829; border:1px solid var(--border); color:var(--cyan); }
-    .jei-btn:hover { border-color:var(--gold); text-decoration:none; }
-    .grid-3 { display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:12px; }
-    .card { background:var(--card); border:1px solid var(--border); border-radius:14px; padding:16px; }
-    .card h3 { margin:0 0 6px; font-size:15.5px; color:#fff; }
-    .card p { margin:0; font-size:13.5px; color:#cbd5e1; }
-    .search-bar { display:flex; gap:8px; flex-wrap:wrap; margin-bottom:12px; }
-    .search-bar input, .search-bar select { background:#0e1320; border:1px solid var(--border); color:#fff; padding:9px 13px; border-radius:9px; font-size:13.5px; }
-    .search-bar input { flex:1; min-width:220px; }
-    .d-card { background:#131828; border:1px solid var(--border); border-radius:11px; padding:12px 14px; }
-    .pill { font-size:11px; font-weight:700; padding:2px 8px; border-radius:999px; background:#101522; border:1px solid var(--border); color:var(--gold); }
-  </style>
+  <title>Khảm ngọc &amp; Ép đá · ConDanMC RPG</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css?v=7" />
 </head>
 <body>
   <header class="navbar">
     <div class="nav-inner">
-      <div class="logo">⚔️ ConDanMC RPG</div>
-      <a class="nav-link" href="index.html?v=6">Trang chủ</a>
-      <a class="nav-link active" href="ngoc.html">💎 Khảm Ngọc</a>
-      <a class="nav-link" href="phep.html">✨ Phép Thuật</a>
-      <a class="nav-link" href="kynang.html">🌳 Kỹ Năng &amp; Phím</a>
-      <a class="nav-link" href="faq.html">❓ Hỏi Đáp Nhanh</a>
-      <a class="nav-cta" href="items.html?v=6">🧊 Web JEI</a>
+      <a class="brand" href="index.html">ConDanMC <span>RPG</span></a>
+      <nav class="nav-links">
+        <a href="index.html">Trang chủ</a>
+        <a class="active" href="ngoc.html">Khảm ngọc</a>
+        <a href="phep.html">Phép thuật</a>
+        <a href="kynang.html">Kỹ năng &amp; Phím</a>
+        <a href="faq.html">Hỏi đáp</a>
+      </nav>
+      <a class="nav-cta" href="items.html?v=7">Mở Web JEI</a>
     </div>
   </header>
 
+  <div class="hero">
+    <div class="hero-inner">
+      <h1>Hướng dẫn <span>Khảm ngọc &amp; Ép đá</span> từ đầu đến Mythic</h1>
+      <p>Tách riêng hoàn toàn mảng Apotheosis. Làm đúng 6 bước dưới đây để nâng trang bị thường lên đồ Mythic 4 lỗ ngọc Hoàn Mỹ.</p>
+      <a class="btn-primary" href="items.html?v=7&mod=apotheosis">Xem đồ Apotheosis trong JEI</a>
+    </div>
+  </div>
+
   <main class="wrap">
-    <div class="hero">
-      <h1>💎 Giáo Trình <span>Khảm Ngọc, Ép Đá &amp; Đồ Mythic</span></h1>
-      <p><strong>Chỉ riêng mảng Apotheosis</strong> — không dính phép thuật hay kỹ năng. Bạn chỉ cần làm đúng lần lượt từ <strong>Bài 1 → Bài 6</strong> dưới đây là biến cây kiếm sắt bình thường thành <strong>vũ khí Mythic 4 lỗ ngọc Hoàn Mỹ</strong>!</p>
-    </div>
+    <section>
+      <h2>Thực hành từng bước</h2>
 
-    <h2>Phần 1 · Thực Hành Từng Bước (Cầm Tay Chỉ Việc)</h2>
-
-    <div class="lesson">
-      <div class="lesson-head"><span class="lesson-title">Bật Tầng Thế Giới (World Tiers) để rơi Ngọc &amp; Đồ xịn</span><span class="step-badge">BÀI 1</span></div>
-      <ol class="do-list">
-        <li>Vào game, bấm tổ hợp phím <strong><code>Ctrl + T</code></strong>.</li>
-        <li>Bạn sẽ thấy 5 bậc thang từ thấp tới cao: <strong>Haven → Frontier → Ascent → Summit → Pinnacle</strong>.</li>
-        <li>Hoàn thành điều kiện ghi trên màn hình (mặc đủ set đồ phẩm chất / hạ boss) rồi bấm kích hoạt bậc cao hơn.</li>
-      </ol>
-      <div class="tip">💡 <strong>Mẹo thầy dặn:</strong> Đừng vội nhảy lên <em>Pinnacle</em> khi giáp còn yếu! Tầng càng cao quái đánh càng đau, đổi lại tỉ lệ rơi <strong>đồ Cam (Mythic)</strong> và <strong>Ngọc Hoàn Mỹ (Perfect)</strong> tăng gấp nhiều lần.</div>
-    </div>
-
-    <div class="lesson">
-      <div class="lesson-head"><span class="lesson-title">Kiếm 2 Nguyên Liệu Gốc: Bụi Ngọc (<code>Gem Dust</code>) &amp; Nguyên Liệu Độ Hiếm</span><span class="step-badge">BÀI 2</span></div>
-      <ol class="do-list">
-        <li><strong>Lấy <code>Gem Dust</code> (Bụi Ngọc):</strong> Vứt mấy viên ngọc cấp thấp (Cracked/Chipped) xuống sàn đá, đặt 1 cái <strong>Đe (Anvil)</strong> cao hơn 2 block rồi phá block đỡ cho Đe rơi đè xuống ngọc → thu ngay Bụi Ngọc!</li>
-        <li><strong>Lấy <code>Rarity Material</code> (Nguyên liệu phẩm chất):</strong> Chế <strong><code>Salvaging Table</code></strong> (Bàn Tách Đồ). Bỏ mọi vũ khí/giáp có tên màu Xanh lá / Xanh dương / Tím / Cam mà bạn không dùng vào → tách ra mảnh độ hiếm tương ứng!</li>
-      </ol>
-      <div class="jei-links">
-        <a class="jei-btn" href="items.html?v=6#apotheosis:gem_dust">🧊 Xem Bụi Ngọc</a>
-        <a class="jei-btn" href="items.html?v=6#apotheosis:salvaging_table">🧊 Xem công thức Bàn Tách Đồ</a>
+      <div class="lesson">
+        <div class="lesson-head"><span class="lesson-title">Bật Tầng Thế Giới (World Tiers)</span><span class="lesson-step">Bước 1</span></div>
+        <ol>
+          <li>Vào game bấm <code>Ctrl + T</code> để mở 5 bậc: Haven, Frontier, Ascent, Summit và Pinnacle.</li>
+          <li>Hoàn thành điều kiện ghi trên màn hình rồi bấm kích hoạt bậc cao hơn.</li>
+        </ol>
+        <div class="note-ok">Mẹo: Tầng càng cao quái đánh càng đau, đổi lại tỉ lệ rơi đồ cam (Mythic) và ngọc Hoàn Mỹ tăng rất mạnh.</div>
       </div>
-    </div>
 
-    <div class="lesson">
-      <div class="lesson-head"><span class="lesson-title">Ép Nâng Cấp Viên Ngọc Lên Cấp Cao Hơn</span><span class="step-badge">BÀI 3</span></div>
-      <ol class="do-list">
-        <li>Chế và đặt <strong><code>Gem Cutting Table</code></strong> (Bàn Cắt Ngọc).</li>
-        <li>Mở bàn lên, đặt đúng <strong>4 thứ</strong>:
-          <ul>
-            <li>Ô giữa: <strong>1 viên ngọc</strong> bạn muốn nâng cấp.</li>
-            <li>Ô phụ: <strong>1 viên ngọc GIỐNG HỆT</strong> (cùng loại, cùng cấp).</li>
-            <li>Ô bụi: <strong><code>Gem Dust</code></strong>.</li>
-            <li>Ô phẩm chất: <strong><code>Rarity Material</code></strong> đúng màu viền của viên ngọc.</li>
-          </ul>
-        </li>
-        <li>Bấm lấy kết quả → nhận viên ngọc cấp cao hơn (chỉ số tăng vọt!).</li>
-      </ol>
-      <div class="warn">⚠️ <strong>Lỗi hay gặp:</strong> Đặt 2 viên ngọc <em>khác cấp</em> hoặc sai màu <em>Rarity Material</em> thì bàn sẽ không cho ép!</div>
-      <div class="jei-links"><a class="jei-btn" href="items.html?v=6#apotheosis:gem_cutting_table">🧊 Xem công thức Bàn Cắt Ngọc</a></div>
-    </div>
-
-    <div class="lesson">
-      <div class="lesson-head"><span class="lesson-title">Đục Lỗ Khảm, Gắn Ngọc &amp; Tháo Ngọc An Toàn</span><span class="step-badge">BÀI 4</span></div>
-      <ol class="do-list">
-        <li><strong>Đục thêm lỗ khảm:</strong> Ra <strong>Bàn Rèn (Smithing Table)</strong> → đặt <em>[Vũ khí/Giáp] + <code>Sigil of Socketing</code></em> → mỗi lần mở thêm 1 lỗ (tối đa 3–4 lỗ).</li>
-        <li><strong>Khảm Ngọc vào lỗ:</strong> Vẫn ở <strong>Smithing Table</strong> → đặt <em>[Vũ khí/Giáp đã có lỗ trống] + [Viên Ngọc]</em> → bấm lấy ra!</li>
-        <li><strong>Tháo Ngọc cũ (khi có ngọc xịn hơn):</strong> Đặt <em>[Trang bị đã khảm] + <code>Sigil of Withdrawal</code></em> vào Smithing Table → tháo toàn bộ ngọc ra nguyên vẹn, không vỡ đồ!</li>
-      </ol>
-      <div class="tip">💡 <strong>Nhớ kỹ:</strong> Mỗi viên ngọc ghi rõ loại đồ được phép khảm (ví dụ: chỉ gắn vào <em>Kiếm</em>, <em>Cung</em>, <em>Giáp ngực</em> hay <em>Mũ</em>).</div>
-      <div class="jei-links">
-        <a class="jei-btn" href="items.html?v=6#apotheosis:sigil_of_socketing">🧊 Xem Sigil of Socketing</a>
-        <a class="jei-btn" href="items.html?v=6#apotheosis:sigil_of_withdrawal">🧊 Xem Sigil of Withdrawal</a>
+      <div class="lesson">
+        <div class="lesson-head"><span class="lesson-title">Kiếm Bụi Ngọc (Gem Dust) và nguyên liệu độ hiếm</span><span class="lesson-step">Bước 2</span></div>
+        <ol>
+          <li>Vứt ngọc cấp thấp xuống sàn đá, đặt một cái Đe (Anvil) cao hơn 2 block rồi phá đỡ để Đe rơi đè xuống lấy <code>Gem Dust</code>.</li>
+          <li>Chế <code>Salvaging Table</code> (Bàn tách đồ), bỏ vũ khí/giáp phẩm chất không dùng vào để tách ra <code>Rarity Material</code> đúng màu viền.</li>
+        </ol>
+        <div class="inline-links">
+          <a href="items.html?v=7#apotheosis:gem_dust">Xem Gem Dust</a>
+          <a href="items.html?v=7#apotheosis:salvaging_table">Công thức Salvaging Table</a>
+        </div>
       </div>
-    </div>
 
-    <div class="lesson">
-      <div class="lesson-head"><span class="lesson-title">Đập Dòng Mythic (Reforging) Cho Trang Bị</span><span class="step-badge">BÀI 5</span></div>
-      <ol class="do-list">
-        <li>Chế <strong><code>Reforging Table</code></strong> (loại xịn; loại <em>Simple</em> chỉ roll được tới Rare!).</li>
-        <li>Chuẩn bị: <strong>Trang bị</strong> + <strong><code>Rarity Material</code></strong> + <strong><code>Gem Dust</code></strong> + <strong>cấp XP</strong>.</li>
-        <li>Mở bàn, chọn 1 trong 3 dòng thuộc tính ngẫu nhiên bên phải rồi bấm Reforge → đồ lập tức lên phẩm chất <strong>Tím / Cam</strong> kèm các dòng khủng (Hút máu, Chí mạng, Xuyên giáp, %HP!).</li>
-      </ol>
-      <div class="jei-links"><a class="jei-btn" href="items.html?v=6#apotheosis:reforging_table">🧊 Xem công thức Reforging Table</a></div>
-    </div>
-
-    <div class="lesson">
-      <div class="lesson-head"><span class="lesson-title">Phù Phép Vượt Cấp (Eterna · Quanta · Arcana)</span><span class="step-badge">BÀI 6</span></div>
-      <div class="grid-3" style="margin-top:8px">
-        <div class="card" style="border-top:3px solid var(--violet)"><h3>🟣 Eterna (Tối đa 100+)</h3><p>Quyết định <strong>cấp phù phép cao nhất</strong>. Thay kệ sách gỗ thường bằng <em>Hellshelf, Seashelf, Endshelf, Sculkshelf...</em></p></div>
-        <div class="card" style="border-top:3px solid var(--red)"><h3>🔴 Quanta (Biến động)</h3><p>Tăng sức mạnh tối đa nhưng dễ roll hụt. Đặt thêm kệ <strong>Rectification (Amethyst / Sightshelf)</strong> để khóa sàn cao!</p></div>
-        <div class="card" style="border-top:3px solid var(--gold)"><h3>🟡 Arcana (Độ hiếm)</h3><p>Càng cao càng dễ ra <strong>nhiều dòng phép cùng lúc</strong> và mở khóa các dòng phù phép siêu hiếm.</p></div>
+      <div class="lesson">
+        <div class="lesson-head"><span class="lesson-title">Ép nâng cấp viên ngọc lên cấp cao hơn</span><span class="lesson-step">Bước 3</span></div>
+        <ol>
+          <li>Chế và mở <code>Gem Cutting Table</code>.</li>
+          <li>Đặt đủ 4 thành phần: 2 viên ngọc giống hệt nhau (cùng loại, cùng cấp), <code>Gem Dust</code>, và <code>Rarity Material</code> cùng màu độ hiếm.</li>
+        </ol>
+        <div class="note-warn">Lưu ý: Nếu đặt 2 viên ngọc khác cấp hoặc sai màu nguyên liệu độ hiếm, bàn sẽ không cho ép.</div>
+        <div class="inline-links"><a href="items.html?v=7#apotheosis:gem_cutting_table">Công thức Gem Cutting Table</a></div>
       </div>
-    </div>
 
-    <h2>Phần 2 · Tra Cứu Toàn Bộ Ngọc Khảm Apotheosis (<span id="gemCount">0</span> loại)</h2>
-    <div class="search-bar">
-      <input id="gemSearch" type="search" placeholder="Tìm tên ngọc hoặc chỉ số (vd: crit, health, armor, damage, speed)..." />
-      <select id="gemDim"><option value="">Mọi chiều không gian</option></select>
-    </div>
-    <div class="grid-3" id="gemGrid"></div>
+      <div class="lesson">
+        <div class="lesson-head"><span class="lesson-title">Đục lỗ khảm, gắn ngọc và tháo ngọc an toàn</span><span class="lesson-step">Bước 4</span></div>
+        <ol>
+          <li>Đục lỗ trên <code>Smithing Table</code>: đặt trang bị cùng <code>Sigil of Socketing</code> (mỗi lần mở thêm 1 lỗ, tối đa 3 đến 4 lỗ).</li>
+          <li>Khảm ngọc: vẫn ở <code>Smithing Table</code>, đặt trang bị có lỗ trống cùng viên ngọc tương thích.</li>
+          <li>Tháo ngọc cũ: đặt trang bị đã khảm cùng <code>Sigil of Withdrawal</code> để tháo nguyên vẹn không vỡ đồ.</li>
+        </ol>
+        <div class="inline-links">
+          <a href="items.html?v=7#apotheosis:sigil_of_socketing">Xem Sigil of Socketing</a>
+          <a href="items.html?v=7#apotheosis:sigil_of_withdrawal">Xem Sigil of Withdrawal</a>
+        </div>
+      </div>
+
+      <div class="lesson">
+        <div class="lesson-head"><span class="lesson-title">Roll dòng thuộc tính Mythic (Reforging)</span><span class="lesson-step">Bước 5</span></div>
+        <ol>
+          <li>Chế <code>Reforging Table</code> (bản thường chỉ roll tới Rare).</li>
+          <li>Đặt trang bị, <code>Rarity Material</code>, <code>Gem Dust</code> và chuẩn bị cấp XP rồi chọn 1 trong 3 dòng thuộc tính bên phải.</li>
+        </ol>
+        <div class="inline-links"><a href="items.html?v=7#apotheosis:reforging_table">Công thức Reforging Table</a></div>
+      </div>
+
+      <div class="lesson">
+        <div class="lesson-head"><span class="lesson-title">Phù phép vượt cấp (Eterna, Quanta, Arcana)</span><span class="lesson-step">Bước 6</span></div>
+        <div class="grid-3" style="margin-top:12px">
+          <div class="panel"><h3>Eterna</h3><p>Quyết định cấp phù phép tối đa (lên tới 100+). Tăng bằng Hellshelf, Seashelf, Endshelf, Sculkshelf.</p></div>
+          <div class="panel"><h3>Quanta</h3><p>Độ biến động sức mạnh phép. Đặt thêm kệ Rectification (Amethyst, Sightshelf) để tránh roll thấp.</p></div>
+          <div class="panel"><h3>Arcana</h3><p>Tăng tỉ lệ ra nhiều dòng phép cùng lúc và mở khóa các dòng phù phép hiếm.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Tra cứu toàn bộ ngọc khảm Apotheosis</h2>
+      <p class="sec-sub">Hiện có <span id="gemCount">0</span> loại ngọc trong server. Lọc theo chiều không gian rơi hoặc chỉ số bạn cần.</p>
+      <div class="controls">
+        <input id="gemSearch" type="search" placeholder="Tìm tên ngọc hoặc chỉ số (crit, health, armor, damage, speed)..." />
+        <select id="gemDim"><option value="">Mọi chiều không gian</option></select>
+      </div>
+      <div class="grid-3" id="gemGrid"></div>
+    </section>
   </main>
+
+  <footer>ConDanMC RPG · <a href="index.html">Trang chủ</a> · <a href="phep.html">Phép thuật</a> · <a href="kynang.html">Kỹ năng &amp; Phím</a> · <a href="items.html?v=7">Web JEI</a></footer>
 
   <script>
     var GEMS = [];
@@ -157,8 +123,8 @@
         return true;
       });
       document.getElementById('gemGrid').innerHTML=list.map(function(g){
-        return '<div class="d-card"><div style="display:flex;justify-content:space-between;gap:6px;margin-bottom:4px"><b>💎 '+esc(g.vi)+'</b><span class="pill">'+esc((g.dims||[]).join(', '))+'</span></div><div style="font-size:12.5px;color:#cbd5e1"><b>Chỉ số:</b> '+esc((g.bonuses||[]).join(' • '))+'</div></div>';
-      }).join('') || '<div class="card">Không tìm thấy ngọc phù hợp.</div>';
+        return '<div class="data-item"><div class="data-item-top"><span class="data-item-title">'+esc(g.vi)+'</span><span class="data-item-meta">'+esc((g.dims||[]).join(', '))+'</span></div><div class="data-item-desc">'+esc((g.bonuses||[]).join(', '))+'</div></div>';
+      }).join('') || '<p class="meta">Không tìm thấy ngọc phù hợp.</p>';
     }
     document.getElementById('gemSearch').addEventListener('input',render);
     document.getElementById('gemDim').addEventListener('change',render);

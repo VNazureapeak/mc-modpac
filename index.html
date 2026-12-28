@@ -3,874 +3,139 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ConDanMC RPG · Bách Khoa Toàn Thư Server NeoForge 1.21.1</title>
-  <style>
-    :root {
-      --bg: #0a0d16;
-      --bg2: #111625;
-      --card: #161c2e;
-      --card2: #1c243a;
-      --border: #2a3450;
-      --text: #eef2fa;
-      --muted: #98a4be;
-      --gold: #f5b942;
-      --violet: #a78bfa;
-      --cyan: #38bdf8;
-      --green: #4ade80;
-      --red: #f87171;
-      --orange: #fb923c;
-    }
-    * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
-    body {
-      margin: 0; background: var(--bg); color: var(--text);
-      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-      line-height: 1.6;
-      background-image:
-        radial-gradient(ellipse 80% 45% at 50% -10%, rgba(167,139,250,.15), transparent),
-        radial-gradient(ellipse 60% 35% at 85% 15%, rgba(56,189,248,.10), transparent);
-    }
-    a { color: var(--cyan); text-decoration: none; }
-    a:hover { text-decoration: underline; }
-    code {
-      font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
-      background: #0e1320; border: 1px solid var(--border);
-      padding: 2px 6px; border-radius: 6px; font-size: .88em; color: var(--gold);
-    }
-
-    /* Sticky Top Nav */
-    .navbar {
-      position: sticky; top: 0; z-index: 100;
-      background: rgba(10, 13, 22, 0.88);
-      backdrop-filter: blur(12px);
-      border-bottom: 1px solid var(--border);
-    }
-    .nav-inner {
-      max-width: 1260px; margin: 0 auto; padding: 10px 18px;
-      display: flex; align-items: center; gap: 12px; flex-wrap: wrap;
-    }
-    .logo { font-weight: 900; font-size: 17px; color: var(--gold); letter-spacing: .3px; display: flex; align-items: center; gap: 8px; }
-    .nav-links { display: flex; gap: 4px; flex-wrap: wrap; margin-left: 8px; }
-    .nav-links a {
-      color: #cbd5e1; font-size: 13px; font-weight: 600;
-      padding: 6px 10px; border-radius: 8px; transition: .15s;
-    }
-    .nav-links a:hover { background: #1c243a; color: #fff; text-decoration: none; }
-    .nav-cta {
-      margin-left: auto;
-      background: linear-gradient(135deg, #f5b942, #ea8c25);
-      color: #15120a !important; font-weight: 800; font-size: 13px;
-      padding: 7px 14px; border-radius: 999px;
-      box-shadow: 0 4px 16px rgba(245,185,66,.28);
-    }
-    .nav-cta:hover { filter: brightness(1.07); text-decoration: none; }
-
-    /* Container & Hero */
-    .wrap { max-width: 1260px; margin: 0 auto; padding: 22px 18px 80px; }
-    .hero {
-      background: linear-gradient(135deg, rgba(28,36,58,.92), rgba(16,20,35,.95));
-      border: 1px solid var(--border); border-radius: 20px;
-      padding: 32px 28px; position: relative; overflow: hidden;
-      margin-bottom: 24px;
-    }
-    .hero-badge {
-      display: inline-flex; align-items: center; gap: 6px;
-      background: rgba(167,139,250,.15); border: 1px solid rgba(167,139,250,.4);
-      color: #ddd6fe; font-size: 12px; font-weight: 700;
-      padding: 4px 12px; border-radius: 999px; margin-bottom: 12px;
-    }
-    .hero h1 { margin: 0 0 10px; font-size: clamp(26px, 4vw, 38px); font-weight: 900; line-height: 1.15; }
-    .hero h1 span { background: linear-gradient(90deg, #f5b942, #fde68a, #38bdf8); -webkit-background-clip: text; color: transparent; }
-    .hero p { color: var(--muted); max-width: 780px; margin: 0 0 20px; font-size: 15px; }
-    .hero-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 22px; }
-    .btn {
-      display: inline-flex; align-items: center; gap: 7px;
-      padding: 10px 18px; border-radius: 11px; font-weight: 700; font-size: 14px;
-      border: 1px solid var(--border); background: var(--card2); color: #fff; cursor: pointer;
-    }
-    .btn:hover { border-color: var(--cyan); text-decoration: none; }
-    .btn-primary {
-      background: linear-gradient(135deg, #f5b942, #e88b20);
-      color: #161209; border-color: transparent;
-      box-shadow: 0 6px 22px rgba(245,185,66,.26);
-    }
-    .btn-violet {
-      background: linear-gradient(135deg, #7c3aed, #5b21b6);
-      border-color: rgba(167,139,250,.5);
-    }
-
-    .stat-grid {
-      display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px;
-    }
-    .stat-box {
-      background: rgba(10,13,22,.65); border: 1px solid var(--border);
-      border-radius: 12px; padding: 12px 14px;
-    }
-    .stat-num { font-size: 22px; font-weight: 900; color: var(--gold); line-height: 1.1; }
-    .stat-lbl { font-size: 12px; color: var(--muted); margin-top: 3px; }
-
-    /* Section Header */
-    section { margin-top: 36px; scroll-margin-top: 76px; }
-    .sec-head { margin-bottom: 16px; }
-    .sec-head h2 {
-      margin: 0 0 4px; font-size: 22px; font-weight: 800;
-      display: flex; align-items: center; gap: 9px;
-    }
-    .sec-head p { margin: 0; color: var(--muted); font-size: 14px; }
-
-    /* Cards & Grids */
-    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 14px; }
-    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(265px, 1fr)); gap: 14px; }
-    .card {
-      background: var(--card); border: 1px solid var(--border);
-      border-radius: 14px; padding: 18px;
-    }
-    .card h3 { margin: 0 0 8px; font-size: 16px; font-weight: 800; color: #fff; }
-    .card p { margin: 0 0 8px; font-size: 13.5px; color: #cbd5e1; }
-    .card ul { margin: 6px 0 0; padding-left: 18px; font-size: 13.5px; color: #cbd5e1; }
-    .card li { margin-bottom: 5px; }
-
-    /* Timeline (Story & 6 Tiers) */
-    .timeline { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; }
-    .tier-card {
-      background: linear-gradient(180deg, #1a2136, #141929);
-      border: 1px solid var(--border); border-radius: 14px; padding: 15px;
-      border-top: 3px solid var(--cyan);
-    }
-    .tier-card.t1 { border-top-color: #4ade80; }
-    .tier-card.t2 { border-top-color: #fb923c; }
-    .tier-card.t3 { border-top-color: #34d399; }
-    .tier-card.t4 { border-top-color: #60a5fa; }
-    .tier-card.t5 { border-top-color: #818cf8; }
-    .tier-card.t6 { border-top-color: #e879f9; }
-    .tier-tag { font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: .5px; color: var(--gold); }
-
-    /* Boss Cards */
-    .boss-card {
-      background: linear-gradient(160deg, #1b2135, #141826);
-      border: 1px solid var(--border); border-radius: 14px; padding: 15px;
-      display: flex; flex-direction: column; gap: 6px;
-    }
-    .boss-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
-    .boss-name { font-weight: 800; font-size: 15.5px; color: #fff; }
-    .pill {
-      font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 999px;
-      background: #101522; border: 1px solid var(--border); color: var(--cyan);
-      white-space: nowrap;
-    }
-    .pill.red { color: #fca5a5; border-color: #5c2424; background: #2a1215; }
-    .pill.gold { color: #fde68a; border-color: #6b531c; background: #2b220e; }
-    .pill.violet { color: #ddd6fe; border-color: #4c3282; background: #1f1636; }
-    .pill.green { color: #86efac; border-color: #1f5c35; background: #102819; }
-    .boss-meta { font-size: 12.5px; color: #cbd5e1; }
-    .boss-meta b { color: #fff; }
-
-    /* 3x3 End Key Recipe */
-    .recipe-box {
-      display: flex; align-items: center; justify-content: center; gap: 18px; flex-wrap: wrap;
-      background: #121726; border: 1px solid var(--border); border-radius: 14px; padding: 18px; margin-bottom: 16px;
-    }
-    .grid-3x3 { display: grid; grid-template-columns: repeat(3, minmax(92px, 124px)); gap: 6px; }
-    .rslot {
-      background: #1d2438; border: 1px solid #354162; border-radius: 9px;
-      padding: 8px 6px; text-align: center; font-size: 11.5px;
-    }
-    .rslot b { display: block; color: var(--gold); font-size: 11.5px; }
-    .rslot span { color: var(--muted); font-size: 10.5px; }
-    .res-slot {
-      background: linear-gradient(135deg, #33270d, #1f1708);
-      border: 2px solid var(--gold); border-radius: 12px;
-      padding: 16px 20px; text-align: center;
-    }
-    .res-slot b { display: block; color: var(--gold); font-size: 15px; }
-    .res-slot span { color: #e2e8f0; font-size: 12px; }
-
-    /* Class Cards */
-    .cls-card {
-      background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 16px;
-      display: flex; flex-direction: column; gap: 8px;
-    }
-    .cls-stat-row { display: flex; flex-wrap: wrap; gap: 6px; }
-    .cls-skill {
-      background: #111624; border-left: 3px solid var(--gold); border-radius: 8px;
-      padding: 9px 11px; font-size: 12.5px; color: #dbe3f3;
-    }
-
-    /* Interactive Encyclopedia Tabs & Search */
-    .tabs { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
-    .tab-btn {
-      background: var(--card2); border: 1px solid var(--border); color: #cbd5e1;
-      padding: 8px 14px; border-radius: 10px; font-size: 13px; font-weight: 700;
-      cursor: pointer; transition: .15s;
-    }
-    .tab-btn:hover { border-color: var(--cyan); color: #fff; }
-    .tab-btn.active { background: var(--gold); color: #161208; border-color: var(--gold); }
-
-    .search-bar {
-      display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 12px;
-    }
-    .search-bar input, .search-bar select {
-      background: #0e1320; border: 1px solid var(--border); color: #fff;
-      padding: 9px 13px; border-radius: 10px; font-size: 13.5px; outline: none;
-    }
-    .search-bar input { flex: 1; min-width: 220px; }
-    .search-bar input:focus { border-color: var(--gold); }
-
-    .data-grid {
-      display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 10px;
-    }
-    .d-card {
-      background: #131828; border: 1px solid var(--border); border-radius: 11px;
-      padding: 12px 14px; display: flex; flex-direction: column; gap: 5px;
-    }
-    .d-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
-    .d-title { font-weight: 700; font-size: 13.5px; color: #fff; }
-    .d-sub { font-size: 11.5px; color: var(--muted); font-style: italic; }
-    .d-desc { font-size: 12.5px; color: #cbd5e1; line-height: 1.45; }
-    .d-foot { margin-top: auto; padding-top: 6px; display: flex; align-items: center; justify-content: space-between; gap: 6px; font-size: 11px; color: var(--muted); }
-
-    table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
-    th, td { text-align: left; padding: 9px 12px; border-bottom: 1px solid var(--border); }
-    th { background: #121726; color: var(--gold); font-weight: 700; }
-    .tbl-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: 12px; background: var(--card); }
-
-    .more-wrap { text-align: center; margin-top: 14px; }
-    footer {
-      margin-top: 56px; padding-top: 20px; border-top: 1px solid var(--border);
-      text-align: center; color: var(--muted); font-size: 12.5px;
-    }
-  </style>
+  <title>ConDanMC RPG · Cẩm nang server NeoForge 1.21.1</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css?v=7" />
 </head>
 <body>
   <header class="navbar">
     <div class="nav-inner">
-      <div class="logo">⚔️ ConDanMC RPG</div>
+      <a class="brand" href="index.html">ConDanMC <span>RPG</span></a>
       <nav class="nav-links">
-        <a href="#story">Cốt truyện</a>
-        <a href="#bosses">Boss</a>
-        <a href="ngoc.html">💎 Khảm Ngọc</a>
-        <a href="phep.html">✨ Phép Thuật</a>
-        <a href="kynang.html">🌳 Kỹ Năng &amp; Phím</a>
-        <a href="faq.html">Hỏi Đáp Nhanh</a>
-        <a href="#join">Vào Server</a>
+        <a class="active" href="index.html">Trang chủ</a>
+        <a href="ngoc.html">Khảm ngọc</a>
+        <a href="phep.html">Phép thuật</a>
+        <a href="kynang.html">Kỹ năng &amp; Phím</a>
+        <a href="faq.html">Hỏi đáp</a>
       </nav>
-      <a class="nav-cta" href="items.html?v=6">🔎 Mở Web JEI (3D + 2D)</a>
+      <a class="nav-cta" href="items.html?v=7">Mở Web JEI</a>
     </div>
   </header>
 
-  <main class="wrap">
-    <!-- HERO -->
-    <div class="hero">
-      <div class="hero-badge">NeoForge 1.21.1 · AutoModpack v5 · Việt Hóa 100% · Chơi tại sur.condanmc.online</div>
-      <h1>Bách Khoa Toàn Thư <span>ConDanMC RPG</span></h1>
-      <p>
-        Cẩm nang tổng hợp toàn diện nhất của server: <strong>Cốt truyện 6 chiều không gian</strong>, <strong>cách tìm &amp; triệu hồi mọi Boss</strong>,
-        <strong>ép đá khảm ngọc Apotheosis</strong>, <strong>hệ thống phép thuật</strong>, <strong>toàn bộ kỹ năng server + kỹ năng mod</strong>,
-        <strong>phím tắt</strong>, <strong>159 mod</strong> và <strong>Web JEI 3D/2D trực quan</strong>.
-      </p>
-      <div class="hero-actions">
-        <a class="btn btn-primary" href="items.html?v=6">🧊 Mở Web JEI Toàn Năng (14.225 đồ · 4.178 khối 3D · 11.620 công thức)</a>
-        <a class="btn btn-violet" href="phep.html">✨ Giáo Trình Phép Thuật (A→Z)</a>
-        <a class="btn" href="ngoc.html">💎 Giáo Trình Khảm Ngọc &amp; Ép Đá</a>
-        <a class="btn" href="kynang.html">🌳 Kỹ Năng &amp; Chỉnh Trùng Phím</a>
-      </div>
-      <div class="stat-grid">
-        <div class="stat-box"><div class="stat-num">14.225</div><div class="stat-lbl">Vật phẩm &amp; Block (3D/2D)</div></div>
-        <div class="stat-box"><div class="stat-num">11.620</div><div class="stat-lbl">Công thức mọi loại bàn</div></div>
-        <div class="stat-box"><div class="stat-num">159</div><div class="stat-lbl">Mod đang chạy ổn định</div></div>
-        <div class="stat-box"><div class="stat-num">867+</div><div class="stat-lbl">Phép thuật &amp; Kỹ năng mod</div></div>
-        <div class="stat-box"><div class="stat-num">5M HP</div><div class="stat-lbl">Rồng Ender Cổ Đại (3 Phase)</div></div>
-        <div class="stat-box"><div class="stat-num">48</div><div class="stat-lbl">Loại Ngọc Khảm Apotheosis</div></div>
-      </div>
+  <div class="hero">
+    <div class="hero-inner">
+      <h1>Chinh phục <span>ConDanMC RPG</span> từ bước đầu đến Rồng Cổ Đại</h1>
+      <p>Cẩm nang server NeoForge 1.21.1 tại <code>sur.condanmc.online</code>: cốt truyện 6 tầng thế giới, 9 Siêu Boss, phép thuật, khảm ngọc và Web JEI đầy đủ công thức.</p>
+      <a class="btn-primary" href="items.html?v=7">Mở Web JEI (3D &amp; 2D)</a>
     </div>
+  </div>
 
-    <!-- 1. STORYLINE & 6-TIER PROGRESSION -->
+  <main class="wrap">
     <section id="story">
-      <div class="sec-head">
-        <h2>📜 1. Cốt Truyện &amp; Hành Trình 6 Tầng Thế Giới</h2>
-        <p>Thế giới đang bị ăn mòn bởi <strong>Lệch Nhịp Thời Gian</strong>: quái vật mạnh dần theo từng ngày server vận hành (<code>/mobday</code>), còn <strong>Cổng The End</strong> đã bị phong ấn bởi 9 Thánh Vật của 9 Siêu Boss cổ đại.</p>
-      </div>
-      <div class="timeline">
-        <div class="tier-card t1">
-          <div class="tier-tag">Tầng 1 · Khởi Đầu</div>
-          <h3>🌲 Overworld</h3>
-          <p>Chọn nghề <code>/class</code>, mở cây kỹ năng <code>K</code>, làm chuỗi nhiệm vụ FTB Quests, nâng cấp giáp &amp; khám phá hang động tìm <strong>Ferrous Wroughtnaut</strong>, <strong>Captain Cornelia</strong> và <strong>Rồng Lửa Ice &amp; Fire</strong>.</p>
-        </div>
-        <div class="tier-card t2">
-          <div class="tier-tag">Tầng 2 · Hỏa Ngục</div>
-          <h3>🔥 The Nether</h3>
-          <p>Xây khung Obsidian + Bật lửa. Farm nguyên liệu Netherite, mở khóa tầng thế giới Apotheosis (<code>Ctrl + T</code>) và săn 2 Siêu Boss Cataclysm: <strong>Ignis</strong> &amp; <strong>Netherite Monstrosity</strong>.</p>
-        </div>
-        <div class="tier-card t3">
-          <div class="tier-tag">Tầng 3 · Rừng Hoàng Hôn</div>
-          <h3>🌿 Twilight Forest</h3>
-          <p>Đào hố nước <strong>2×2×1</strong>, trồng hoa/cây quanh viền rồi <strong>ném 1 Kim Cương</strong> xuống nước. Vượt chuỗi tiến trình Naga → Lich → Minoshroom để hạ <strong>Hydra</strong> lấy <em>Hydra Trophy</em>.</p>
-        </div>
-        <div class="tier-card t4">
-          <div class="tier-tag">Tầng 4 · Thiên Giới</div>
-          <h3>☁️ The Aether</h3>
-          <p>Xây khung cổng bằng <strong>Đá phát sáng (Glowstone)</strong> rồi đổ <strong>Xô nước</strong> vào trong. Chinh phục Silver Dungeon (đủ 10 Huy Chương) để thách đấu <strong>Valkyrie Queen</strong>.</p>
-        </div>
-        <div class="tier-card t5">
-          <div class="tier-tag">Tầng 5 · Vực Sâu Cổ Đại</div>
-          <h3>👁️ Deep Dark &amp; Otherside</h3>
-          <p>Hạ <strong>Warden</strong> tại Ancient City để lấy <em>Heart of the Deep</em> — dùng kích hoạt khung đá trung tâm mở cổng sang <strong>The Otherside</strong> săn đồ Warden siêu cấp.</p>
-        </div>
-        <div class="tier-card t6">
-          <div class="tier-tag">Tầng 6 → Đại Kết Cục</div>
-          <h3>🌌 Eternal Starlight &amp; The End</h3>
-          <p>Khám phá chiều không gian ánh sao, sau đó gom đủ <strong>9 Thánh Vật</strong> ghép <strong>Chìa Khóa The End</strong> → mở thẳng Cổng The End đối đầu <strong>Rồng Ender Cổ Đại 5.000.000 HP</strong>!</p>
-        </div>
-      </div>
-
-      <div class="card" style="margin-top:14px">
-        <h3>📖 Chuỗi Nhiệm Vụ Chính Tuyến (FTB Quests trong game)</h3>
-        <p>Mở sách nhiệm vụ ngay góc trên bên trái khi bấm <code>E</code> (hoặc nút FTB Quests) để nhận thưởng Loot Common / Rare / Boss qua từng chặng:</p>
-        <div id="questsBox" class="data-grid" style="margin-top:10px"></div>
+      <h2>Hành trình 6 tầng thế giới</h2>
+      <p class="sec-sub">Thế giới mạnh dần theo từng ngày server vận hành (<code>/mobday</code>). Cổng The End đã bị phong ấn, cần gom đủ 9 Thánh Vật Siêu Boss để ghép Chìa Khóa.</p>
+      <div class="grid-3">
+        <div class="panel"><h3>Overworld</h3><p>Chọn nghề <code>/class</code>, nâng cây kỹ năng <code>K</code>, săn Ferrous Wroughtnaut, Captain Cornelia và Rồng Lửa Ice &amp; Fire.</p></div>
+        <div class="panel"><h3>The Nether</h3><p>Xây khung Obsidian + Bật lửa. Mở tầng thế giới <code>Ctrl+T</code> và hạ 2 boss Cataclysm: Ignis cùng Netherite Monstrosity.</p></div>
+        <div class="panel"><h3>Twilight Forest</h3><p>Đào hố nước 2×2×1, trồng hoa quanh viền rồi ném 1 Kim Cương xuống nước. Hạ Naga, Lich, Minoshroom rồi tới Hydra.</p></div>
+        <div class="panel"><h3>The Aether</h3><p>Xây khung cổng bằng Glowstone rồi đổ nước vào trong. Gom đủ 10 Victory Medal trong Silver Dungeon để đấu Valkyrie Queen.</p></div>
+        <div class="panel"><h3>Deep Dark &amp; Otherside</h3><p>Hạ Warden ở Ancient City lấy Heart of the Deep, kích hoạt khung đá trung tâm mở cổng sang The Otherside.</p></div>
+        <div class="panel"><h3>Eternal Starlight &amp; The End</h3><p>Khám phá chiều ánh sao, sau đó ghép Chìa Khóa The End mở thẳng cổng đối đầu Ender Dragon 5.000.000 HP (3 Phase).</p></div>
       </div>
     </section>
 
-    <!-- 2. FIND & SUMMON ALL BOSSES -->
     <section id="bosses">
-      <div class="sec-head">
-        <h2>🐉 2. Cách Tìm &amp; Triệu Hồi Toàn Bộ Boss</h2>
-        <p><strong>Mẹo tìm siêu nhanh:</strong> Dùng <strong>Nature's Compass</strong> (tìm quần xã/biome) và <strong>Explorer's Compass</strong> (tìm công trình/structure), cộng thêm các <strong>Mắt định vị của Cataclysm</strong> (<em>Eye of Flame, Eye of Monstrous, Eye of Abyss...</em>).</p>
-      </div>
+      <h2>Chìa Khóa The End &amp; 9 Siêu Boss</h2>
+      <p class="sec-sub">Công thức Mắt Ender thường vẫn mở để chế đồ mod và ném tìm Stronghold, nhưng bị chặn gắn vào khung cổng. Xếp đủ 9 Thánh Vật bất kỳ ô nào trên bàn 3×3 để ghép chìa khóa.</p>
 
-      <div class="recipe-box">
-        <div>
-          <div style="font-weight:800;margin-bottom:8px;color:var(--gold);text-align:center">🔑 Công Thức Ghép Chìa Khóa The End (xếp bất kỳ ô nào trên bàn 3×3)</div>
-          <div class="grid-3x3">
-            <div class="rslot"><b>Ignitium Ingot</b><span>1. Ignis</span></div>
-            <div class="rslot"><b>Monstrous Horn</b><span>2. Monstrosity</span></div>
-            <div class="rslot"><b>Abyssal Egg</b><span>3. Leviathan</span></div>
-            <div class="rslot"><b>Hydra Trophy</b><span>4. Hydra</span></div>
-            <div class="rslot"><b>Victory Medal</b><span>5. Valkyrie Queen</span></div>
-            <div class="rslot"><b>Heart of the Deep</b><span>6. Warden</span></div>
-            <div class="rslot"><b>Wrought Helmet</b><span>7. Wroughtnaut</span></div>
-            <div class="rslot"><b>Abyssal Amethyst</b><span>8. Cornelia</span></div>
-            <div class="rslot"><b>Fire Dragon Blood</b><span>9. Rồng Lửa</span></div>
-          </div>
+      <div class="recipe-stage">
+        <div class="grid-3x3">
+          <div class="rslot"><b>Ignitium Ingot</b><span>Ignis</span></div>
+          <div class="rslot"><b>Monstrous Horn</b><span>Monstrosity</span></div>
+          <div class="rslot"><b>Abyssal Egg</b><span>Leviathan</span></div>
+          <div class="rslot"><b>Hydra Trophy</b><span>Hydra</span></div>
+          <div class="rslot"><b>Victory Medal</b><span>Valkyrie Queen</span></div>
+          <div class="rslot"><b>Heart of the Deep</b><span>Warden</span></div>
+          <div class="rslot"><b>Wrought Helmet</b><span>Wroughtnaut</span></div>
+          <div class="rslot"><b>Abyssal Amethyst</b><span>Cornelia</span></div>
+          <div class="rslot"><b>Fire Dragon Blood</b><span>Rồng Lửa</span></div>
         </div>
-        <div style="font-size:28px;font-weight:900;color:var(--gold)">➜</div>
+        <div style="font-size:1.5rem;color:var(--accent);font-weight:700">→</div>
         <div class="res-slot">
-          <b>1× Chìa Khóa The End</b>
-          <span>Chuột phải vào Khung Cổng tại Stronghold<br>tự động điền 12 ô &amp; mở cổng ngay!</span>
-          <div style="margin-top:8px"><a class="pill gold" href="items.html?v=5#server:end_gate_key">Xem trong Web JEI →</a></div>
+          <b>Chìa Khóa The End</b>
+          <div class="meta">Chuột phải khung cổng tại Stronghold<br>tự động điền kín 12 ô và mở cổng.</div>
+          <div class="inline-links" style="justify-content:center;margin-top:10px"><a href="items.html?v=7#server:end_gate_key">Xem công thức</a></div>
         </div>
       </div>
 
+      <div class="tbl-wrap">
+        <table>
+          <thead><tr><th>Boss</th><th>Vị trí &amp; vật phẩm tìm</th><th>Cách triệu hồi / lấy đồ</th><th>Thánh vật rơi</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Ignis</strong></td><td>Nether · <code>flame_eye</code></td><td>Đặt Burning Ashes lên Altar of Fire ở Burning Arena</td><td><code>Ignitium Ingot</code></td></tr>
+            <tr><td><strong>Netherite Monstrosity</strong></td><td>Nether · <code>monstrous_eye</code></td><td>Có sẵn ở Soul Blacksmith, lại gần tự thức tỉnh</td><td><code>Monstrous Horn</code></td></tr>
+            <tr><td><strong>The Leviathan</strong></td><td>Đáy biển sâu · <code>abyss_eye</code></td><td>Dùng Abyssal Sacrifice vào Altar of the Abyss ở Sunken City</td><td><code>Abyssal Egg</code></td></tr>
+            <tr><td><strong>Hydra</strong></td><td>Twilight Forest · Fire Swamp</td><td>Hạ Naga, Lich, ăn Meef Stroganoff mở khóa đầm lầy lửa</td><td><code>Hydra Trophy</code></td></tr>
+            <tr><td><strong>Valkyrie Queen</strong></td><td>The Aether · Silver Dungeon</td><td>Hạ Valkyrie thường gom đủ 10 Victory Medal rồi thách đấu</td><td><code>Victory Medal</code></td></tr>
+            <tr><td><strong>Warden</strong></td><td>Ancient City (Y ≈ -51)</td><td>Kích hoạt Sculk Shrieker tự nhiên 4 lần</td><td><code>Heart of the Deep</code></td></tr>
+            <tr><td><strong>Ferrous Wroughtnaut</strong></td><td>Overworld · <code>wrought_chamber</code></td><td>Né cú bổ rìu kẹt đất rồi vòng ra chém sau lưng</td><td><code>Wrought Helmet</code></td></tr>
+            <tr><td><strong>Captain Cornelia</strong></td><td>Biển băng Ice Maze</td><td>Thổi kèn Shell Horn tại Ice Maze để gọi boss</td><td><code>Abyssal Amethyst</code></td></tr>
+            <tr><td><strong>Rồng Lửa</strong></td><td>Tổ rồng / hang ngầm Ice &amp; Fire</td><td>Hạ xong cầm bình thủy tinh trống chuột phải xác lấy máu trước khi lột xương</td><td><code>Fire Dragon Blood</code></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="dragon">
+      <h2>Rồng Ender Cổ Đại (5.000.000 HP, 3 Phase)</h2>
+      <p class="sec-sub">Trùm cuối tại The End đòi hỏi cả nhóm phối hợp đủ vai trò Tank, DPS và Trị Liệu.</p>
       <div class="grid-3">
-        <div class="boss-card">
-          <div class="boss-top"><span class="boss-name">1. Ignis</span><span class="pill red">The Nether · Cataclysm</span></div>
-          <div class="boss-meta"><b>Tìm bằng:</b> <code>cataclysm:flame_eye</code> → công trình <em>Burning Arena</em>.</div>
-          <div class="boss-meta"><b>Cách triệu hồi:</b> Đặt <strong>Burning Ashes</strong> lên <em>Altar of Fire</em> ở giữa đấu trường.</div>
-          <div class="boss-meta"><b>Thánh vật rơi:</b> <code>Ignitium Ingot</code> · <b>Cơ chế:</b> Raid Boss Phase 2 ≤ 50% HP, chiêu mỗi 14s.</div>
-        </div>
-        <div class="boss-card">
-          <div class="boss-top"><span class="boss-name">2. Netherite Monstrosity</span><span class="pill red">The Nether · Cataclysm</span></div>
-          <div class="boss-meta"><b>Tìm bằng:</b> <code>cataclysm:monstrous_eye</code> → <em>Soul Blacksmith</em>.</div>
-          <div class="boss-meta"><b>Cách triệu hồi:</b> Xuất hiện sẵn trong lò rèn dung nham — tiến lại gần sẽ thức tỉnh.</div>
-          <div class="boss-meta"><b>Thánh vật rơi:</b> <code>Monstrous Horn</code> · Búa địa chấn &amp; phun dung nham diện rộng.</div>
-        </div>
-        <div class="boss-card">
-          <div class="boss-top"><span class="boss-name">3. The Leviathan</span><span class="pill">Overworld · Đại dương sâu</span></div>
-          <div class="boss-meta"><b>Tìm bằng:</b> <code>cataclysm:abyss_eye</code> → <em>Sunken City</em> dưới đáy biển sâu.</div>
-          <div class="boss-meta"><b>Cách triệu hồi:</b> Dùng <strong>Abyssal Sacrifice</strong> chuột phải vào <em>Altar of the Abyss</em>.</div>
-          <div class="boss-meta"><b>Thánh vật rơi:</b> <code>Abyssal Egg</code> · Chuẩn bị thuốc Thở Dưới Nước &amp; giáp mạnh!</div>
-        </div>
-        <div class="boss-card">
-          <div class="boss-top"><span class="boss-name">4. Hydra</span><span class="pill green">Twilight Forest</span></div>
-          <div class="boss-meta"><b>Tìm bằng:</b> Bản đồ phép (<em>Magic Map</em>) → <em>Fire Swamp</em> (Đầm Lầy Lửa).</div>
-          <div class="boss-meta"><b>Cách triệu hồi:</b> Cần hạ Naga → Lich → ăn <em>Meef Stroganoff</em> (Minoshroom) để gỡ khóa đầm lầy.</div>
-          <div class="boss-meta"><b>Thánh vật rơi:</b> <code>Hydra Trophy</code> · Chém vào miệng lúc nó há ra bắn cầu lửa.</div>
-        </div>
-        <div class="boss-card">
-          <div class="boss-top"><span class="boss-name">5. Valkyrie Queen</span><span class="pill">The Aether</span></div>
-          <div class="boss-meta"><b>Tìm ở:</b> <em>Silver Dungeon</em> (đền đá cẩm thạch trắng trên đảo bay Aether).</div>
-          <div class="boss-meta"><b>Cách triệu hồi:</b> Hạ các Valkyrie trong đền gom đủ <strong>10× Victory Medal</strong> rồi nói chuyện với Nữ Hoàng để thách đấu.</div>
-          <div class="boss-meta"><b>Thánh vật rơi:</b> <code>Victory Medal</code> &amp; rương kho báu thiên giới.</div>
-        </div>
-        <div class="boss-card">
-          <div class="boss-top"><span class="boss-name">6. Warden</span><span class="pill violet">Deep Dark · Ancient City</span></div>
-          <div class="boss-meta"><b>Tìm bằng:</b> Explorer's Compass → <code>minecraft:ancient_city</code> (Y ≈ -51).</div>
-          <div class="boss-meta"><b>Cách triệu hồi:</b> Gây tiếng động kích hoạt <strong>Sculk Shrieker</strong> tự nhiên 4 lần.</div>
-          <div class="boss-meta"><b>Thánh vật rơi:</b> <code>Heart of the Deep</code> (cũng dùng mở cổng sang <em>Otherside</em>).</div>
-        </div>
-        <div class="boss-card">
-          <div class="boss-top"><span class="boss-name">7. Ferrous Wroughtnaut</span><span class="pill gold">Overworld · Dưới lòng đất</span></div>
-          <div class="boss-meta"><b>Tìm bằng:</b> Explorer's Compass → <code>mowziesmobs:wrought_chamber</code> (Y ≈ 0 đến -40).</div>
-          <div class="boss-meta"><b>Cách triệu hồi:</b> Đứng sẵn giữa sảnh đá — chỉ nhận sát thương ở <strong>sau lưng</strong> sau cú bổ rìu kẹt đất!</div>
-          <div class="boss-meta"><b>Thánh vật rơi:</b> <code>Wrought Helmet</code> &amp; Rìu vĩnh cửu.</div>
-        </div>
-        <div class="boss-card">
-          <div class="boss-top"><span class="boss-name">8. Captain Cornelia</span><span class="pill">Overworld · Biển Băng</span></div>
-          <div class="boss-meta"><b>Tìm ở:</b> Biome <em>Ice Maze</em> (Mê Cung Băng — dùng Nature's Compass tìm).</div>
-          <div class="boss-meta"><b>Cách triệu hồi:</b> Thổi <strong>Shell Horn</strong> (nhặt trên tàu đắm / quái băng) tại <em>Ice Maze</em>.</div>
-          <div class="boss-meta"><b>Thánh vật rơi:</b> <code>Abyssal Amethyst</code> &amp; vũ khí thủy triều.</div>
-        </div>
-        <div class="boss-card">
-          <div class="boss-top"><span class="boss-name">9. Rồng Lửa (Ice &amp; Fire)</span><span class="pill red">Overworld · Tổ Rồng / Hang</span></div>
-          <div class="boss-meta"><b>Tìm ở:</b> Tổ Rồng lộ thiên trên núi/đồng bằng (Cấp 3) hoặc hang ngầm lớn (Cấp 4–5 rơi Trứng Rồng).</div>
-          <div class="boss-meta"><b>Cách lấy máu:</b> Hạ Rồng Lửa xong cầm <strong>Bình Thủy Tinh</strong> chuột phải vào xác rồng!</div>
-          <div class="boss-meta"><b>Thánh vật rơi:</b> <code>Fire Dragon Blood</code> + vảy/xương rèn giáp &amp; Dragonsteel.</div>
-        </div>
-      </div>
-
-      <!-- ENDER DRAGON + EXTRA MOD BOSSES -->
-      <div class="grid-2" style="margin-top:14px">
-        <div class="card" style="border-color:#7c3aed;background:linear-gradient(145deg,#1d1433,#131726)">
-          <h3>👑 TRÙM CUỐI: Ender Dragon Cổ Đại (5.000.000 HP · 3 Phase)</h3>
-          <ul>
-            <li><strong>Phase 1 (100% → 66% HP):</strong> Rồng tung mưa cầu lửa &amp; hơi thở ăn mòn. Phá hết trụ End Crystal trước!</li>
-            <li><strong>Phase 2 (66% → 33% HP):</strong> Đổi màu tên Bossbar, tăng tốc độ ra chiêu &amp; triệu hồi sét xung kích.</li>
-            <li><strong>Phase 3 (≤ 33% HP):</strong> Cuồng Nộ — tung chiêu dồn dập. Khi dưới <strong>5% HP</strong>, mỗi 1 phút tự hồi 2% máu (hồi chiêu 5 phút)!</li>
-            <li><strong>Đại Chiêu Cuối (1 HP):</strong> Bất tử <strong>20 giây</strong>, gồng <strong>10 giây</strong> rồi gọi <strong>5 giây sét đánh liên tục + Sonic Boom</strong> toàn đấu trường — <strong>BẮT BUỘC cầm Totem of Undying</strong> để sống sót!</li>
-          </ul>
-        </div>
-        <div class="card">
-          <h3>⚔️ Các Boss Mod Khác Nên Săn (Cày Đồ Siêu Cấp)</h3>
-          <ul>
-            <li><strong>Cataclysm thêm:</strong> <em>The Harbinger</em> (<code>mech_eye</code> + Nether Star), <em>Ancient Remnant</em> (<code>desert_eye</code> + Necklace of the Desert), <em>Maledictus</em> (<code>cursed_eye</code>), <em>Scylla</em> (<code>storm_eye</code>).</li>
-            <li><strong>Bosses of Mass Destruction:</strong> <em>Void Blossom</em> (đáy hang Overworld), <em>Nether Gauntlet</em> (Nether), <em>Obsidilith</em> (End), <em>Night Lich</em> (lần theo Soul Star).</li>
-            <li><strong>Mowzie's Mobs:</strong> <em>Frostmaw</em> (đồng tuyết — canh lúc nó ngủ), <em>Umvuthi Mặt Trời</em> (Savanna), <em>Sculptor</em>.</li>
-            <li><strong>Eternal Starlight / Legendary Monsters / Block Factory's Bosses:</strong> <em>Starlight Golem</em>, <em>Lunar Monstrosity</em>, <em>Ancient Guardian</em>, <em>Sandworm</em>, <em>Cloud Golem</em>... (dùng Explorer's Compass dò công trình!).</li>
-          </ul>
-        </div>
+        <div class="panel"><h3>Phase 1 &amp; 2 (100% đến 33%)</h3><p>Phá hết trụ End Crystal trước. Khi xuống dưới 66% HP, tên boss đổi màu, tăng tốc độ tung cầu lửa và sét xung kích.</p></div>
+        <div class="panel"><h3>Phase 3 (dưới 33% HP)</h3><p>Boss bước vào trạng thái cuồng nộ. Khi còn dưới 5% HP, mỗi 1 phút tự hồi lại 2% máu (hồi chiêu 5 phút).</p></div>
+        <div class="panel"><h3>Đại chiêu cuối (1 HP)</h3><p>Bất tử 20 giây, gồng 10 giây rồi giáng 5 giây sét liên tục cùng Sonic Boom toàn đấu trường. Bắt buộc cầm Totem of Undying.</p></div>
       </div>
     </section>
 
-    <!-- 3. POWER PROGRESSION + APOTHEOSIS GEMS & ENCHANTING -->
-    <section id="power">
-      <div class="sec-head">
-        <h2>💎 3. Cách Nâng Sức Mạnh · 5 Nghề RPG · Ép Đá Khảm Ngọc</h2>
-        <p>Lộ trình tối ưu sức mạnh để theo kịp độ khó quái tăng dần mỗi ngày (<code>/mobday</code>) và đánh gục Rồng 5 Triệu Máu.</p>
+    <section id="classes">
+      <h2>5 nghề RPG đã cân bằng</h2>
+      <p class="sec-sub">Chọn lần đầu miễn phí bằng <code>/class &lt;nghề&gt;</code>, đổi nghề khác cần Thẻ Đổi Nghề. Khi vào giao tranh gõ <code>/sk</code> để kích hoạt chiêu chủ động.</p>
+      <div class="tbl-wrap">
+        <table>
+          <thead><tr><th>Nghề</th><th>Chỉ số</th><th>Kỹ năng chủ động (<code>/sk</code>)</th><th>Hồi chiêu</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Kị Sĩ</strong> (<code>kysi</code>)</td><td>30 HP · +8 Giáp · +4 Tough · -20% DMG · -15% tốc</td><td>Khiên Thánh: Kháng ST IV &amp; Hấp Thụ IV bản thân, bảo hộ đồng đội 10 block</td><td>1p30s</td></tr>
+            <tr><td><strong>Kiếm Sĩ</strong> (<code>kiemsi</code>)</td><td>22 HP · +2 Giáp · +30% DMG · -5% tốc</td><td>Huyết Nộ: Sức Mạnh II, Đào Nhanh II, Tốc Độ I (≤50% máu: Str III &amp; hồi 4 HP)</td><td>3p</td></tr>
+            <tr><td><strong>Pháp Sư</strong> (<code>phapsu</code>)</td><td>12 HP (6 tim) · -3 Giáp · +40% DMG</td><td>Thiên Thạch Sấm Sét: Sét 5 quái (35 DMG phép) + buff +70% DMG trong 3s</td><td>2p</td></tr>
+            <tr><td><strong>Cung Thủ</strong> (<code>cungthu</code>)</td><td>18 HP · -2 Giáp · +25% DMG · +10% tốc</td><td>Bậc Thầy Né Tránh: Lướt gió, Tốc Độ III (5s), Nhảy Cao II (5s), Kháng ST II (3s)</td><td>2p</td></tr>
+            <tr><td><strong>Trị Liệu</strong> (<code>trilieu</code>)</td><td>16 HP · -2 Giáp · -20% DMG · +25% tốc · Aura 10b</td><td>Phép Màu Hồi Sinh (10b): Xóa hiệu ứng hại, Hồi Phục III (13s), Hấp Thụ I (15s), Str II (12s), Kháng Cự I (14s)</td><td>3p</td></tr>
+          </tbody>
+        </table>
       </div>
+    </section>
 
-      <h3 style="margin:0 0 10px;color:var(--gold)">🛡️ A. Hệ Thống 5 Nghề Nghiệp Server (<code>/class</code>) &amp; Kỹ Năng Chủ Động (<code>/sk</code>)</h3>
+    <section id="guides">
+      <h2>Học nhanh từng mảng tách riêng</h2>
+      <p class="sec-sub">Mỗi hệ thống được tách ra thành một trang hướng dẫn từng bước độc lập, không chồng chéo giữa các mod.</p>
       <div class="grid-3">
-        <div class="cls-card">
-          <div class="boss-top"><span class="boss-name" style="color:#38bdf8">🛡️ Kị Sĩ (Tank)</span><code>/class kysi</code></div>
-          <div class="cls-stat-row">
-            <span class="pill green">30 HP (15 tim)</span><span class="pill green">+8 Giáp · +4 Tough</span><span class="pill red">-20% DMG · -15% tốc</span>
-          </div>
-          <div class="cls-skill"><b>⚡ Khiên Thánh (<code>/sk</code> · 1p30s):</b> Bản thân Kháng ST IV (3s) + Hấp Thụ IV (10s) &amp; giáp bảo hộ đồng đội trong <strong>10 block</strong>!</div>
-        </div>
-        <div class="cls-card">
-          <div class="boss-top"><span class="boss-name" style="color:#e879f9">🔮 Pháp Sư (Burst)</span><code>/class phapsu</code></div>
-          <div class="cls-stat-row">
-            <span class="pill green">+40% DMG</span><span class="pill red">12 HP (6 tim)</span><span class="pill red">-3 Giáp</span>
-          </div>
-          <div class="cls-skill"><b>⚡ Thiên Thạch Sấm Sét (<code>/sk</code> · 2p):</b> Giáng sét 5 quái trong 16b (35 DMG phép) + <strong>buff +70% sát thương trong 3s</strong>!</div>
-        </div>
-        <div class="cls-card">
-          <div class="boss-top"><span class="boss-name" style="color:#f87171">⚔️ Kiếm Sĩ (Bruiser)</span><code>/class kiemsi</code></div>
-          <div class="cls-stat-row">
-            <span class="pill green">+30% DMG</span><span class="pill green">22 HP (11 tim)</span><span class="pill green">+2 Giáp</span><span class="pill red">-5% tốc</span>
-          </div>
-          <div class="cls-skill"><b>⚡ Huyết Nộ (<code>/sk</code> · 3p):</b> Sức Mạnh II + Đào Nhanh II + Tốc Độ I (8s). <em>Khi máu ≤ 50%</em> hóa <strong>Cuồng Bạo</strong> (Str III + hồi +4 HP)!</div>
-        </div>
-        <div class="cls-card">
-          <div class="boss-top"><span class="boss-name" style="color:#4ade80">🏹 Cung Thủ (Cơ Động)</span><code>/class cungthu</code></div>
-          <div class="cls-stat-row">
-            <span class="pill green">+25% DMG</span><span class="pill green">+10% Tốc chạy</span><span class="pill red">18 HP (9 tim) · -2 Giáp</span>
-          </div>
-          <div class="cls-skill"><b>⚡ Bậc Thầy Né Tránh (<code>/sk</code> · 2p):</b> Lướt nhanh theo hướng nhìn + <strong>Tốc Độ III (5s) + Nhảy Cao II (5s) + Kháng ST II (3s)</strong>!</div>
-        </div>
-        <div class="cls-card">
-          <div class="boss-top"><span class="boss-name" style="color:#fde047">✨ Trị Liệu (Support)</span><code>/class trilieu</code></div>
-          <div class="cls-stat-row">
-            <span class="pill green">+25% Tốc chạy</span><span class="pill green">Aura 10b</span><span class="pill red">-20% DMG · 16 HP · -2 Giáp</span>
-          </div>
-          <div class="cls-skill"><b>⚡ Phép Màu Hồi Sinh (<code>/sk</code> · 3p):</b> Trong <strong>10 block</strong> xóa hết hiệu ứng hại + <strong>Hồi Phục III (13s) · Hấp Thụ I (15s) · Sức Mạnh II (12s) · Kháng Cự I (14s)</strong>!</div>
-        </div>
-        <div class="cls-card" style="border-style:dashed">
-          <div class="boss-top"><span class="boss-name">📜 Đổi Nghề &amp; Bảo Vệ Đồ</span><span class="pill gold">Quy tắc</span></div>
-          <p style="margin:0;font-size:13px">• Chọn lần đầu miễn phí bằng <code>/class &lt;nghề&gt;</code>.<br>• Muốn đổi nghề khác cần có <strong>Thẻ Đổi Nghề</strong> trong túi.<br>• Khi chết: toàn bộ <strong>nhẫn/dây chuyền Curios được giữ nguyên</strong> (<code>keepCurios = ON</code>), túi đồ nằm an toàn trong xác <strong>Corpse</strong> (xem tọa độ bằng <code>/corpse</code>)!</p>
-        </div>
-      </div>
-
-      <h3 style="margin:22px 0 10px;color:var(--gold)">💎 B. Hướng Dẫn Ép Đá, Khảm Ngọc, Rèn Mythic &amp; Phù Phép Vượt Cấp (Apotheosis)</h3>
-      <div class="grid-2">
-        <div class="card">
-          <h3>🔥 1. Mở Tầng Thế Giới (World Tiers — bấm <code>Ctrl + T</code>)</h3>
-          <ul>
-            <li>Có 5 tầng: <strong>Haven → Frontier → Ascent → Summit → Pinnacle</strong>.</li>
-            <li>Bấm <code>Ctrl + T</code> để xem điều kiện mở khóa từng tầng và kích hoạt. Tầng càng cao, quái càng mạnh nhưng tỉ lệ rơi <strong>đồ Mythic (cam)</strong> và <strong>Ngọc Hoàn Mỹ (Perfect Gem)</strong> càng cao!</li>
-          </ul>
-          <h3 style="margin-top:14px">🔨 2. Quy Trình Ép Đá &amp; Khảm Ngọc</h3>
-          <ul>
-            <li><strong>Tách đồ cũ lấy nguyên liệu:</strong> Đưa đồ có phẩm chất (Xanh/Tím/Cam) vào <strong>Salvaging Table</strong> để tách ra <em>Rarity Material</em> và <em>Gem Dust</em> (Bụi Ngọc).</li>
-            <li><strong>Nâng cấp Ngọc:</strong> Dùng <strong>Gem Cutting Table</strong> + 2 viên ngọc cùng cấp + Bụi Ngọc + nguyên liệu phẩm chất để ép lên cấp cao hơn (tới cấp Hoàn Mỹ).</li>
-            <li><strong>Đục lỗ &amp; Khảm Ngọc:</strong> Dùng <strong>Sigil of Socketing</strong> trên <strong>Smithing Table</strong> để mở thêm lỗ khảm trên vũ khí/giáp, sau đó đặt <em>Vũ khí/Giáp + Viên Ngọc</em> vào Smithing Table để khảm!</li>
-            <li><strong>Đập dòng Mythic (Reforging):</strong> Dùng <strong>Reforging Table</strong> + <em>Rarity Material</em> + <em>Gem Dust</em> + XP để roll dòng thuộc tính cực mạnh (hút máu, chí mạng, xuyên giáp, %HP...).</li>
-          </ul>
-        </div>
-        <div class="card">
-          <h3>📚 3. Phù Phép Vượt Cấp (Apothic Enchanting)</h3>
-          <ul>
-            <li><strong>Eterna (Tím):</strong> Quyết định <strong>cấp độ phù phép tối đa</strong> (lên tới 100+ thay vì 30 của Vanilla!). Tăng bằng cách thay kệ gỗ thường bằng <em>Hellshelf, Seashelf, Endshelf, Sculkshelf...</em></li>
-            <li><strong>Quanta (Đỏ):</strong> Độ biến động sức mạnh phép (nên giữ ổn định hoặc dùng <em>Rectification</em> từ Amethyst/Sightshelf để tránh roll xui).</li>
-            <li><strong>Arcana (Vàng):</strong> Tăng xác suất ra <strong>nhiều dòng phép cùng lúc</strong> và phép siêu hiếm.</li>
-            <li><strong>Infusion Enchanting:</strong> Một số vật phẩm cao cấp cần đạt đúng mốc Eterna/Quanta/Arcana rồi đặt vào Bàn Phù Phép để truyền năng lượng (tra cứu mốc chính xác trong Web JEI tab <em>Phù Phép</em>!).</li>
-          </ul>
-          <h3 style="margin-top:14px">🌳 4. Cây Kỹ Năng &amp; Nâng Cấp Khác</h3>
-          <ul>
-            <li><strong>Pufferfish's Skills (phím <code>K</code>):</strong> Cày XP nhận điểm cộng chỉ số vĩnh viễn.</li>
-            <li><strong>RPG Series Skill Tree:</strong> Hàng trăm kỹ năng chủ động &amp; nội tại theo vũ khí/nghề.</li>
-            <li><strong>Trang bị Late-game:</strong> Vũ khí <em>Simply Swords</em>, dung hợp <em>Cataclysm Weapon Fusion</em>, <em>Dragonsteel (Ice &amp; Fire)</em>, <em>Mystical Agriculture</em> (trồng hạt tài nguyên &amp; giáp Awakened Supremium).</li>
-          </ul>
-        </div>
+        <a class="panel" href="ngoc.html" style="text-decoration:none"><h3>Khảm ngọc &amp; Đồ Mythic</h3><p>Quy trình Apotheosis từ mở <code>Ctrl+T</code>, đập Bụi Ngọc, tách đồ, nâng ngọc, đục lỗ đến đập dòng Mythic.</p></a>
+        <a class="panel" href="phep.html" style="text-decoration:none"><h3>Phép thuật &amp; Sách phép</h3><p>Hướng dẫn từng bước 4 hệ riêng: Iron's Spells, Ars Nouveau, Occultism và RPG Series.</p></a>
+        <a class="panel" href="kynang.html" style="text-decoration:none"><h3>Kỹ năng &amp; Sửa trùng phím</h3><p>Tách rõ 3 nhánh kỹ năng và hướng dẫn gỡ sạch trùng phím bằng nút Show Conflicts.</p></a>
       </div>
     </section>
 
-    <!-- 4. MAGIC SYSTEMS -->
-    <section id="magic">
-      <div class="sec-head">
-        <h2>✨ 4. Cách Sử Dụng Toàn Bộ Hệ Thống Phép Thuật</h2>
-        <p>Server tích hợp 4 trường phái phép thuật cực sâu — bạn có thể chơi thuần 1 trường phái hoặc kết hợp nhiều nhánh!</p>
-      </div>
-      <div class="grid-2">
-        <div class="card">
-          <h3>📕 Iron's Spells 'n Spellbooks (+ Cataclysm Spellbooks · 183 Phép)</h3>
-          <ul>
-            <li><strong>Bước 1 — Chế Cuộn Phép:</strong> Dùng <strong>Scroll Forge</strong> (Giấy + Mực phép + Nguyên liệu hệ: Lửa, Băng, Sét, Thánh, Huyết, Tự Nhiên, Ender, Cổ Đại...). Nâng cấp mực từ Thường → Hiếm → Sử Thi → Huyền Thoại bằng <strong>Vạc Giả Kim (Alchemist Cauldron)</strong>.</li>
-            <li><strong>Bước 2 — Chép vào Sách Phép:</strong> Đặt <strong>Spell Book</strong> + các <strong>Scroll</strong> vào <strong>Inscription Table</strong> để gắn phép vào sách.</li>
-            <li><strong>Bước 3 — Nâng cấp phép &amp; Giáp pháp sư:</strong> Dùng <strong>Arcane Anvil</strong> để ghép 2 cuộn phép cùng cấp lên cấp cao hơn, hoặc khảm <em>Upgrade Orb</em> vào giáp pháp sư để tăng Mana &amp; Sức mạnh phép.</li>
-            <li><strong>Bước 4 — Thi triển:</strong> Đeo Sách Phép vào ô Curios hoặc cầm tay phụ → giữ nút <strong>Spell Wheel</strong> (<code>R</code> hoặc xem mục Phím tắt) để xoay chọn phép → bấm <strong>Cast Spell</strong> (<code>V</code> / chuột phải khi cầm gậy Staff) để tung chiêu!</li>
-          </ul>
-        </div>
-        <div class="card">
-          <h3>📘 Ars Nouveau (85 Cổ Ngữ / Glyphs — Tự Thiết Kế Phép)</h3>
-          <ul>
-            <li><strong>Bước 1 — Chế Sách Phép (Novice → Apprentice → Archmage Spell Book):</strong> Bấm phím <code>C</code> (khi cầm sách) để mở giao diện ghép chuỗi phép.</li>
-            <li><strong>Bước 2 — Quy tắc ghép phép:</strong> Mọi phép gồm <strong>[Hình thức (Form)] + [Hiệu ứng (Effect)] + [Cường hóa (Augment)]</strong>. Ví dụ: <em>Projectile (Bắn xa) + Harm (Gây ST) + Amplify (Tăng mạnh) + Ignite (Thiêu đốt)</em>!</li>
-            <li><strong>Bước 3 — Mở khóa Glyph mới:</strong> Chế tạo tại <strong>Scribe's Table</strong> (cần XP + nguyên liệu) rồi chuột phải cuộn Glyph để học vĩnh viễn.</li>
-            <li><strong>Bước 4 — Chế đồ phép:</strong> Dùng <strong>Imbuement Chamber</strong> (tạo Source Gem/Essence) và <strong>Enchanting Apparatus</strong> kết hợp <strong>Source Jar</strong> để chế trang bị, nhẫn phép và nâng cấp sách.</li>
-          </ul>
-        </div>
-        <div class="card">
-          <h3>⚔️ Spell Engine / RPG Series (599 Kỹ Năng &amp; Phép Chiến Đấu)</h3>
-          <ul>
-            <li>Gồm các nhánh: <strong>Paladins &amp; Priests</strong> (Thánh Kỵ Sĩ / Tư Tế), <strong>Archers &amp; Expansion</strong> (Cung Thủ), <strong>Rogues &amp; Warriors</strong> (Sát Thủ / Chiến Binh), <strong>Skill Tree RPGs</strong>.</li>
-            <li>Chế <strong>Spell Binding Table</strong> + <strong>Rune</strong> (từ <em>Rune Crafting Altar</em>) để khắc phép vào Sách/Vũ khí.</li>
-            <li>Gắn sách phép vào ô Spell Book (Curios), dùng phím số / thanh Spell Hotbar để tung kỹ năng ngay khi chiến đấu!</li>
-          </ul>
-        </div>
-        <div class="card">
-          <h3>🕯️ Occultism (Triệu Hồn &amp; Kho Chứa Không Gian)</h3>
-          <ul>
-            <li>Chế cuốn <strong>Dictionary of Spirits</strong> để xem sơ đồ vẽ trận pháp (Pentacle).</li>
-            <li>Ném <em>Demon's Dream Fruit</em> xuống đất rồi châm lửa để tạo <strong>Spirit Fire</strong> (Lửa Linh Hồn — dùng luyện Phấn trắng/vàng/tím và Otherstone).</li>
-            <li>Vẽ trận pháp trên mặt đất, đặt Bát Cúng (Sacrificial Bowl) xung quanh rồi kích hoạt bằng <em>Book of Binding</em> để triệu hồi tinh linh nghiền quặng (×2–×6!), đào mỏ tự động và xây <strong>Kho Không Gian (Storage Actuator)</strong> chứa hàng vạn đồ!</li>
-          </ul>
-        </div>
-      </div>
-    </section>
-
-    <!-- 5. ALL SKILLS, SPELLS & GEMS ENCYCLOPEDIA -->
-    <section id="skills">
-      <div class="sec-head">
-        <h2>📚 5. Toàn Bộ Kỹ Năng Mods, Phép Thuật &amp; Đá Khảm Ngọc</h2>
-        <p>Trích xuất trực tiếp từ 159 JAR mod đang chạy trên server (tự động dịch tiếng Việt + tìm kiếm tức thì).</p>
-      </div>
-
-      <div class="tabs" id="encTabs">
-        <button class="tab-btn active" data-tab="irons">📕 Iron's &amp; Cataclysm Spells (<span id="cntIrons">0</span>)</button>
-        <button class="tab-btn" data-tab="ars">📘 Ars Nouveau Glyphs (<span id="cntArs">0</span>)</button>
-        <button class="tab-btn" data-tab="rpg">⚔️ RPG Series &amp; Skill Tree (<span id="cntRpg">0</span>)</button>
-        <button class="tab-btn" data-tab="gems">💎 Ngọc Khảm Apotheosis (<span id="cntGems">0</span>)</button>
-      </div>
-
-      <div class="search-bar">
-        <input id="encSearch" type="search" placeholder="Tìm tên phép thuật, kỹ năng, cổ ngữ hoặc ngọc khảm..." />
-        <select id="encSubFilter"><option value="">Tất cả nhóm</option></select>
-      </div>
-      <div id="encGrid" class="data-grid"></div>
-      <div class="more-wrap" id="encMoreWrap"></div>
-    </section>
-
-    <!-- 6. ALL KEYBINDS & COMMANDS -->
-    <section id="keys">
-      <div class="sec-head">
-        <h2>⌨️ 6. Tất Cả Nút Kỹ Năng, Phím Tắt &amp; Lệnh Server</h2>
-        <p>Các nút quan trọng nhất ở bảng trên, cộng thêm tra cứu toàn bộ <strong>298 phím tắt</strong> của mọi mod ở ngay bên dưới (bạn có thể đổi phím trong <em>Cài đặt → Điều khiển</em>, mod <strong>Controlling</strong> hỗ trợ tìm kiếm phím cực dễ).</p>
-      </div>
-
-      <div class="grid-2" style="margin-bottom:16px">
-        <div class="tbl-wrap">
-          <table>
-            <thead><tr><th>Lệnh Server</th><th>Chức năng</th></tr></thead>
-            <tbody>
-              <tr><td><code>/class</code></td><td>Xem 5 nghề RPG &amp; chỉ số</td></tr>
-              <tr><td><code>/class &lt;kysi|phapsu|kiemsi|cungthu|trilieu&gt;</code></td><td>Chọn nghề (đổi nghề cần Thẻ Đổi Nghề)</td></tr>
-              <tr><td><code>/sk</code> (hoặc <code>/skill</code>)</td><td>Kích hoạt kỹ năng chủ động của nghề</td></tr>
-              <tr><td><code>/mobday</code></td><td>Xem ngày hiện tại &amp; hệ số sức mạnh quái</td></tr>
-              <tr><td><code>/corpse</code></td><td>Xem danh sách &amp; tọa độ xác chết chứa đồ</td></tr>
-              <tr><td><code>/openpac-parties</code></td><td>Tạo nhóm (Party) &amp; bảo vệ đất (Claim)</td></tr>
-            </tbody>
-          </table>
-        </div>
-        <div class="tbl-wrap">
-          <table>
-            <thead><tr><th>Phím Tắt Quan Trọng</th><th>Mod / Tác dụng</th></tr></thead>
-            <tbody>
-              <tr><td><code>Ctrl + T</code></td><td>Mở bảng <strong>World Tiers</strong> (Apotheosis)</td></tr>
-              <tr><td><code>K</code></td><td>Mở <strong>Cây Kỹ Năng</strong> (Pufferfish's Skills)</td></tr>
-              <tr><td><code>R</code> / <code>U</code> (trong túi)</td><td><strong>JEI:</strong> Xem công thức (R) / Dùng để chế tạo (U)</td></tr>
-              <tr><td><code>V</code> / <code>R</code> (cầm sách)</td><td><strong>Iron's Spells:</strong> Tung phép / Xoay bánh xe phép</td></tr>
-              <tr><td><code>C</code> / <code>V</code> (cầm sách Ars)</td><td><strong>Ars Nouveau:</strong> Mở bảng ghép Glyph / Chọn ô phép</td></tr>
-              <tr><td><code>B</code> · <code>M</code> · <code>J</code></td><td>Mở Ba lô (Backpack) · Bản đồ lớn (Xaero) · Waypoint</td></tr>
-            </tbody>
-          </table>
-        </div>
-      </div>
-
-      <div class="card">
-        <h3>🎛️ Tra Cứu Toàn Bộ Phím Tắt Của Mods (<span id="cntKeys">0</span> phím)</h3>
-        <div class="search-bar" style="margin-top:10px">
-          <input id="keySearch" type="search" placeholder="Tìm phím tắt theo tên hoặc tên mod (vd: spell, backpack, map, skill, dodge)..." />
-        </div>
-        <div id="keyGrid" class="data-grid"></div>
-        <div class="more-wrap" id="keyMoreWrap"></div>
-      </div>
-    </section>
-
-    <!-- 7. ALL 159 MODS -->
-    <section id="mods">
-      <div class="sec-head">
-        <h2>📦 7. Toàn Bộ Danh Sách 159 Mods Trong Server</h2>
-        <p>Mọi mod đều có nút bấm thẳng sang <strong>Web JEI</strong> để xem toàn bộ vật phẩm &amp; công thức của riêng mod đó.</p>
-      </div>
-      <div class="search-bar">
-        <input id="modSearch" type="search" placeholder="Tìm tên mod hoặc chức năng (vd: cataclysm, dragon, spell, backpack, shader)..." />
-      </div>
-      <div id="modGrid" class="data-grid"></div>
-      <div class="more-wrap" id="modMoreWrap"></div>
-    </section>
-
-    <!-- 8. JOIN GUIDE -->
     <section id="join">
-      <div class="sec-head">
-        <h2>🚀 8. Hướng Dẫn Cài Đặt &amp; Vào Server (3 Bước)</h2>
-        <p>Modpack đồng bộ tự động qua <strong>AutoModpack v5</strong> — không cần tự tải từng mod.</p>
-      </div>
+      <h2>Cài đặt và vào server</h2>
+      <p class="sec-sub">Toàn bộ 159 mod và gói Việt hóa được đồng bộ tự động qua AutoModpack v5.</p>
       <div class="grid-3">
-        <div class="card">
-          <h3>Bước 1 · Cài NeoForge 1.21.1</h3>
-          <p>Dùng Launcher của bạn (Prism / Modrinth / Official / TLauncher) tạo hồ sơ <strong>Minecraft 1.21.1 · NeoForge</strong> (khuyến nghị cấp <strong>6–8 GB RAM</strong>).</p>
-        </div>
-        <div class="card">
-          <h3>Bước 2 · Bỏ AutoModpack v5</h3>
-          <p>Đặt đúng 1 file <code>automodpack-5.0.0-rc.11.jar</code> vào thư mục <code>mods/</code>, sau đó mở game lên.</p>
-        </div>
-        <div class="card">
-          <h3>Bước 3 · Kết nối Server</h3>
-          <p>Vào Multiplayer → Thêm máy chủ:<br><code style="font-size:15px">sur.condanmc.online</code><br>Game sẽ tự tải toàn bộ 159 mod + gói Việt Hóa. Khởi động lại game 1 lần là chiến!</p>
-        </div>
+        <div class="panel"><h3>Bước 1: Cài NeoForge 1.21.1</h3><p>Tạo hồ sơ Minecraft 1.21.1 với NeoForge trên launcher của bạn, khuyến nghị cấp 6 đến 8 GB RAM.</p></div>
+        <div class="panel"><h3>Bước 2: Thêm AutoModpack v5</h3><p>Đặt đúng một file <code>automodpack-5.0.0-rc.11.jar</code> vào thư mục <code>mods/</code> rồi khởi động game.</p></div>
+        <div class="panel"><h3>Bước 3: Kết nối máy chủ</h3><p>Thêm địa chỉ <code>sur.condanmc.online</code>, chờ game tự tải xong mod và Việt hóa, sau đó khởi động lại game một lần.</p></div>
       </div>
     </section>
-
-    <footer>
-      ConDanMC RPG · NeoForge 1.21.1 · Địa chỉ tham gia: <code>sur.condanmc.online</code> · <a href="items.html?v=5">Mở Web JEI Toàn Năng</a>
-    </footer>
   </main>
 
-  <script>
-    var WIKI = null;
-    var ENC_TAB = 'irons', ENC_LIM = 36, KEY_LIM = 30, MOD_LIM = 36;
-
-    function esc(s) {
-      return String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
-    }
-
-    function renderQuests() {
-      var box = document.getElementById('questsBox');
-      var chs = (WIKI && WIKI.quest_chapters) || [];
-      if (!chs.length) {
-        box.innerHTML = '<div class="d-card"><div class="d-title">60 Nhiệm vụ qua 9 Chương</div><div class="d-desc">Mở FTB Quests trong game để theo dõi từng bước từ Overworld đến Rồng Ender 5M HP.</div></div>';
-        return;
-      }
-      box.innerHTML = chs.map(function(c) {
-        var qs = (c.quests || []).slice(0, 6).map(function(q) { return '• ' + esc(q.title); }).join('<br>');
-        return '<div class="d-card">' +
-          '<div class="d-head"><span class="d-title">' + esc(c.title) + '</span><span class="pill gold">' + (c.quests || []).length + ' Q</span></div>' +
-          '<div class="d-desc">' + qs + ((c.quests || []).length > 6 ? '<br><em>...và ' + ((c.quests || []).length - 6) + ' nhiệm vụ nữa</em>' : '') + '</div>' +
-          '</div>';
-      }).join('');
-    }
-
-    function populateEncSubFilter() {
-      var sel = document.getElementById('encSubFilter');
-      sel.innerHTML = '<option value="">Tất cả nhóm</option>';
-      var set = {};
-      if (ENC_TAB === 'irons') {
-        (WIKI.irons_spells || []).forEach(function(x) { set[x.mod] = 1; });
-      } else if (ENC_TAB === 'rpg') {
-        (WIKI.rpg_spells || []).forEach(function(x) { set[x.mod] = 1; });
-      } else if (ENC_TAB === 'gems') {
-        (WIKI.apoth_gems || []).forEach(function(x) { (x.dims || []).forEach(function(d) { set[d] = 1; }); });
-      }
-      Object.keys(set).sort().forEach(function(k) {
-        var o = document.createElement('option');
-        o.value = k; o.textContent = k;
-        sel.appendChild(o);
-      });
-    }
-
-    function renderEnc() {
-      if (!WIKI) return;
-      var q = (document.getElementById('encSearch').value || '').trim().toLowerCase();
-      var sub = document.getElementById('encSubFilter').value;
-      var grid = document.getElementById('encGrid');
-      var more = document.getElementById('encMoreWrap');
-      var list = [];
-
-      if (ENC_TAB === 'irons') {
-        list = (WIKI.irons_spells || []).filter(function(x) {
-          if (sub && x.mod !== sub) return false;
-          if (q && (x.vi + ' ' + x.en + ' ' + x.id + ' ' + x.desc).toLowerCase().indexOf(q) === -1) return false;
-          return true;
-        });
-      } else if (ENC_TAB === 'ars') {
-        list = (WIKI.ars_glyphs || []).filter(function(x) {
-          if (q && (x.vi + ' ' + x.en + ' ' + x.id + ' ' + x.desc).toLowerCase().indexOf(q) === -1) return false;
-          return true;
-        });
-      } else if (ENC_TAB === 'rpg') {
-        list = (WIKI.rpg_spells || []).filter(function(x) {
-          if (sub && x.mod !== sub) return false;
-          if (q && (x.vi + ' ' + x.en + ' ' + x.id + ' ' + x.desc + ' ' + x.mod).toLowerCase().indexOf(q) === -1) return false;
-          return true;
-        });
-      } else if (ENC_TAB === 'gems') {
-        list = (WIKI.apoth_gems || []).filter(function(x) {
-          if (sub && (x.dims || []).indexOf(sub) === -1) return false;
-          if (q && (x.vi + ' ' + x.id + ' ' + (x.bonuses || []).join(' ')).toLowerCase().indexOf(q) === -1) return false;
-          return true;
-        });
-      }
-
-      if (!list.length) {
-        grid.innerHTML = '<div class="d-card"><div class="d-desc">Không tìm thấy kết quả phù hợp.</div></div>';
-        more.innerHTML = '';
-        return;
-      }
-
-      var show = list.slice(0, ENC_LIM);
-      grid.innerHTML = show.map(function(x) {
-        if (ENC_TAB === 'irons') {
-          return '<div class="d-card">' +
-            '<div class="d-head"><span class="d-title">🔥 ' + esc(x.vi) + '</span><span class="pill violet">' + esc(x.mod.replace('_spellbooks','')) + '</span></div>' +
-            (x.en && x.en !== x.vi ? '<div class="d-sub">' + esc(x.en) + '</div>' : '') +
-            '<div class="d-desc">' + esc(x.desc || 'Phép thuật chiến đấu Iron\'s Spells.') + '</div>' +
-            '</div>';
-        }
-        if (ENC_TAB === 'ars') {
-          return '<div class="d-card">' +
-            '<div class="d-head"><span class="d-title">✨ ' + esc(x.vi) + '</span><span class="pill">Glyph</span></div>' +
-            (x.en && x.en !== x.vi ? '<div class="d-sub">' + esc(x.en) + '</div>' : '') +
-            '<div class="d-desc">' + esc(x.desc || 'Cổ ngữ Ars Nouveau.') + '</div>' +
-            '<div class="d-foot"><span>ars_nouveau:glyph_' + esc(x.id) + '</span><a href="items.html?v=5#ars_nouveau:glyph_' + encodeURIComponent(x.id) + '">Xem công thức →</a></div>' +
-            '</div>';
-        }
-        if (ENC_TAB === 'rpg') {
-          var badgeCls = x.type === 'PASSIVE' ? 'green' : 'gold';
-          return '<div class="d-card">' +
-            '<div class="d-head"><span class="d-title">' + esc(x.vi) + '</span><span class="pill ' + badgeCls + '">' + esc(x.type || 'ACTIVE') + '</span></div>' +
-            (x.en ? '<div class="d-sub">' + esc(x.en) + '</div>' : '') +
-            '<div class="d-desc">' + esc(x.desc || 'Kỹ năng RPG Series / Skill Tree.') + '</div>' +
-            '<div class="d-foot"><span>@' + esc(x.mod) + (x.school ? ' · ' + esc(x.school) : '') + '</span></div>' +
-            '</div>';
-        }
-        return '<div class="d-card">' +
-          '<div class="d-head"><span class="d-title">💎 ' + esc(x.vi) + '</span><span class="pill gold">' + esc((x.dims || []).join(', ')) + '</span></div>' +
-          '<div class="d-desc"><b>Thuộc tính:</b> ' + esc((x.bonuses || []).join(' • ') || 'Tăng chỉ số trang bị') + '</div>' +
-          '<div class="d-foot"><span>' + esc(x.id) + '</span></div>' +
-          '</div>';
-      }).join('');
-
-      if (list.length > ENC_LIM) {
-        more.innerHTML = '<button class="btn" id="encMoreBtn">Hiện thêm (' + (list.length - ENC_LIM) + ' mục nữa)</button>';
-        document.getElementById('encMoreBtn').onclick = function() { ENC_LIM += 60; renderEnc(); };
-      } else {
-        more.innerHTML = '';
-      }
-    }
-
-    function renderKeys() {
-      if (!WIKI) return;
-      var q = (document.getElementById('keySearch').value || '').trim().toLowerCase();
-      var list = (WIKI.keybinds || []).filter(function(x) {
-        return !q || (x.vi + ' ' + x.en + ' ' + x.mod + ' ' + x.key).toLowerCase().indexOf(q) !== -1;
-      });
-      var show = list.slice(0, KEY_LIM);
-      document.getElementById('keyGrid').innerHTML = show.map(function(x) {
-        return '<div class="d-card">' +
-          '<div class="d-head"><span class="d-title">' + esc(x.vi) + '</span><span class="pill">@' + esc(x.mod) + '</span></div>' +
-          (x.en ? '<div class="d-sub">' + esc(x.en) + '</div>' : '') +
-          '<div class="d-foot"><code>' + esc(x.key) + '</code></div>' +
-          '</div>';
-      }).join('');
-      var mw = document.getElementById('keyMoreWrap');
-      if (list.length > KEY_LIM) {
-        mw.innerHTML = '<button class="btn" id="keyMoreBtn">Hiện thêm (' + (list.length - KEY_LIM) + ' phím nữa)</button>';
-        document.getElementById('keyMoreBtn').onclick = function() { KEY_LIM += 60; renderKeys(); };
-      } else mw.innerHTML = '';
-    }
-
-    function renderMods() {
-      if (!WIKI) return;
-      var q = (document.getElementById('modSearch').value || '').trim().toLowerCase();
-      var list = (WIKI.mods || []).filter(function(x) {
-        return !q || (x.name + ' ' + x.id + ' ' + x.desc + ' ' + x.jar).toLowerCase().indexOf(q) !== -1;
-      });
-      var show = list.slice(0, MOD_LIM);
-      document.getElementById('modGrid').innerHTML = show.map(function(x) {
-        return '<div class="d-card">' +
-          '<div class="d-head"><span class="d-title">' + esc(x.name) + '</span>' + (x.ver ? '<span class="pill">' + esc(x.ver.slice(0, 14)) + '</span>' : '') + '</div>' +
-          '<div class="d-desc">' + esc(x.desc || x.jar) + '</div>' +
-          '<div class="d-foot"><span>@' + esc(x.id) + '</span><a href="items.html?v=5&mod=' + encodeURIComponent(x.id) + '">Xem đồ trong Web JEI →</a></div>' +
-          '</div>';
-      }).join('');
-      var mw = document.getElementById('modMoreWrap');
-      if (list.length > MOD_LIM) {
-        mw.innerHTML = '<button class="btn" id="modMoreBtn">Hiện thêm (' + (list.length - MOD_LIM) + ' mod nữa)</button>';
-        document.getElementById('modMoreBtn').onclick = function() { MOD_LIM += 60; renderMods(); };
-      } else mw.innerHTML = '';
-    }
-
-    document.getElementById('encTabs').addEventListener('click', function(ev) {
-      var b = ev.target.closest('.tab-btn');
-      if (!b) return;
-      ENC_TAB = b.getAttribute('data-tab');
-      ENC_LIM = 36;
-      document.querySelectorAll('#encTabs .tab-btn').forEach(function(x) { x.classList.remove('active'); });
-      b.classList.add('active');
-      populateEncSubFilter();
-      renderEnc();
-    });
-    document.getElementById('encSearch').addEventListener('input', function() { ENC_LIM = 36; renderEnc(); });
-    document.getElementById('encSubFilter').addEventListener('change', function() { ENC_LIM = 36; renderEnc(); });
-    document.getElementById('keySearch').addEventListener('input', function() { KEY_LIM = 30; renderKeys(); });
-    document.getElementById('modSearch').addEventListener('input', function() { MOD_LIM = 36; renderMods(); });
-
-    fetch('wiki_data.json?v=20261228_v5', { cache: 'no-store' })
-      .then(function(r) { return r.json(); })
-      .then(function(d) {
-        WIKI = d;
-        var c = d.counts || {};
-        document.getElementById('cntIrons').textContent = c.irons_spells || 0;
-        document.getElementById('cntArs').textContent = c.ars_glyphs || 0;
-        document.getElementById('cntRpg').textContent = c.rpg_spells || 0;
-        document.getElementById('cntGems').textContent = c.apoth_gems || 0;
-        document.getElementById('cntKeys').textContent = c.keybinds || 0;
-        renderQuests();
-        populateEncSubFilter();
-        renderEnc();
-        renderKeys();
-        renderMods();
-      });
-  </script>
+  <footer>ConDanMC RPG · NeoForge 1.21.1 · Tham gia tại <code>sur.condanmc.online</code> · <a href="items.html?v=7">Web JEI</a> · <a href="faq.html">Hỏi đáp nhanh</a></footer>
 </body>
 </html>
