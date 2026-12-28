@@ -7,7 +7,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=7" />
+  <link rel="stylesheet" href="styles.css?v=8" />
+  <script src="ui.js?v=8"></script>
 </head>
 <body>
   <header class="navbar">
@@ -20,17 +21,17 @@
         <a href="kynang.html">Kỹ năng &amp; Phím</a>
         <a class="active" href="faq.html">Hỏi đáp</a>
       </nav>
-      <a class="nav-cta" href="items.html?v=7">Mở Web JEI</a>
+      <a class="nav-cta" href="items.html?v=8">Mở Web JEI</a>
     </div>
   </header>
 
   <main class="wrap" style="padding-top:36px">
     <h1 style="margin:0 0 8px;font-size:clamp(1.8rem,3.5vw,2.5rem);letter-spacing:-0.03em">Hỏi đáp nhanh</h1>
-    <p class="sec-sub">Chỉ giữ lại <span id="tot">20</span> câu hay hỏi nhất về server. Toàn bộ giải thích vật phẩm và công thức chi tiết đã nằm trong <a href="items.html?v=7">Web JEI</a>.</p>
+    <p class="sec-sub">Chỉ giữ lại <span id="tot">20</span> câu hay hỏi nhất về server. Toàn bộ giải thích vật phẩm và công thức chi tiết đã nằm trong <a href="items.html?v=8">Web JEI</a>.</p>
     <div id="faqList"></div>
   </main>
 
-  <footer>ConDanMC RPG · <a href="index.html">Trang chủ</a> · <a href="items.html?v=7">Web JEI</a></footer>
+  <footer>ConDanMC RPG · <a href="index.html">Trang chủ</a> · <a href="items.html?v=8">Web JEI</a></footer>
 
   <script>
     function esc(s){return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
@@ -38,7 +39,7 @@
     fetch('faq_data.json?v=20261229_v6',{cache:'no-store'}).then(function(r){return r.json();}).then(function(d){
       var arr=d.items||[]; document.getElementById('tot').textContent=arr.length;
       document.getElementById('faqList').innerHTML=arr.map(function(f,i){
-        return '<details class="qa"'+(i<2?' open':'')+'><summary>'+esc(f.q)+'</summary><div class="ans">'+fmt(f.a)+(f.i?'<div style="margin-top:8px"><a href="items.html?v=7#'+encodeURIComponent(f.i)+'">Xem trong Web JEI</a></div>':'')+'</div></details>';
+        return '<details class="qa"'+(i<2?' open':'')+'><summary>'+esc(f.q)+'</summary><div class="ans">'+fmt(f.a)+(f.i?'<div style="margin-top:8px"><a href="items.html?v=8#'+encodeURIComponent(f.i)+'">Xem trong Web JEI</a></div>':'')+'</div></details>';
       }).join('');
     });
   </script>
