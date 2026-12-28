@@ -412,6 +412,7 @@
   <div id="toast" class="toast"></div>
 
   <script>
+    var ASSET_VER = '20261228_v2';
     var META = { sheets: 4, cols: 64, tile: 16 };
     var ITEMS = {}, TAGS = {}, RECIPES = [];
     var ALL_IDS = [], BY_OUT = {}, BY_IN = {}, BY_MOD = {}, HAS_REC = {};
@@ -533,7 +534,7 @@
         var xp = (col / denom * 100).toFixed(4);
         var yp = (row / denom * 100).toFixed(4);
         var bs = (META.cols * 100);
-        return '<span class="mc-ico" style="width:' + size + 'px;height:' + size + 'px;background-image:url(sprites/atlas_' + s + '.png);background-size:' + bs + '% ' + bs + '%;background-position:' + xp + '% ' + yp + '%;"></span>';
+        return '<span class="mc-ico" style="width:' + size + 'px;height:' + size + 'px;background-image:url(sprites/atlas_' + s + '.png?v=' + ASSET_VER + ');background-size:' + bs + '% ' + bs + '%;background-position:' + xp + '% ' + yp + '%;"></span>';
       }
       var txt = (info.vi || id || '?').slice(0, 2);
       return '<span class="mc-ico-fallback" style="width:' + size + 'px;height:' + size + 'px;">' + esc(txt) + '</span>';
@@ -949,7 +950,7 @@
     document.getElementById('nextBtn').addEventListener('click', function() { PAGE++; renderSidebar(); });
 
     // Load data!
-    fetch('webjei_data.json')
+    fetch('webjei_data.json?v=' + ASSET_VER, { cache: 'no-store' })
       .then(function(r) { return r.json(); })
       .then(function(d) {
         META = d.meta || META;
