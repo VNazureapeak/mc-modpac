@@ -3,360 +3,1024 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Web JEI · Tra Cứu Toàn Bộ Vật Phẩm &amp; Công Thức Chế Tạo | ConDanMC RPG</title>
+  <title>Web JEI Toàn Năng · Toàn Bộ Vật Phẩm, Hình Ảnh & Công Thức | ConDanMC RPG</title>
   <style>
     :root {
-      --bg: #0a0d16; --panel: #111728; --card: #161e34;
-      --border: rgba(148,163,184,0.18); --text: #e2e8f0; --muted: #94a3b8;
-      --accent: #38bdf8; --purple: #c084fc; --gold: #fbbf24; --green: #4ade80;
+      --bg: #0f1117;
+      --bg2: #161a24;
+      --card: #1d2230;
+      --border: #2e3548;
+      --text: #eef1f7;
+      --muted: #9aa5b8;
+      --accent: #f5b942;
+      --accent2: #58b4ff;
+      --good: #4ade80;
+      --bad: #f87171;
+      --mc-panel: #c6c6c6;
+      --mc-dark: #373737;
+      --mc-slot: #8b8b8b;
+      --mc-slot-hi: #fff;
+      --mc-slot-lo: #373737;
     }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    body {
-      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
-      background: var(--bg); color: var(--text); height: 100vh; display: flex; flex-direction: column;
-    }
-    header {
-      background: #0d1220; border-bottom: 1px solid var(--border);
-      padding: 10px 16px; display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
-    }
-    .brand { font-weight: 800; color: #fff; font-size: 1rem; display: flex; align-items: center; gap: 8px; }
-    .brand a { color: var(--accent); font-size: 0.85rem; text-decoration: none; border: 1px solid var(--border); padding: 4px 10px; border-radius: 8px; }
-    .brand a:hover { background: rgba(255,255,255,0.06); }
-    .stats { font-size: 0.84rem; color: var(--muted); }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; background: var(--bg); color: var(--text); font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; height: 100%; }
+    a { color: var(--accent2); text-decoration: none; }
+    a:hover { text-decoration: underline; }
 
-    .layout { flex: 1; display: grid; grid-template-columns: 350px 1fr; min-height: 0; }
-    @media (max-width: 820px) {
-      body { height: auto; }
-      .layout { grid-template-columns: 1fr; }
-      .sidebar { max-height: 46vh; border-right: none; border-bottom: 1px solid var(--border); }
+    /* Header */
+    .topbar {
+      position: sticky; top: 0; z-index: 50;
+      background: linear-gradient(180deg, #1b2030, #131722);
+      border-bottom: 1px solid var(--border);
+      padding: 10px 16px;
+      display: flex; flex-wrap: wrap; align-items: center; gap: 10px;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; margin-right: 6px; }
+    .brand-title { font-weight: 800; font-size: 16px; color: var(--accent); letter-spacing: .2px; }
+    .brand-sub { font-size: 11px; color: var(--muted); }
+    .back-btn {
+      background: #23293a; border: 1px solid var(--border); color: var(--text);
+      padding: 6px 10px; border-radius: 8px; font-size: 12px; font-weight: 600;
+    }
+    .back-btn:hover { border-color: var(--accent); text-decoration: none; }
+    .stats-pill {
+      margin-left: auto; font-size: 12px; color: var(--muted);
+      background: #12151e; border: 1px solid var(--border); padding: 5px 10px; border-radius: 999px;
     }
 
+    /* Quick Station Pills */
+    .pills-bar {
+      display: flex; gap: 6px; overflow-x: auto; padding: 8px 16px;
+      background: #131722; border-bottom: 1px solid var(--border);
+      scrollbar-width: thin;
+    }
+    .pill {
+      flex: 0 0 auto; cursor: pointer;
+      background: #1f2536; border: 1px solid var(--border); color: #d8deec;
+      padding: 5px 11px; border-radius: 999px; font-size: 12px; font-weight: 600;
+      display: inline-flex; align-items: center; gap: 5px; transition: .15s;
+    }
+    .pill:hover { border-color: var(--accent2); color: #fff; }
+    .pill.active { background: var(--accent); color: #161616; border-color: var(--accent); }
+
+    /* Main Split Layout */
+    .app {
+      display: grid;
+      grid-template-columns: 440px 1fr;
+      min-height: calc(100vh - 104px);
+    }
+    @media (max-width: 980px) {
+      .app { grid-template-columns: 1fr; }
+      .sidebar { max-height: 52vh; border-right: none; border-bottom: 1px solid var(--border); }
+    }
+
+    /* Sidebar (Item List) */
     .sidebar {
-      background: var(--panel); border-right: 1px solid var(--border);
-      display: flex; flex-direction: column; min-height: 0; padding: 12px;
+      background: var(--bg2);
+      border-right: 1px solid var(--border);
+      display: flex; flex-direction: column;
+      height: calc(100vh - 104px);
+      position: sticky; top: 104px;
     }
-    .controls { display: flex; flex-direction: column; gap: 8px; margin-bottom: 10px; }
-    .controls input, .controls select {
-      width: 100%; padding: 9px 11px; border-radius: 9px;
-      background: #0b101d; color: #fff; border: 1px solid var(--border); font-size: 0.9rem; outline: none;
+    .controls {
+      padding: 10px; border-bottom: 1px solid var(--border);
+      display: flex; flex-direction: column; gap: 8px;
+      background: #141824;
     }
-    .controls input:focus, .controls select:focus { border-color: var(--accent); }
-    .chk-row { display: flex; align-items: center; gap: 6px; font-size: 0.82rem; color: var(--muted); cursor: pointer; }
-    .chk-row input { width: auto; }
+    .search-row { display: flex; gap: 6px; }
+    .search-input {
+      flex: 1; padding: 8px 11px; border-radius: 8px;
+      border: 1px solid var(--border); background: #0e1118; color: var(--text);
+      font-size: 13px; outline: none;
+    }
+    .search-input:focus { border-color: var(--accent); }
+    .filter-row { display: flex; gap: 6px; flex-wrap: wrap; }
+    select.ctrl-sel {
+      flex: 1; min-width: 120px; padding: 6px 8px; border-radius: 7px;
+      border: 1px solid var(--border); background: #0e1118; color: var(--text);
+      font-size: 12px;
+    }
+    .toggles { display: flex; gap: 10px; flex-wrap: wrap; font-size: 11.5px; color: var(--muted); align-items: center; }
+    .toggles label { display: inline-flex; align-items: center; gap: 4px; cursor: pointer; }
+    .mode-switch {
+      margin-left: auto; display: inline-flex; border: 1px solid var(--border); border-radius: 6px; overflow: hidden;
+    }
+    .mode-switch button {
+      background: #0e1118; color: var(--muted); border: none; padding: 3px 8px; font-size: 11px; cursor: pointer;
+    }
+    .mode-switch button.active { background: var(--accent2); color: #091320; font-weight: 700; }
 
-    .item-list { flex: 1; overflow-y: auto; display: flex; flex-direction: column; gap: 4px; padding-right: 4px; }
-    .item-row {
-      padding: 8px 10px; border-radius: 8px; cursor: pointer; border: 1px solid transparent;
-      background: rgba(255,255,255,0.02); transition: 0.12s;
+    /* Item Grid / List */
+    .item-scroll { flex: 1; overflow-y: auto; padding: 10px; }
+    .item-grid {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(46px, 1fr)); gap: 4px;
     }
-    .item-row:hover { background: rgba(56,189,248,0.1); border-color: rgba(56,189,248,0.28); }
-    .item-row.active { background: rgba(192,132,252,0.18); border-color: rgba(192,132,252,0.5); }
-    .ir-name { font-size: 0.9rem; font-weight: 600; color: #fff; }
-    .ir-meta { font-size: 0.74rem; color: var(--muted); display: flex; justify-content: space-between; gap: 6px; }
-    .ir-badge { color: var(--green); font-weight: 700; }
+    .item-list { display: flex; flex-direction: column; gap: 4px; }
+    .item-tile {
+      width: 100%; aspect-ratio: 1;
+      background: #232838; border: 2px solid #2e3548;
+      border-radius: 5px; display: flex; align-items: center; justify-content: center;
+      cursor: pointer; position: relative; transition: transform .08s, border-color .1s;
+    }
+    .item-tile:hover { border-color: var(--accent2); background: #2c334a; z-index: 2; transform: scale(1.06); }
+    .item-tile.selected { border-color: var(--accent); background: #362e18; box-shadow: 0 0 0 1px var(--accent); }
+    .item-tile .dot-rec {
+      position: absolute; bottom: 2px; right: 2px; width: 6px; height: 6px;
+      border-radius: 50%; background: var(--good); opacity: .85;
+    }
+    .item-tile .dot-fav {
+      position: absolute; top: 1px; left: 2px; font-size: 9px; color: var(--accent);
+    }
+    .item-row {
+      display: flex; align-items: center; gap: 9px; padding: 6px 8px;
+      background: #1b2030; border: 1px solid #2a3144; border-radius: 7px; cursor: pointer;
+    }
+    .item-row:hover { border-color: var(--accent2); background: #222940; }
+    .item-row.selected { border-color: var(--accent); background: #2e2918; }
+    .item-row-info { min-width: 0; flex: 1; }
+    .item-row-name { font-size: 12.5px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .item-row-sub { font-size: 10.5px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .item-row-badge { font-size: 10px; background: #143222; color: var(--good); border: 1px solid #225438; padding: 1px 6px; border-radius: 999px; }
 
     .pager {
-      display: flex; align-items: center; justify-content: space-between; padding-top: 8px; margin-top: 8px;
-      border-top: 1px solid var(--border); font-size: 0.82rem; color: var(--muted);
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 8px 10px; border-top: 1px solid var(--border);
+      background: #141824; font-size: 12px; color: var(--muted);
     }
     .pager button {
-      background: var(--card); color: #fff; border: 1px solid var(--border);
-      padding: 5px 10px; border-radius: 7px; cursor: pointer; font-weight: 600;
+      background: #23293a; color: var(--text); border: 1px solid var(--border);
+      padding: 4px 10px; border-radius: 6px; cursor: pointer; font-size: 12px;
     }
-    .pager button:disabled { opacity: 0.4; cursor: not-allowed; }
+    .pager button:disabled { opacity: .4; cursor: not-allowed; }
 
-    .detail { overflow-y: auto; padding: 20px; }
-    .empty-msg { color: var(--muted); text-align: center; padding: 60px 20px; }
-    .detail-head {
-      background: var(--card); border: 1px solid var(--border); border-radius: 14px;
-      padding: 18px; margin-bottom: 16px;
+    /* Pixel-art Sprite Icon */
+    .mc-ico {
+      display: inline-block;
+      background-repeat: no-repeat;
+      image-rendering: pixelated;
+      image-rendering: crisp-edges;
+      flex-shrink: 0;
     }
-    .detail-head h1 { font-size: 1.55rem; color: #fff; margin-bottom: 4px; }
-    .en-sub { color: var(--muted); font-size: 0.92rem; margin-bottom: 8px; }
-    .id-chip {
-      display: inline-block; background: rgba(56,189,248,0.14); color: #bae6fd;
-      padding: 3px 9px; border-radius: 6px; font-family: Consolas, monospace; font-size: 0.82rem;
-      cursor: pointer; border: 1px solid rgba(56,189,248,0.3);
-    }
-    .desc-box {
-      margin-top: 12px; padding: 10px 12px; border-radius: 10px;
-      background: rgba(251,191,36,0.08); border: 1px solid rgba(251,191,36,0.28);
-      color: #fde68a; font-size: 0.9rem;
+    .mc-ico-fallback {
+      display: inline-flex; align-items: center; justify-content: center;
+      font-size: 10px; font-weight: 800; color: #cbd5e1;
+      background: #333a4f; border-radius: 3px; text-transform: uppercase;
+      flex-shrink: 0;
     }
 
-    .sec-title { font-size: 1.12rem; font-weight: 800; color: #fff; margin: 18px 0 10px; display: flex; align-items: center; gap: 8px; }
-    .rec-card {
-      background: var(--card); border: 1px solid var(--border); border-radius: 12px;
-      padding: 14px; margin-bottom: 10px;
+    /* Detail Pane */
+    .detail-pane { padding: 18px 22px 60px; overflow-y: auto; max-width: 1120px; }
+    .hero-card {
+      background: linear-gradient(135deg, #1f2536, #181d2b);
+      border: 1px solid var(--border); border-radius: 14px;
+      padding: 18px; display: flex; gap: 18px; align-items: flex-start; flex-wrap: wrap;
+      margin-bottom: 18px;
     }
-    .rec-type {
-      display: inline-block; padding: 2px 8px; border-radius: 6px; font-size: 0.74rem; font-weight: 700;
-      background: rgba(192,132,252,0.16); color: var(--purple); margin-bottom: 10px;
+    .hero-icon-box {
+      width: 82px; height: 82px; border-radius: 10px;
+      background: #8b8b8b;
+      border-top: 3px solid #373737; border-left: 3px solid #373737;
+      border-right: 3px solid #dcdcdc; border-bottom: 3px solid #dcdcdc;
+      display: flex; align-items: center; justify-content: center; flex-shrink: 0;
     }
-    .rec-note { color: var(--gold); font-size: 0.82rem; margin-bottom: 8px; }
+    .hero-info { flex: 1; min-width: 220px; }
+    .hero-vi { font-size: 23px; font-weight: 800; margin: 0 0 2px; color: #fff; }
+    .hero-en { font-size: 13px; color: var(--muted); font-style: italic; margin-bottom: 6px; }
+    .hero-badges { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; margin-bottom: 8px; }
+    .badge {
+      font-size: 11px; padding: 3px 8px; border-radius: 999px; font-weight: 600;
+      border: 1px solid var(--border); background: #141824; color: #cbd5e1;
+    }
+    .badge.mod { color: #7dbfff; border-color: #2c4e75; background: #132236; }
+    .badge.id { font-family: ui-monospace, monospace; cursor: pointer; color: #d8deec; }
+    .badge.id:hover { border-color: var(--accent); color: var(--accent); }
+    .badge.fav-btn { cursor: pointer; }
+    .badge.fav-btn.on { background: #3b2f10; border-color: var(--accent); color: var(--accent); }
+    .hero-desc { font-size: 13px; color: #d5dce9; line-height: 1.5; background: #121620; padding: 8px 12px; border-radius: 8px; border-left: 3px solid var(--accent); }
 
-    .craft-row { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; }
-    .grid3 { display: grid; grid-template-columns: repeat(3, minmax(96px, 130px)); gap: 5px; }
-    .slot {
-      background: #0d1323; border: 1px solid rgba(148,163,184,0.28); border-radius: 7px;
-      padding: 6px; min-height: 48px; display: flex; flex-direction: column; justify-content: center;
-      text-align: center; font-size: 0.73rem; color: var(--text); cursor: pointer;
+    .sec-title {
+      font-size: 15px; font-weight: 800; color: var(--accent);
+      margin: 22px 0 10px; display: flex; align-items: center; gap: 8px;
+      border-bottom: 1px solid var(--border); padding-bottom: 6px;
     }
-    .slot:hover { border-color: var(--accent); background: rgba(56,189,248,0.1); }
-    .slot.empty { cursor: default; opacity: 0.25; }
-    .slot.tag { color: var(--gold); border-style: dashed; cursor: default; }
-    .arrow { font-size: 1.4rem; color: var(--purple); font-weight: 800; }
-    .out-box {
-      background: rgba(74,222,128,0.12); border: 1px solid rgba(74,222,128,0.45);
-      border-radius: 9px; padding: 10px 14px; cursor: pointer; font-size: 0.88rem; color: #fff; font-weight: 700;
+    .sec-count {
+      font-size: 11.5px; background: #262d42; color: #dbe3f3;
+      padding: 1px 8px; border-radius: 999px; font-weight: 700;
     }
-    .chip-list { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
-    .ing-chip {
-      background: #0d1323; border: 1px solid rgba(148,163,184,0.3); color: var(--text);
-      padding: 5px 9px; border-radius: 7px; font-size: 0.8rem; cursor: pointer;
-    }
-    .ing-chip:hover { border-color: var(--accent); color: #fff; }
-    .ing-chip.tag { color: var(--gold); border-style: dashed; cursor: default; }
 
-    .rel-grid { display: flex; flex-wrap: wrap; gap: 6px; }
+    /* Recipe Grid Cards */
+    .recipe-gallery {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(310px, 1fr)); gap: 12px;
+    }
+    .r-card {
+      background: #1a1f2e; border: 1px solid var(--border); border-radius: 12px;
+      overflow: hidden; display: flex; flex-direction: column;
+    }
+    .r-head {
+      background: #23293d; padding: 7px 11px;
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      font-size: 12px; font-weight: 700; color: #e9eef8;
+      border-bottom: 1px solid #30374f;
+    }
+    .r-station-tag {
+      font-size: 10px; padding: 2px 7px; border-radius: 999px; font-weight: 700;
+      background: #121620; color: var(--accent2); border: 1px solid #2b3e5c;
+    }
+    .r-body {
+      padding: 12px;
+      background: #b8b8b8;
+      background-image: linear-gradient(180deg, #c6c6c6, #b0b0b0);
+      border-top: 2px solid #e4e4e4; border-bottom: 2px solid #555;
+      display: flex; align-items: center; justify-content: center; gap: 10px; flex-wrap: wrap;
+      color: #1f1f1f;
+    }
+    .r-meta {
+      padding: 6px 11px; font-size: 11.5px; color: var(--muted);
+      background: #141824; border-top: 1px solid #252b3d;
+    }
+
+    /* Authentic Minecraft Slot */
+    .mc-slot {
+      width: 40px; height: 40px;
+      background: #8b8b8b;
+      border-top: 2px solid #373737; border-left: 2px solid #373737;
+      border-right: 2px solid #ffffff; border-bottom: 2px solid #ffffff;
+      display: inline-flex; align-items: center; justify-content: center;
+      position: relative; cursor: pointer; flex-shrink: 0;
+    }
+    .mc-slot:hover { background: #a8b6cf; outline: 2px solid #f5b942; z-index: 3; }
+    .mc-slot.empty { cursor: default; }
+    .mc-slot.empty:hover { background: #8b8b8b; outline: none; }
+    .mc-slot.out { width: 48px; height: 48px; background: #8b8b8b; }
+    .mc-slot .cnt {
+      position: absolute; bottom: 0px; right: 2px;
+      font-size: 12px; font-weight: 800; color: #fff;
+      text-shadow: 1.5px 1.5px 0 #1f1f1f, -0.5px -0.5px 0 #1f1f1f;
+      line-height: 1; pointer-events: none;
+    }
+    .mc-slot .tag-dot {
+      position: absolute; top: 1px; left: 2px;
+      font-size: 9px; font-weight: 900; color: #ffe270;
+      text-shadow: 1px 1px 0 #000; pointer-events: none;
+    }
+
+    .grid-3x3 { display: grid; grid-template-columns: repeat(3, 40px); gap: 2px; }
+    .mc-arrow { font-size: 24px; font-weight: 900; color: #555; text-shadow: 0 1px 0 #ddd; user-select: none; }
+    .mc-plus { font-size: 18px; font-weight: 900; color: #444; user-select: none; }
+    .furnace-col { display: flex; flex-direction: column; align-items: center; gap: 4px; }
+    .flame { font-size: 20px; line-height: 1; filter: drop-shadow(0 1px 0 #555); }
+    .brew-layout { display: flex; flex-direction: column; align-items: center; gap: 6px; width: 100%; }
+    .brew-row { display: flex; align-items: center; justify-content: center; gap: 10px; }
+    .brew-pipe { font-size: 18px; font-weight: 900; color: #3a3a3a; }
+    .multi-in { display: flex; flex-wrap: wrap; gap: 3px; max-width: 172px; justify-content: center; }
+
+    /* Related Items Strip */
+    .rel-strip { display: flex; flex-wrap: wrap; gap: 5px; }
+    .rel-chip {
+      display: inline-flex; align-items: center; gap: 6px;
+      background: #1b2030; border: 1px solid var(--border); border-radius: 7px;
+      padding: 4px 8px; cursor: pointer; font-size: 11.5px; color: #dbe3f3;
+    }
+    .rel-chip:hover { border-color: var(--accent2); }
+
+    /* Empty & Loading */
+    .empty-msg { padding: 36px 20px; text-align: center; color: var(--muted); font-size: 14px; }
+    .load-bar { height: 4px; background: #22283a; border-radius: 99px; overflow: hidden; max-width: 320px; margin: 14px auto; }
+    .load-fill { height: 100%; width: 45%; background: linear-gradient(90deg, var(--accent), var(--accent2)); animation: indet 1.2s infinite ease-in-out; }
+    @keyframes indet { 0% { transform: translateX(-100%); } 100% { transform: translateX(260%); } }
+
+    /* Classic Minecraft Tooltip */
+    #mcTooltip {
+      position: fixed; z-index: 9999; pointer-events: none; display: none;
+      background: rgba(16, 0, 16, 0.94);
+      border: 2px solid #5000ff;
+      box-shadow: 0 0 0 2px #100010, 0 8px 24px rgba(0,0,0,.6);
+      border-radius: 4px; padding: 6px 9px; max-width: 300px;
+      font-size: 12px; line-height: 1.35; color: #fff;
+    }
+    .tt-vi { font-weight: 700; color: #fff; font-size: 13px; }
+    .tt-en { color: #a8a8a8; font-style: italic; font-size: 11px; }
+    .tt-id { color: #6c6c6c; font-family: ui-monospace, monospace; font-size: 10.5px; margin-top: 2px; }
+    .tt-mod { color: #5588ff; font-style: italic; font-size: 11px; margin-top: 2px; }
+    .tt-tag { color: #ffe270; font-size: 10.5px; margin-top: 3px; }
+    .tt-desc { color: #d5dce9; font-size: 11px; margin-top: 3px; border-top: 1px solid #352052; padding-top: 3px; }
+    .tt-hint { color: #55ff99; font-size: 10.5px; margin-top: 3px; }
+
+    .toast {
+      position: fixed; bottom: 18px; left: 50%; transform: translateX(-50%);
+      background: #1b2434; border: 1px solid var(--good); color: var(--good);
+      padding: 8px 14px; border-radius: 8px; font-size: 12.5px; font-weight: 600;
+      z-index: 9999; opacity: 0; pointer-events: none; transition: .2s;
+    }
+    .toast.show { opacity: 1; }
   </style>
 </head>
 <body>
-  <header>
+  <header class="topbar">
+    <a class="back-btn" href="index.html">← Cẩm nang</a>
     <div class="brand">
-      <a href="/">← Về Cẩm Nang Chính</a>
-      <span>🔎 Web JEI · Từ Điển Vật Phẩm &amp; Công Thức</span>
+      <div>
+        <div class="brand-title">⚒️ Web JEI Toàn Năng · ConDanMC RPG</div>
+        <div class="brand-sub">Hình ảnh thật từ 160 JAR (Vanilla 1.21.1 + 159 mod) · Đầy đủ bàn chế tạo, nâng cấp, pha thuốc &amp; nghi lễ</div>
+      </div>
     </div>
-    <div class="stats" id="statsLabel">Đang tải dữ liệu...</div>
+    <div class="stats-pill" id="statsLabel">Đang tải dữ liệu...</div>
   </header>
 
-  <div class="layout">
+  <nav class="pills-bar" id="pillsBar">
+    <button class="pill active" data-st="">🌟 Tất cả</button>
+    <button class="pill" data-jump="server:end_gate_key">🔑 Chìa Khóa The End</button>
+    <button class="pill" data-st="craft">🧱 Chế Tạo (3×3)</button>
+    <button class="pill" data-st="brewing">🧪 Pha Thuốc (Brewing)</button>
+    <button class="pill" data-st="alchemist_cauldron">⚗️ Vạc Giả Kim</button>
+    <button class="pill" data-st="smithing">⚒️ Bàn Rèn / Nâng Cấp</button>
+    <button class="pill" data-st="weapon_fusion">⚔️ Dung Hợp Vũ Khí</button>
+    <button class="pill" data-st="dragonforge">🐉 Lò Rèn Rồng</button>
+    <button class="pill" data-st="furnace">🔥 Lò Nung / Luyện / Hun</button>
+    <button class="pill" data-st="stonecutting">🪚 Máy Cắt Đá</button>
+    <button class="pill" data-st="kitchen">🍲 Nấu Ăn / Thớt / Ủ Rượu</button>
+    <button class="pill" data-st="magic">✨ Phù Phép / Phép Thuật</button>
+    <button class="pill" data-st="mystical">🌱 Nông Trại Huyền Bí</button>
+    <button class="pill" data-st="occult">🕯️ Nghi Lễ Occultism</button>
+    <button class="pill" data-st="aether">☁️ Aether Altar</button>
+    <button class="pill" data-st="spawner">💀 Lồng Quái / Tách Đồ</button>
+    <button class="pill" data-st="crushing">⚙️ Nghiền / Hợp Kim / Sấy</button>
+  </nav>
+
+  <div class="app">
     <aside class="sidebar">
       <div class="controls">
-        <input type="text" id="q" placeholder="Tìm theo tên tiếng Việt, tiếng Anh hoặc ID..." oninput="onFilter()" />
-        <select id="modSel" onchange="onFilter()">
-          <option value="">Tất cả mod</option>
-        </select>
-        <label class="chk-row">
-          <input type="checkbox" id="onlyCraft" onchange="onFilter()" />
-          Chỉ hiện vật phẩm có công thức chế tạo
-        </label>
+        <div class="search-row">
+          <input id="searchInput" class="search-input" type="search" placeholder="Tìm tên Việt / Anh / ID hoặc @tênmod (vd: @cataclysm, thuốc hồi máu)..." />
+        </div>
+        <div class="filter-row">
+          <select id="modSelect" class="ctrl-sel"><option value="">Tất cả mod</option></select>
+          <select id="stationSelect" class="ctrl-sel">
+            <option value="">Tất cả loại bàn</option>
+            <option value="craft">Bàn Chế Tạo (3×3)</option>
+            <option value="brewing">Giàn Pha Thuốc (Vanilla)</option>
+            <option value="alchemist_cauldron">Vạc Giả Kim (Iron's Spells)</option>
+            <option value="smithing">Bàn Rèn / Nâng Cấp / Trim</option>
+            <option value="weapon_fusion">Dung Hợp Vũ Khí (Cataclysm)</option>
+            <option value="dragonforge">Lò Rèn Rồng (Ice &amp; Fire)</option>
+            <option value="furnace">Lò Nung / Luyện / Hun / Lửa</option>
+            <option value="stonecutting">Máy Cắt Đá</option>
+            <option value="kitchen">Nồi Nấu / Thớt Cắt / Ủ Rượu</option>
+            <option value="magic">Phù Phép / Apparatus / Glyph</option>
+            <option value="mystical">Mystical Agriculture</option>
+            <option value="occult">Nghi Lễ / Lửa Linh Hồn</option>
+            <option value="aether">Aether Altar / Freezer</option>
+            <option value="spawner">Lồng Quái / Tách Đồ</option>
+            <option value="crushing">Nghiền / Hợp Kim / Sấy</option>
+            <option value="other">Bàn mod khác</option>
+          </select>
+        </div>
+        <div class="toggles">
+          <label><input type="checkbox" id="onlyCraft" /> Có công thức</label>
+          <label><input type="checkbox" id="onlyFav" /> Đã lưu ★</label>
+          <label><input type="checkbox" id="browseRecipesMode" /> Duyệt công thức bàn</label>
+          <div class="mode-switch">
+            <button id="viewGrid" class="active" title="Dạng lưới biểu tượng">▦</button>
+            <button id="viewList" title="Dạng danh sách kèm tên">☰</button>
+          </div>
+        </div>
       </div>
-      <div class="item-list" id="itemList"></div>
+
+      <div class="item-scroll" id="itemScroll">
+        <div class="empty-msg">
+          Đang tải toàn bộ vật phẩm &amp; hình ảnh...
+          <div class="load-bar"><div class="load-fill"></div></div>
+        </div>
+      </div>
+
       <div class="pager">
-        <button id="prevBtn" onclick="changePage(-1)">◀ Trước</button>
-        <span id="pageInfo">Trang 1/1</span>
-        <button id="nextBtn" onclick="changePage(1)">Sau ▶</button>
+        <button id="prevBtn">← Trước</button>
+        <span id="pageInfo">0 / 0</span>
+        <button id="nextBtn">Sau →</button>
       </div>
     </aside>
 
-    <main class="detail" id="detailPane">
+    <main class="detail-pane" id="detailPane">
       <div class="empty-msg">
-        ⏳ Đang tải toàn bộ dữ liệu vật phẩm &amp; công thức từ 144 mod...
+        Đang nạp 14.000+ vật phẩm &amp; 11.600+ công thức...
+        <div class="load-bar"><div class="load-fill"></div></div>
       </div>
     </main>
   </div>
 
-  <script>
-    var ITEMS = {};
-    var RECIPES = [];
-    var BY_OUT = {};
-    var BY_IN = {};
-    var BY_MOD = {};
-    var ALL_IDS = [];
-    var FILTERED = [];
-    var PAGE = 0;
-    var PAGE_SIZE = 60;
-    var CURRENT_ID = null;
+  <div id="mcTooltip"></div>
+  <div id="toast" class="toast"></div>
 
-    var TYPE_LABEL = {
-      shaped: 'Bàn chế tạo 3×3 (Có hình dạng)',
-      shapeless: 'Bàn chế tạo (Không hình dạng)',
-      smelting: 'Lò nung (Smelting)',
-      blasting: 'Lò cao (Blasting)',
-      smoking: 'Lò hun khói (Smoking)',
-      campfire: 'Lửa trại (Campfire)',
-      stonecutting: 'Máy cắt đá (Stonecutting)',
-      smithing: 'Bàn rèn (Smithing Table)',
-      infusion: 'Đàn Truyền Dẫn (Mystical Agriculture)',
-      reprocessor: 'Máy Tái Chế Hạt Giống (Mystical)',
-      ritual: 'Nghi Thức (Occultism)',
-      crushing: 'Nghiền (Occultism)',
-      cutting: 'Thớt Cắt (Farmer\'s Delight)',
-      enchantment: 'Phù Phép (Ars Nouveau)',
-      imbuement: 'Buồng Truyền (Ars Nouveau)',
-      repairing: 'Sửa Chữa (Aether)'
+  <script>
+    var META = { sheets: 4, cols: 64, tile: 16 };
+    var ITEMS = {}, TAGS = {}, RECIPES = [];
+    var ALL_IDS = [], BY_OUT = {}, BY_IN = {}, BY_MOD = {}, HAS_REC = {};
+    var FILTERED = [], PAGE = 0, PAGE_SIZE = 144;
+    var SELECTED = null, VIEW = 'grid', STATION_GROUP = '', SHOW_MAX_USES = 30;
+    var FAVS = {};
+    try { FAVS = JSON.parse(localStorage.getItem('webjei_favs') || '{}'); } catch (e) {}
+
+    var STATION_INFO = {
+      shaped: { icon: '🧱', name: 'Bàn Chế Tạo (3×3)', tag: 'Chế tạo' },
+      shapeless: { icon: '🔀', name: 'Chế Tạo Tự Do (Shapeless)', tag: 'Tự do' },
+      smelting: { icon: '🔥', name: 'Lò Nung (Furnace)', tag: 'Nung' },
+      blasting: { icon: '⚒️', name: 'Lò Luyện Kim (Blast Furnace)', tag: 'Luyện' },
+      smoking: { icon: '🍖', name: 'Lò Hun Khói (Smoker)', tag: 'Hun khói' },
+      campfire: { icon: '🏕️', name: 'Lửa Trại (Campfire)', tag: 'Lửa trại' },
+      stonecutting: { icon: '🪚', name: 'Máy Cắt Đá (Stonecutter)', tag: 'Cắt đá' },
+      smithing: { icon: '🔨', name: 'Bàn Rèn / Nâng Cấp (Smithing)', tag: 'Nâng cấp' },
+      smithing_trim: { icon: '🎨', name: 'Trang Trí Giáp (Smithing Trim)', tag: 'Trim' },
+      weapon_fusion: { icon: '⚔️', name: 'Dung Hợp Vũ Khí (Cataclysm)', tag: 'Fusion' },
+      dragonforge: { icon: '🐉', name: 'Lò Rèn Rồng (Ice & Fire)', tag: 'Dragonforge' },
+      brewing: { icon: '🧪', name: 'Giàn Pha Thuốc (Brewing Stand)', tag: 'Pha thuốc' },
+      alchemist_cauldron: { icon: '⚗️', name: 'Vạc Giả Kim (Iron\'s Spells)', tag: 'Giả kim' },
+      cooking: { icon: '🍲', name: 'Nồi Nấu (Farmer\'s Delight)', tag: 'Nấu ăn' },
+      cutting: { icon: '🔪', name: 'Thớt Cắt (Cutting Board)', tag: 'Thớt cắt' },
+      aging: { icon: '🛢️', name: 'Thùng Ủ (Aging)', tag: 'Ủ' },
+      baking: { icon: '🥐', name: 'Lò Nướng Bánh (Baking)', tag: 'Nướng' },
+      wine: { icon: '🍷', name: 'Ủ Rượu (Vinery)', tag: 'Rượu' },
+      fermenting: { icon: '🍺', name: 'Lên Men (Brewin & Chewin)', tag: 'Lên men' },
+      enchant_infusion: { icon: '📚', name: 'Bàn Phù Phép (Apotheosis)', tag: 'Infusion' },
+      apparatus: { icon: '✨', name: 'Enchanting Apparatus (Ars)', tag: 'Apparatus' },
+      enchantment: { icon: '📖', name: 'Phù Phép Ars Nouveau', tag: 'Phù phép' },
+      glyph: { icon: '🌀', name: 'Bàn Khắc Phép (Scribe\'s Table)', tag: 'Glyph' },
+      ma_infusion: { icon: '🌱', name: 'Mystical Infusion Altar', tag: 'MA Infusion' },
+      ma_awakening: { icon: '🌟', name: 'Awakening Altar', tag: 'Awakening' },
+      ma_reprocessor: { icon: '♻️', name: 'Seed Reprocessor', tag: 'Tái chế hạt' },
+      ma_enchanter: { icon: '📘', name: 'Mystical Enchanter', tag: 'MA Enchanter' },
+      ma_soul: { icon: '👻', name: 'Soul Extraction', tag: 'Linh hồn' },
+      ritual: { icon: '🕯️', name: 'Nghi Lễ Occultism', tag: 'Ritual' },
+      spirit_fire: { icon: '💜', name: 'Lửa Linh Hồn (Spirit Fire)', tag: 'Spirit Fire' },
+      miner: { icon: '⛏️', name: 'Đào Đá Linh Hồn (Miner)', tag: 'Miner' },
+      crystallize: { icon: '💎', name: 'Kết Tinh (Crystallize)', tag: 'Crystallize' },
+      crushing: { icon: '⚙️', name: 'Nghiền / Xử Lý Quặng', tag: 'Nghiền' },
+      alloy: { icon: '🔩', name: 'Lò Hợp Kim (Alloy Furnace)', tag: 'Hợp kim' },
+      drying: { icon: '☀️', name: 'Sấy Khô / Ban Phước', tag: 'Sấy/Phước' },
+      aether_enchant: { icon: '☁️', name: 'Aether Altar (Enchant)', tag: 'Aether Altar' },
+      aether_freeze: { icon: '❄️', name: 'Aether Freezer', tag: 'Freezer' },
+      aether_repair: { icon: '🔧', name: 'Aether Repair Altar', tag: 'Sửa đồ' },
+      spawner: { icon: '💀', name: 'Nâng Cấp Lồng Quái', tag: 'Spawner' },
+      salvaging: { icon: '♻️', name: 'Tách Đồ (Salvaging Table)', tag: 'Tách đồ' },
+      other: { icon: '🧩', name: 'Công Thức Mod Khác', tag: 'Mod khác' },
     };
 
-    function itemInfo(id) {
-      var arr = ITEMS[id];
-      if (!arr) {
-        var nm = id.includes(':') ? id.split(':')[1] : id;
-        return { vi: nm.replace(/_/g, ' '), en: '', desc: '' };
-      }
-      return { vi: arr[0], en: arr[1] || '', desc: arr[2] || '' };
-    }
+    var GROUP_MAP = {
+      craft: { shaped: 1, shapeless: 1 },
+      brewing: { brewing: 1 },
+      alchemist_cauldron: { alchemist_cauldron: 1 },
+      smithing: { smithing: 1, smithing_trim: 1 },
+      weapon_fusion: { weapon_fusion: 1 },
+      dragonforge: { dragonforge: 1 },
+      furnace: { smelting: 1, blasting: 1, smoking: 1, campfire: 1 },
+      stonecutting: { stonecutting: 1 },
+      kitchen: { cooking: 1, cutting: 1, aging: 1, baking: 1, wine: 1, fermenting: 1 },
+      magic: { enchant_infusion: 1, apparatus: 1, enchantment: 1, glyph: 1 },
+      mystical: { ma_infusion: 1, ma_awakening: 1, ma_reprocessor: 1, ma_enchanter: 1, ma_soul: 1 },
+      occult: { ritual: 1, spirit_fire: 1, miner: 1, crystallize: 1 },
+      aether: { aether_enchant: 1, aether_freeze: 1, aether_repair: 1 },
+      spawner: { spawner: 1, salvaging: 1 },
+      crushing: { crushing: 1, alloy: 1, drying: 1 },
+      other: { other: 1 },
+    };
 
     function esc(s) {
       return String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
     }
+    function toast(msg) {
+      var el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.add('show');
+      setTimeout(function() { el.classList.remove('show'); }, 1800);
+    }
+    function itemInfo(id) {
+      if (!id) return { vi: '', en: '', desc: '', sp: null, ns: '' };
+      if (id.charAt(0) === '#') {
+        var alts = TAGS[id] || [];
+        var rep = alts[0] ? ITEMS[alts[0]] : null;
+        var nice = id.slice(1).split(':').pop().replace(/[\/_]/g, ' ');
+        return {
+          vi: 'Nhóm: ' + nice,
+          en: id,
+          desc: alts.length ? ('Chấp nhận: ' + alts.slice(0, 6).map(function(a) { return getViName(a); }).join(', ')) : '',
+          sp: (rep && Array.isArray(rep[3])) ? rep[3] : null,
+          ns: id.slice(1).split(':')[0],
+          isTag: true,
+          repId: alts[0] || '',
+          alts: alts,
+        };
+      }
+      var e = ITEMS[id];
+      var ns = id.split(':')[0] || '';
+      if (!e) {
+        var nm = (id.split(':')[1] || id).replace(/_/g, ' ');
+        return { vi: nm, en: '', desc: '', sp: null, ns: ns };
+      }
+      return {
+        vi: e[0] || id,
+        en: e[1] || '',
+        desc: e[2] || '',
+        sp: Array.isArray(e[3]) ? e[3] : null,
+        ns: ns,
+      };
+    }
+    function getViName(id) { return itemInfo(id).vi || id; }
 
-    function slotHtml(id) {
-      if (!id) return '<div class="slot empty"></div>';
-      if (id.startsWith('#')) return '<div class="slot tag" title="Nhóm vật phẩm (Tag)">' + esc(id) + '</div>';
+    function iconHtml(id, size) {
       var info = itemInfo(id);
-      return '<div class="slot" onclick="selectItem(\'' + esc(id).replace(/'/g, "\\'") + '\')" title="' + esc(id) + '">' + esc(info.vi) + '</div>';
+      if (info.sp) {
+        var s = info.sp[0], col = info.sp[1], row = info.sp[2];
+        var denom = Math.max(1, META.cols - 1);
+        var xp = (col / denom * 100).toFixed(4);
+        var yp = (row / denom * 100).toFixed(4);
+        var bs = (META.cols * 100);
+        return '<span class="mc-ico" style="width:' + size + 'px;height:' + size + 'px;background-image:url(sprites/atlas_' + s + '.png);background-size:' + bs + '% ' + bs + '%;background-position:' + xp + '% ' + yp + '%;"></span>';
+      }
+      var txt = (info.vi || id || '?').slice(0, 2);
+      return '<span class="mc-ico-fallback" style="width:' + size + 'px;height:' + size + 'px;">' + esc(txt) + '</span>';
     }
 
-    function renderRecipe(r) {
-      var tlabel = TYPE_LABEL[r.t] || r.m || r.t;
-      var outInfo = itemInfo(r.o);
-      var cnt = r.c ? (' ×' + r.c) : '';
-      var note = r.m && r.m.indexOf('Server') !== -1 ? '<div class="rec-note">⭐ ' + esc(r.m) + '</div>' : '';
+    function slotHtml(id, cnt, extraClass) {
+      if (!id) return '<div class="mc-slot empty ' + (extraClass || '') + '"></div>';
+      var isTag = id.charAt(0) === '#';
+      var info = itemInfo(id);
+      var clickId = isTag ? (info.repId || '') : id;
+      var sz = (extraClass && extraClass.indexOf('out') !== -1) ? 34 : 28;
+      var h = '<div class="mc-slot ' + (extraClass || '') + '" data-tt="' + esc(id) + '"' +
+        (clickId ? ' data-go="' + esc(clickId) + '"' : '') + '>';
+      h += iconHtml(id, sz);
+      if (isTag) h += '<span class="tag-dot">#</span>';
+      if (cnt && cnt > 1) h += '<span class="cnt">' + cnt + '</span>';
+      h += '</div>';
+      return h;
+    }
+
+    function matchStationGroup(rtype, grp) {
+      if (!grp) return true;
+      var m = GROUP_MAP[grp];
+      return m ? !!m[rtype] : (rtype === grp);
+    }
+
+    function renderRecipeCard(r, showOutHeader) {
+      var st = STATION_INFO[r.t] || STATION_INFO.other;
       var body = '';
-
-      if (r.t === 'shaped' && r.g) {
-        body = '<div class="craft-row"><div class="grid3">' +
-          r.g.map(slotHtml).join('') +
-          '</div><div class="arrow">➜</div>' +
-          '<div class="out-box" onclick="selectItem(\'' + esc(r.o).replace(/'/g, "\\'") + '\')">' + esc(outInfo.vi) + cnt + '</div></div>';
-      } else {
-        var chips = (r.i || []).map(function(iid) {
-          if (iid.startsWith('#')) return '<span class="ing-chip tag">' + esc(iid) + '</span>';
-          var ii = itemInfo(iid);
-          return '<button class="ing-chip" onclick="selectItem(\'' + esc(iid).replace(/'/g, "\\'") + '\')" title="' + esc(iid) + '">' + esc(ii.vi) + '</button>';
-        }).join(' ');
-        body = '<div class="craft-row"><div class="chip-list">' + (chips || '<span style="color:var(--muted)">Nguyên liệu đặc biệt</span>') +
-          '</div><div class="arrow">➜</div>' +
-          '<div class="out-box" onclick="selectItem(\'' + esc(r.o).replace(/'/g, "\\'") + '\')">' + esc(outInfo.vi) + cnt + '</div></div>';
-      }
-      return '<div class="rec-card"><div class="rec-type">' + esc(tlabel) + '</div>' + note + body + '</div>';
-    }
-
-    function selectItem(id) {
-      CURRENT_ID = id;
-      var info = itemInfo(id);
-      var ns = id.split(':')[0];
-      var makeRecs = BY_OUT[id] || [];
-      var useRecs = BY_IN[id] || [];
-      var rel = (BY_MOD[ns] || []).filter(function(x) { return x !== id; }).slice(0, 18);
-
-      var html = '<div class="detail-head">' +
-        '<h1>' + esc(info.vi) + '</h1>' +
-        (info.en ? '<div class="en-sub">' + esc(info.en) + '</div>' : '') +
-        '<span class="id-chip" onclick="navigator.clipboard.writeText(\'' + esc(id).replace(/'/g, "\\'") + '\')" title="Bấm để copy ID">' + esc(id) + ' 📋</span>' +
-        (info.desc ? '<div class="desc-box"><strong>📖 Công dụng / Mô tả:</strong> ' + esc(info.desc) + '</div>' : '') +
-        '</div>';
-
-      html += '<div class="sec-title">🔨 Cách chế tạo (' + makeRecs.length + ' công thức)</div>';
-      if (makeRecs.length === 0) {
-        html += '<div class="rec-card" style="color:var(--muted)">Không có công thức chế tạo trực tiếp (nhặt rương, khai thác, rơi từ quái/boss hoặc giao dịch dân làng).</div>';
-      } else {
-        html += makeRecs.slice(0, 30).map(renderRecipe).join('');
-      }
-
-      html += '<div class="sec-title">♻️ Dùng để chế tạo ra vật phẩm khác (' + useRecs.length + ' công thức)</div>';
-      if (useRecs.length === 0) {
-        html += '<div class="rec-card" style="color:var(--muted)">Chưa có công thức nào dùng trực tiếp vật phẩm này (hoặc dùng qua tag chung).</div>';
-      } else {
-        html += useRecs.slice(0, 30).map(renderRecipe).join('');
-        if (useRecs.length > 30) {
-          html += '<div style="color:var(--muted);font-size:0.84rem">... và còn ' + (useRecs.length - 30) + ' công thức khác.</div>';
-        }
-      }
-
-      if (rel.length) {
-        html += '<div class="sec-title">🔗 Vật phẩm liên quan cùng mod (' + esc(ns) + ')</div><div class="rel-grid">' +
-          rel.map(function(rid) {
-            return '<button class="ing-chip" onclick="selectItem(\'' + esc(rid).replace(/'/g, "\\'") + '\')">' + esc(itemInfo(rid).vi) + '</button>';
-          }).join('') + '</div>';
-      }
-
-      document.getElementById('detailPane').innerHTML = html;
-      document.getElementById('detailPane').scrollTop = 0;
-      renderList();
-      if (history.replaceState) history.replaceState(null, '', '#' + encodeURIComponent(id));
-    }
-
-    function renderList() {
-      var start = PAGE * PAGE_SIZE;
-      var slice = FILTERED.slice(start, start + PAGE_SIZE);
-      var out = slice.map(function(id) {
-        var info = itemInfo(id);
-        var mk = (BY_OUT[id] || []).length;
-        var us = (BY_IN[id] || []).length;
-        return '<div class="item-row' + (id === CURRENT_ID ? ' active' : '') + '" onclick="selectItem(\'' + esc(id).replace(/'/g, "\\'") + '\')">' +
-          '<div class="ir-name">' + esc(info.vi) + '</div>' +
-          '<div class="ir-meta"><span>' + esc(id) + '</span><span class="ir-badge">' + (mk ? '🔨' + mk : '') + (us ? ' ♻️' + us : '') + '</span></div>' +
+      if (r.t === 'shaped' || r.t === 'shapeless') {
+        var grid = r.g || [];
+        var gHtml = '<div class="grid-3x3">';
+        for (var i = 0; i < 9; i++) gHtml += slotHtml(grid[i] || '', 1);
+        gHtml += '</div>';
+        body = gHtml + '<div class="mc-arrow">➜</div>' + slotHtml(r.o, r.c || 1, 'out');
+      } else if (r.t === 'smelting' || r.t === 'blasting' || r.t === 'smoking' || r.t === 'campfire') {
+        var fl = r.t === 'campfire' ? '🏕️' : (r.t === 'smoking' ? '♨️' : '🔥');
+        body = '<div class="furnace-col">' + slotHtml((r.i && r.i[0]) || '', 1) +
+          '<div class="flame">' + fl + '</div></div>' +
+          '<div class="mc-arrow">➜</div>' + slotHtml(r.o, r.c || 1, 'out');
+      } else if (r.t === 'brewing') {
+        var base = r.b || (r.i && r.i[0]) || '';
+        var ing = r.tp || (r.i && r.i[1]) || '';
+        body = '<div class="brew-layout">' +
+          '<div class="brew-row">' + slotHtml('minecraft:blaze_powder', 1) + '<span style="font-size:10px;color:#333;font-weight:700">Nhiên liệu</span></div>' +
+          '<div class="brew-row">' + slotHtml(ing, 1) + '</div>' +
+          '<div class="brew-pipe">⬇</div>' +
+          '<div class="brew-row">' + slotHtml(base, 1) + '<div class="mc-arrow">➜</div>' + slotHtml(r.o, r.c || 1, 'out') + '</div>' +
           '</div>';
-      }).join('');
-      document.getElementById('itemList').innerHTML = out || '<div style="color:var(--muted);padding:14px;text-align:center">Không tìm thấy vật phẩm.</div>';
-      var pages = Math.max(1, Math.ceil(FILTERED.length / PAGE_SIZE));
-      document.getElementById('pageInfo').textContent = 'Trang ' + (PAGE + 1) + '/' + pages + ' (' + FILTERED.length + ')';
-      document.getElementById('prevBtn').disabled = PAGE === 0;
-      document.getElementById('nextBtn').disabled = PAGE >= pages - 1;
+      } else if (r.t === 'alchemist_cauldron') {
+        var cb = r.b || '';
+        var ct = r.tp || (r.i && r.i[0]) || '';
+        body = (ct ? slotHtml(ct, 1) + '<div class="mc-plus">+</div>' : '') +
+          '<span style="font-size:24px" title="Vạc Giả Kim">⚗️</span>' +
+          (cb ? '<span style="font-size:10px;font-weight:700;max-width:75px;overflow:hidden;text-overflow:ellipsis">' + esc(cb.split(':').pop()) + '</span>' : '') +
+          '<div class="mc-arrow">➜</div>' + slotHtml(r.o, r.c || 1, 'out');
+      } else if (r.t === 'smithing' || r.t === 'smithing_trim' || r.t === 'weapon_fusion' || r.t === 'dragonforge') {
+        var tp = r.tp || '';
+        var bs = r.b || '';
+        var ad = '';
+        var ins = r.i || [];
+        for (var j = 0; j < ins.length; j++) {
+          if (ins[j] !== tp && ins[j] !== bs) { ad = ins[j]; break; }
+        }
+        var parts = [];
+        if (tp) parts.push(slotHtml(tp, 1));
+        if (bs) parts.push(slotHtml(bs, 1));
+        if (ad) parts.push(slotHtml(ad, 1));
+        body = parts.join('<div class="mc-plus">+</div>') + '<div class="mc-arrow">➜</div>' + slotHtml(r.o, r.c || 1, 'out');
+      } else if (r.t === 'stonecutting') {
+        body = slotHtml((r.i && r.i[0]) || '', 1) + '<div class="mc-arrow" title="Máy cắt đá">🪚➜</div>' + slotHtml(r.o, r.c || 1, 'out');
+      } else if (r.t === 'cutting') {
+        body = slotHtml((r.i && r.i[0]) || '', 1) + (r.tp ? '<div class="mc-plus">+</div>' + slotHtml(r.tp, 1) : '') +
+          '<div class="mc-arrow">➜</div>' + slotHtml(r.o, r.c || 1, 'out');
+      } else {
+        var arr = r.i || [];
+        var qs = r.q || [];
+        var inHtml = '<div class="multi-in">';
+        for (var k = 0; k < Math.min(arr.length, 9); k++) {
+          inHtml += slotHtml(arr[k], qs[k] || 1);
+        }
+        inHtml += '</div>';
+        body = inHtml + '<div class="mc-arrow">➜</div>' + slotHtml(r.o, r.c || 1, 'out');
+      }
+
+      var title = showOutHeader ? getViName(r.o) : st.name;
+      var metaText = r.m || (r.t === 'shapeless' ? 'Không cần xếp đúng thứ tự ô trên bàn 3×3' : '');
+      return '<div class="r-card">' +
+        '<div class="r-head"><span>' + st.icon + ' ' + esc(title) + '</span><span class="r-station-tag">' + esc(st.tag) + '</span></div>' +
+        '<div class="r-body">' + body + '</div>' +
+        (metaText ? '<div class="r-meta">' + esc(metaText) + '</div>' : '') +
+        '</div>';
     }
 
-    function changePage(delta) {
-      var pages = Math.max(1, Math.ceil(FILTERED.length / PAGE_SIZE));
-      PAGE = Math.max(0, Math.min(pages - 1, PAGE + delta));
-      renderList();
-      document.getElementById('itemList').scrollTop = 0;
-    }
-
-    function onFilter() {
-      var q = document.getElementById('q').value.toLowerCase().trim();
-      var mod = document.getElementById('modSel').value;
+    function applyFilters() {
+      var q = (document.getElementById('searchInput').value || '').trim().toLowerCase();
+      var mod = document.getElementById('modSelect').value;
       var onlyCraft = document.getElementById('onlyCraft').checked;
-      FILTERED = ALL_IDS.filter(function(id) {
-        if (mod && id.split(':')[0] !== mod) return false;
-        if (onlyCraft && !(BY_OUT[id] && BY_OUT[id].length)) return false;
-        if (!q) return true;
-        var info = itemInfo(id);
-        return id.toLowerCase().indexOf(q) !== -1 ||
-          info.vi.toLowerCase().indexOf(q) !== -1 ||
-          info.en.toLowerCase().indexOf(q) !== -1;
-      });
+      var onlyFav = document.getElementById('onlyFav').checked;
+
+      var modPrefix = '';
+      if (q.charAt(0) === '@') {
+        var sp = q.indexOf(' ');
+        if (sp === -1) { modPrefix = q.slice(1); q = ''; }
+        else { modPrefix = q.slice(1, sp); q = q.slice(sp + 1).trim(); }
+      }
+
+      FILTERED = [];
+      for (var i = 0; i < ALL_IDS.length; i++) {
+        var id = ALL_IDS[i];
+        var ns = id.split(':')[0];
+        if (mod && ns !== mod) continue;
+        if (modPrefix && ns.indexOf(modPrefix) === -1) continue;
+        if (onlyFav && !FAVS[id]) continue;
+        if (onlyCraft && !HAS_REC[id]) continue;
+        if (STATION_GROUP) {
+          var outs = BY_OUT[id] || [];
+          var ok = false;
+          for (var j = 0; j < outs.length; j++) {
+            if (matchStationGroup(RECIPES[outs[j]].t, STATION_GROUP)) { ok = true; break; }
+          }
+          if (!ok) continue;
+        }
+        if (q) {
+          var e = ITEMS[id] || [];
+          var hay = (id + ' ' + (e[0] || '') + ' ' + (e[1] || '')).toLowerCase();
+          if (hay.indexOf(q) === -1) continue;
+        }
+        FILTERED.push(id);
+      }
       PAGE = 0;
-      renderList();
+      renderSidebar();
+      if (document.getElementById('browseRecipesMode').checked) {
+        renderStationGallery();
+      }
     }
 
+    function renderSidebar() {
+      var box = document.getElementById('itemScroll');
+      var total = FILTERED.length;
+      var pages = Math.max(1, Math.ceil(total / PAGE_SIZE));
+      if (PAGE >= pages) PAGE = pages - 1;
+      var start = PAGE * PAGE_SIZE;
+      var end = Math.min(total, start + PAGE_SIZE);
+
+      document.getElementById('pageInfo').textContent = total ? ((PAGE + 1) + ' / ' + pages + ' (' + total.toLocaleString() + ')') : '0 / 0';
+      document.getElementById('prevBtn').disabled = PAGE <= 0;
+      document.getElementById('nextBtn').disabled = PAGE >= pages - 1;
+
+      if (!total) {
+        box.innerHTML = '<div class="empty-msg">Không tìm thấy vật phẩm phù hợp.<br><span style="font-size:12px">Thử bỏ bớt bộ lọc bàn chế tạo hoặc từ khóa.</span></div>';
+        return;
+      }
+
+      if (VIEW === 'grid') {
+        var h = '<div class="item-grid">';
+        for (var i = start; i < end; i++) {
+          var id = FILTERED[i];
+          var cls = 'item-tile' + (id === SELECTED ? ' selected' : '');
+          h += '<div class="' + cls + '" data-go="' + esc(id) + '" data-tt="' + esc(id) + '">';
+          h += iconHtml(id, 30);
+          if (HAS_REC[id]) h += '<span class="dot-rec" title="Có công thức"></span>';
+          if (FAVS[id]) h += '<span class="dot-fav">★</span>';
+          h += '</div>';
+        }
+        h += '</div>';
+        box.innerHTML = h;
+      } else {
+        var h2 = '<div class="item-list">';
+        for (var j = start; j < end; j++) {
+          var id2 = FILTERED[j];
+          var info = itemInfo(id2);
+          var cls2 = 'item-row' + (id2 === SELECTED ? ' selected' : '');
+          h2 += '<div class="' + cls2 + '" data-go="' + esc(id2) + '" data-tt="' + esc(id2) + '">';
+          h2 += iconHtml(id2, 28);
+          h2 += '<div class="item-row-info"><div class="item-row-name">' + (FAVS[id2] ? '★ ' : '') + esc(info.vi) + '</div>' +
+            '<div class="item-row-sub">' + esc(info.en || id2) + ' · ' + esc(info.ns) + '</div></div>';
+          if (HAS_REC[id2]) h2 += '<span class="item-row-badge">' + (BY_OUT[id2] || []).length + '</span>';
+          h2 += '</div>';
+        }
+        h2 += '</div>';
+        box.innerHTML = h2;
+      }
+      box.scrollTop = 0;
+    }
+
+    function renderStationGallery() {
+      var pane = document.getElementById('detailPane');
+      var q = (document.getElementById('searchInput').value || '').trim().toLowerCase();
+      var mod = document.getElementById('modSelect').value;
+      var matches = [];
+      for (var i = 0; i < RECIPES.length; i++) {
+        var r = RECIPES[i];
+        if (!matchStationGroup(r.t, STATION_GROUP)) continue;
+        if (mod && r.o.split(':')[0] !== mod) continue;
+        if (q) {
+          var info = itemInfo(r.o);
+          var hay = (r.o + ' ' + info.vi + ' ' + info.en + ' ' + (r.m || '')).toLowerCase();
+          if (hay.indexOf(q) === -1) continue;
+        }
+        matches.push(r);
+        if (matches.length >= 120) break;
+      }
+      var title = STATION_GROUP ? (document.querySelector('#stationSelect option[value="' + STATION_GROUP + '"]').textContent) : 'Tất cả công thức';
+      var h = '<div class="sec-title">📖 Duyệt toàn bộ: ' + esc(title) + ' <span class="sec-count">' + matches.length + (matches.length >= 120 ? '+' : '') + ' công thức</span></div>';
+      if (!matches.length) {
+        h += '<div class="empty-msg">Không có công thức phù hợp bộ lọc.</div>';
+      } else {
+        h += '<div class="recipe-gallery">';
+        for (var j = 0; j < matches.length; j++) {
+          h += renderRecipeCard(matches[j], true);
+        }
+        h += '</div>';
+      }
+      pane.innerHTML = h;
+    }
+
+    function selectItem(id, keepGallery) {
+      if (!id || !ITEMS[id]) return;
+      SELECTED = id;
+      SHOW_MAX_USES = 30;
+      if (!keepGallery) document.getElementById('browseRecipesMode').checked = false;
+      history.replaceState(null, '', '#' + encodeURIComponent(id));
+      renderSidebar();
+      renderDetail(id);
+    }
+
+    function renderDetail(id) {
+      var pane = document.getElementById('detailPane');
+      var info = itemInfo(id);
+      var outIdx = BY_OUT[id] || [];
+      var inIdx = BY_IN[id] || [];
+      var isFav = !!FAVS[id];
+
+      var h = '<div class="hero-card">' +
+        '<div class="hero-icon-box">' + iconHtml(id, 56) + '</div>' +
+        '<div class="hero-info">' +
+        '<h1 class="hero-vi">' + esc(info.vi) + '</h1>' +
+        (info.en ? '<div class="hero-en">' + esc(info.en) + '</div>' : '') +
+        '<div class="hero-badges">' +
+        '<span class="badge mod">@' + esc(info.ns) + '</span>' +
+        '<span class="badge id" id="copyIdBtn" title="Bấm để sao chép ID">' + esc(id) + ' 📋</span>' +
+        '<span class="badge fav-btn ' + (isFav ? 'on' : '') + '" id="favBtn">' + (isFav ? '★ Đã lưu' : '☆ Lưu lại') + '</span>' +
+        '</div>' +
+        (info.desc ? '<div class="hero-desc">' + esc(info.desc) + '</div>' : '') +
+        '</div></div>';
+
+      // Recipes producing this item
+      h += '<div class="sec-title">🛠️ Cách chế tạo / thu được <span class="sec-count">' + outIdx.length + ' công thức</span></div>';
+      if (outIdx.length) {
+        h += '<div class="recipe-gallery">';
+        for (var i = 0; i < outIdx.length; i++) {
+          h += renderRecipeCard(RECIPES[outIdx[i]], false);
+        }
+        h += '</div>';
+      } else {
+        h += '<div class="empty-msg" style="padding:18px;background:#161a26;border-radius:10px;border:1px solid var(--border)">Vật phẩm này không có công thức chế tạo trực tiếp (có thể nhặt từ Boss/quái, đào mỏ, rương kho báu, trao đổi hoặc câu cá).</div>';
+      }
+
+      // Uses (Reverse lookup)
+      h += '<div class="sec-title">🔄 Dùng để chế tạo (Recipes using this) <span class="sec-count">' + inIdx.length + ' công thức</span></div>';
+      if (inIdx.length) {
+        var lim = Math.min(inIdx.length, SHOW_MAX_USES);
+        h += '<div class="recipe-gallery">';
+        for (var j = 0; j < lim; j++) {
+          h += renderRecipeCard(RECIPES[inIdx[j]], true);
+        }
+        h += '</div>';
+        if (inIdx.length > lim) {
+          h += '<div style="text-align:center;margin-top:12px"><button class="pill" id="moreUsesBtn">Hiện thêm (' + (inIdx.length - lim) + ' công thức nữa)</button></div>';
+        }
+      } else {
+        h += '<div class="empty-msg" style="padding:14px;background:#161a26;border-radius:10px;border:1px solid var(--border)">Không có công thức nào dùng trực tiếp vật phẩm này làm nguyên liệu.</div>';
+      }
+
+      // Related items from same mod
+      var sameMod = BY_MOD[info.ns] || [];
+      if (sameMod.length > 1) {
+        var baseWord = (id.split(':')[1] || '').split('_')[0];
+        var rel = [];
+        for (var k = 0; k < sameMod.length; k++) {
+          var oid = sameMod[k];
+          if (oid === id) continue;
+          if (baseWord.length >= 3 && oid.indexOf(baseWord) !== -1) rel.push(oid);
+          if (rel.length >= 20) break;
+        }
+        if (rel.length < 10) {
+          for (var m = 0; m < sameMod.length && rel.length < 14; m++) {
+            var oid2 = sameMod[m];
+            if (oid2 !== id && rel.indexOf(oid2) === -1) rel.push(oid2);
+          }
+        }
+        h += '<div class="sec-title">🧩 Vật phẩm liên quan (@' + esc(info.ns) + ')</div><div class="rel-strip">';
+        for (var r = 0; r < rel.length; r++) {
+          var rid = rel[r];
+          h += '<span class="rel-chip" data-go="' + esc(rid) + '" data-tt="' + esc(rid) + '">' +
+            iconHtml(rid, 18) + ' ' + esc(getViName(rid)) + '</span>';
+        }
+        h += '</div>';
+      }
+
+      pane.innerHTML = h;
+      pane.scrollTop = 0;
+
+      var copyBtn = document.getElementById('copyIdBtn');
+      if (copyBtn) copyBtn.onclick = function() {
+        navigator.clipboard.writeText(id).then(function() { toast('Đã sao chép: ' + id); });
+      };
+      var favBtn = document.getElementById('favBtn');
+      if (favBtn) favBtn.onclick = function() {
+        if (FAVS[id]) delete FAVS[id]; else FAVS[id] = 1;
+        try { localStorage.setItem('webjei_favs', JSON.stringify(FAVS)); } catch (e) {}
+        renderDetail(id);
+        renderSidebar();
+      };
+      var moreBtn = document.getElementById('moreUsesBtn');
+      if (moreBtn) moreBtn.onclick = function() {
+        SHOW_MAX_USES += 60;
+        renderDetail(id);
+      };
+    }
+
+    // Event delegation for clicks & Minecraft tooltips
+    document.addEventListener('click', function(ev) {
+      var target = ev.target.closest('[data-go]');
+      if (target) {
+        var gid = target.getAttribute('data-go');
+        if (gid && ITEMS[gid]) selectItem(gid, false);
+      }
+    });
+
+    var tt = document.getElementById('mcTooltip');
+    document.addEventListener('mousemove', function(ev) {
+      var target = ev.target.closest('[data-tt]');
+      if (!target) { tt.style.display = 'none'; return; }
+      var tid = target.getAttribute('data-tt');
+      var info = itemInfo(tid);
+      var html = '<div class="tt-vi">' + esc(info.vi) + '</div>';
+      if (info.en) html += '<div class="tt-en">' + esc(info.en) + '</div>';
+      html += '<div class="tt-mod">@' + esc(info.ns) + '</div>';
+      html += '<div class="tt-id">' + esc(tid) + '</div>';
+      if (info.isTag && info.alts && info.alts.length) {
+        html += '<div class="tt-tag">Nhóm tag: ' + info.alts.slice(0, 5).map(function(a) { return esc(getViName(a)); }).join(', ') + '</div>';
+      }
+      if (info.desc) html += '<div class="tt-desc">' + esc(info.desc) + '</div>';
+      if (HAS_REC[tid]) html += '<div class="tt-hint">Bấm để xem ' + (BY_OUT[tid] || []).length + ' công thức chế tạo</div>';
+      tt.innerHTML = html;
+      tt.style.display = 'block';
+      var x = ev.clientX + 14, y = ev.clientY + 14;
+      if (x + 310 > window.innerWidth) x = ev.clientX - 310;
+      if (y + 180 > window.innerHeight) y = ev.clientY - tt.offsetHeight - 10;
+      tt.style.left = Math.max(6, x) + 'px';
+      tt.style.top = Math.max(6, y) + 'px';
+    });
+    document.addEventListener('mouseleave', function() { tt.style.display = 'none'; });
+
+    // Station pills
+    document.getElementById('pillsBar').addEventListener('click', function(ev) {
+      var btn = ev.target.closest('.pill');
+      if (!btn) return;
+      var jump = btn.getAttribute('data-jump');
+      if (jump) {
+        selectItem(jump, false);
+        return;
+      }
+      var st = btn.getAttribute('data-st') || '';
+      STATION_GROUP = st;
+      document.getElementById('stationSelect').value = st;
+      var pills = document.querySelectorAll('#pillsBar .pill');
+      for (var i = 0; i < pills.length; i++) pills[i].classList.remove('active');
+      btn.classList.add('active');
+      if (st) document.getElementById('browseRecipesMode').checked = true;
+      else document.getElementById('browseRecipesMode').checked = false;
+      applyFilters();
+      if (!st && SELECTED) renderDetail(SELECTED);
+    });
+
+    // Controls
+    var searchTimer = null;
+    document.getElementById('searchInput').addEventListener('input', function() {
+      clearTimeout(searchTimer);
+      searchTimer = setTimeout(applyFilters, 120);
+    });
+    document.getElementById('modSelect').addEventListener('change', applyFilters);
+    document.getElementById('stationSelect').addEventListener('change', function() {
+      STATION_GROUP = this.value;
+      var pills = document.querySelectorAll('#pillsBar .pill');
+      for (var i = 0; i < pills.length; i++) {
+        pills[i].classList.toggle('active', (pills[i].getAttribute('data-st') || '') === STATION_GROUP);
+      }
+      if (STATION_GROUP) document.getElementById('browseRecipesMode').checked = true;
+      applyFilters();
+    });
+    document.getElementById('onlyCraft').addEventListener('change', applyFilters);
+    document.getElementById('onlyFav').addEventListener('change', applyFilters);
+    document.getElementById('browseRecipesMode').addEventListener('change', function() {
+      if (this.checked) renderStationGallery();
+      else if (SELECTED) renderDetail(SELECTED);
+    });
+    document.getElementById('viewGrid').addEventListener('click', function() {
+      VIEW = 'grid';
+      this.classList.add('active');
+      document.getElementById('viewList').classList.remove('active');
+      renderSidebar();
+    });
+    document.getElementById('viewList').addEventListener('click', function() {
+      VIEW = 'list';
+      this.classList.add('active');
+      document.getElementById('viewGrid').classList.remove('active');
+      renderSidebar();
+    });
+    document.getElementById('prevBtn').addEventListener('click', function() { if (PAGE > 0) { PAGE--; renderSidebar(); } });
+    document.getElementById('nextBtn').addEventListener('click', function() { PAGE++; renderSidebar(); });
+
+    // Load data!
     fetch('webjei_data.json')
       .then(function(r) { return r.json(); })
-      .then(function(data) {
-        ITEMS = data.items || {};
-        RECIPES = data.recipes || [];
+      .then(function(d) {
+        META = d.meta || META;
+        TAGS = d.tags || {};
+        ITEMS = d.items || {};
+        RECIPES = d.recipes || [];
         ALL_IDS = Object.keys(ITEMS).sort();
-        RECIPES.forEach(function(r) {
-          if (!BY_OUT[r.o]) BY_OUT[r.o] = [];
-          BY_OUT[r.o].push(r);
-          var seen = {};
-          (r.i || []).forEach(function(iid) {
-            if (!iid || iid.startsWith('#') || seen[iid]) return;
-            seen[iid] = true;
-            if (!BY_IN[iid]) BY_IN[iid] = [];
-            BY_IN[iid].push(r);
-          });
-        });
-        ALL_IDS.forEach(function(id) {
+
+        for (var i = 0; i < ALL_IDS.length; i++) {
+          var id = ALL_IDS[i];
           var ns = id.split(':')[0];
           if (!BY_MOD[ns]) BY_MOD[ns] = [];
           BY_MOD[ns].push(id);
-        });
-        var sel = document.getElementById('modSel');
-        Object.keys(BY_MOD).sort().forEach(function(ns) {
+        }
+
+        // Index recipes by output and by input (expanding tag -> concrete items too!)
+        var tagToItem = {};
+        for (var rIdx = 0; rIdx < RECIPES.length; rIdx++) {
+          var rec = RECIPES[rIdx];
+          if (rec.o) {
+            if (!BY_OUT[rec.o]) BY_OUT[rec.o] = [];
+            BY_OUT[rec.o].push(rIdx);
+            HAS_REC[rec.o] = 1;
+          }
+          var seenIn = {};
+          var ins = rec.i || [];
+          for (var j = 0; j < ins.length; j++) {
+            var x = ins[j];
+            if (!x) continue;
+            if (x.charAt(0) === '#') {
+              var alts = TAGS[x] || [];
+              for (var a = 0; a < alts.length; a++) {
+                var aid = alts[a];
+                if (!seenIn[aid]) {
+                  seenIn[aid] = 1;
+                  if (!BY_IN[aid]) BY_IN[aid] = [];
+                  BY_IN[aid].push(rIdx);
+                }
+              }
+            } else if (!seenIn[x]) {
+              seenIn[x] = 1;
+              if (!BY_IN[x]) BY_IN[x] = [];
+              BY_IN[x].push(rIdx);
+            }
+          }
+        }
+
+        // Populate mod filter dropdown sorted by count
+        var mods = Object.keys(BY_MOD).sort(function(a, b) { return BY_MOD[b].length - BY_MOD[a].length; });
+        var sel = document.getElementById('modSelect');
+        for (var m = 0; m < mods.length; m++) {
+          var ns2 = mods[m];
           var opt = document.createElement('option');
-          opt.value = ns;
-          opt.textContent = ns + ' (' + BY_MOD[ns].length + ')';
+          opt.value = ns2;
+          opt.textContent = ns2 + ' (' + BY_MOD[ns2].length + ')';
           sel.appendChild(opt);
-        });
-        document.getElementById('statsLabel').textContent = ALL_IDS.length.toLocaleString() + ' vật phẩm · ' + RECIPES.length.toLocaleString() + ' công thức';
+        }
+
+        document.getElementById('statsLabel').textContent =
+          ALL_IDS.length.toLocaleString() + ' vật phẩm · ' +
+          (META.icons || 0).toLocaleString() + ' ảnh thật · ' +
+          RECIPES.length.toLocaleString() + ' công thức';
+
         FILTERED = ALL_IDS.slice();
-        var hash = decodeURIComponent((location.hash || '').slice(1));
-        selectItem(ITEMS[hash] ? hash : (ITEMS['server:end_gate_key'] ? 'server:end_gate_key' : ALL_IDS[0]));
+        var hash = '';
+        try { hash = decodeURIComponent((location.hash || '').slice(1)); } catch (e) {}
+        var def = ITEMS[hash] ? hash : (ITEMS['server:end_gate_key'] ? 'server:end_gate_key' : ALL_IDS[0]);
+        selectItem(def, false);
       })
       .catch(function(err) {
-        document.getElementById('detailPane').innerHTML = '<div class="empty-msg">❌ Không tải được webjei_data.json: ' + esc(err) + '</div>';
+        document.getElementById('detailPane').innerHTML = '<div class="empty-msg">❌ Không tải được dữ liệu webjei_data.json: ' + esc(err) + '</div>';
       });
   </script>
 </body>
