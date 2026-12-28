@@ -353,7 +353,7 @@
         document.getElementById('statsLabel').textContent = ALL_IDS.length.toLocaleString() + ' vật phẩm · ' + RECIPES.length.toLocaleString() + ' công thức';
         FILTERED = ALL_IDS.slice();
         var hash = decodeURIComponent((location.hash || '').slice(1));
-        selectItem(ITEMS[hash] ? hash : (ITEMS['minecraft:ender_eye'] ? 'minecraft:ender_eye' : ALL_IDS[0]));
+        selectItem(ITEMS[hash] ? hash : (ITEMS['server:end_gate_key'] ? 'server:end_gate_key' : ALL_IDS[0]));
       })
       .catch(function(err) {
         document.getElementById('detailPane').innerHTML = '<div class="empty-msg">❌ Không tải được webjei_data.json: ' + esc(err) + '</div>';
