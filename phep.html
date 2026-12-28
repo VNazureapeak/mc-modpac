@@ -3,229 +3,208 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Phép Thuật, Sách Phép &amp; 1.000 Câu Hỏi-Đáp (A→Z) | ConDanMC RPG</title>
+  <title>Phép Thuật &amp; Sách Phép (Cầm Tay Chỉ Việc A→Z) | ConDanMC RPG</title>
   <style>
-    :root { --bg:#0a0d16; --card:#161c2e; --card2:#1c243a; --border:#2a3450; --text:#eef2fa; --muted:#98a4be; --gold:#f5b942; --cyan:#38bdf8; --green:#4ade80; --violet:#a78bfa; }
+    :root { --bg:#0a0d16; --card:#161c2e; --card2:#1c243a; --border:#2a3450; --text:#eef2fa; --muted:#98a4be; --gold:#f5b942; --cyan:#38bdf8; --green:#4ade80; --violet:#a78bfa; --red:#f87171; }
     * { box-sizing:border-box; }
-    body { margin:0; background:var(--bg); color:var(--text); font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; line-height:1.6; background-image:radial-gradient(ellipse 75% 40% at 50% -10%,rgba(167,139,250,.16),transparent); }
+    body { margin:0; background:var(--bg); color:var(--text); font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; line-height:1.65; background-image:radial-gradient(ellipse 75% 40% at 50% -10%,rgba(167,139,250,.15),transparent); }
     a { color:var(--cyan); text-decoration:none; } a:hover { text-decoration:underline; }
-    code { font-family:ui-monospace,Consolas,monospace; background:#0e1320; border:1px solid var(--border); padding:1px 6px; border-radius:6px; color:var(--gold); font-size:.88em; }
-    .navbar { position:sticky; top:0; z-index:100; background:rgba(10,13,22,.9); backdrop-filter:blur(12px); border-bottom:1px solid var(--border); }
-    .nav-inner { max-width:1200px; margin:0 auto; padding:10px 18px; display:flex; align-items:center; gap:8px; flex-wrap:wrap; }
+    code { font-family:ui-monospace,Consolas,monospace; background:#0e1320; border:1px solid var(--border); padding:2px 6px; border-radius:6px; color:var(--gold); font-size:.88em; }
+    .navbar { position:sticky; top:0; z-index:100; background:rgba(10,13,22,.92); backdrop-filter:blur(12px); border-bottom:1px solid var(--border); }
+    .nav-inner { max-width:1160px; margin:0 auto; padding:10px 18px; display:flex; align-items:center; gap:8px; flex-wrap:wrap; }
     .logo { font-weight:900; font-size:16px; color:var(--gold); margin-right:6px; }
     .nav-link { color:#cbd5e1; font-size:12.5px; font-weight:700; padding:6px 10px; border-radius:8px; }
     .nav-link:hover, .nav-link.active { background:#1c243a; color:#fff; text-decoration:none; }
     .nav-cta { margin-left:auto; background:linear-gradient(135deg,#f5b942,#ea8c25); color:#15120a !important; font-weight:800; font-size:12.5px; padding:7px 13px; border-radius:999px; }
-    .wrap { max-width:1200px; margin:0 auto; padding:24px 18px 70px; }
-    .hero { background:linear-gradient(135deg,#21163c,#13182a); border:1px solid #4d3585; border-radius:18px; padding:26px; margin-bottom:22px; }
+    .wrap { max-width:1160px; margin:0 auto; padding:24px 18px 80px; }
+    .hero { background:linear-gradient(135deg,#21163c,#13182a); border:1px solid #4d3585; border-radius:18px; padding:26px 28px; margin-bottom:20px; }
     .hero h1 { margin:0 0 8px; font-size:clamp(24px,3.5vw,34px); font-weight:900; }
     .hero h1 span { color:#c4b5fd; }
-    .hero p { margin:0; color:#cbd5e1; max-width:850px; font-size:14.5px; }
-    h2 { margin:30px 0 12px; font-size:20px; color:#c4b5fd; border-bottom:1px solid var(--border); padding-bottom:6px; }
-    .grid-2 { display:grid; grid-template-columns:repeat(auto-fit,minmax(320px,1fr)); gap:14px; }
-    .card { background:var(--card); border:1px solid var(--border); border-radius:14px; padding:17px; }
-    .card h3 { margin:0 0 8px; font-size:16px; color:#fff; }
-    .card ol, .card ul { margin:6px 0 0; padding-left:20px; font-size:13.5px; color:#cbd5e1; }
-    .card li { margin-bottom:5px; }
-    .controls { background:var(--card); border:1px solid var(--border); border-radius:14px; padding:14px; margin-bottom:14px; display:flex; flex-direction:column; gap:10px; }
-    .search-row { display:flex; gap:8px; flex-wrap:wrap; }
-    .search-row input, .search-row select { background:#0e1320; border:1px solid var(--border); color:#fff; padding:9px 13px; border-radius:9px; font-size:13.5px; }
-    .search-row input { flex:1; min-width:220px; }
-    .cats { display:flex; gap:6px; flex-wrap:wrap; align-items:center; }
-    .pill { background:#1f2740; border:1px solid var(--border); color:#d8e1f2; padding:6px 12px; border-radius:999px; font-size:12.5px; font-weight:700; cursor:pointer; }
-    .pill.active { background:var(--violet); color:#120a24; border-color:var(--violet); }
-    .quiz-btn { margin-left:auto; background:linear-gradient(135deg,#f5b942,#ea8c25); color:#161208; border:none; padding:6px 14px; border-radius:999px; font-size:12.5px; font-weight:800; cursor:pointer; }
-    .quiz-box { display:none; background:linear-gradient(145deg,#21183c,#141a2b); border:2px solid var(--violet); border-radius:16px; padding:18px; margin-bottom:16px; }
-    .quiz-box.show { display:block; }
-    .quiz-q { font-size:17px; font-weight:800; color:#fff; margin:8px 0 12px; }
-    .quiz-a { display:none; background:rgba(10,13,22,.75); border-left:3px solid var(--green); padding:12px 14px; border-radius:9px; font-size:14px; margin-bottom:12px; }
-    .quiz-a.show { display:block; }
-    .faq-list { display:flex; flex-direction:column; gap:9px; }
-    details.faq-item { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:12px 15px; }
-    details.faq-item[open] { border-color:var(--violet); background:#1a1e35; }
-    summary.faq-q { list-style:none; cursor:pointer; display:flex; align-items:flex-start; gap:9px; font-weight:700; font-size:14px; color:#fff; }
-    summary.faq-q::-webkit-details-marker { display:none; }
-    .faq-num { flex-shrink:0; font-size:11px; font-weight:800; background:#101522; border:1px solid var(--border); color:#c4b5fd; padding:2px 7px; border-radius:6px; }
-    .badge { font-size:10.5px; font-weight:700; padding:2px 7px; border-radius:999px; background:#101522; border:1px solid var(--border); color:var(--cyan); margin-left:auto; flex-shrink:0; }
-    .faq-a { margin-top:10px; padding-top:10px; border-top:1px solid #28314c; font-size:13.5px; color:#d5deef; }
-    .pager { display:flex; justify-content:space-between; align-items:center; margin-top:16px; padding:12px 16px; background:var(--card); border:1px solid var(--border); border-radius:12px; font-size:13px; color:var(--muted); }
-    .pager button { background:var(--card2); color:#fff; border:1px solid var(--border); padding:6px 14px; border-radius:8px; cursor:pointer; font-weight:700; }
-    .pager button:disabled { opacity:.4; }
+    .hero p { margin:0; color:#d5deef; max-width:850px; font-size:14.5px; }
+    .tabs { display:flex; gap:8px; flex-wrap:wrap; margin:18px 0; }
+    .tab-btn { background:var(--card2); border:1px solid var(--border); color:#cbd5e1; padding:9px 16px; border-radius:11px; font-size:13.5px; font-weight:700; cursor:pointer; }
+    .tab-btn:hover { border-color:var(--violet); color:#fff; }
+    .tab-btn.active { background:var(--violet); color:#130926; border-color:var(--violet); }
+    .lesson { background:var(--card); border:1px solid var(--border); border-left:4px solid var(--violet); border-radius:14px; padding:18px 20px; margin-bottom:14px; }
+    .lesson-head { display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap; margin-bottom:6px; }
+    .lesson-title { font-size:17px; font-weight:800; color:#fff; }
+    .step-badge { background:var(--violet); color:#140a28; font-size:11.5px; font-weight:900; padding:3px 10px; border-radius:999px; }
+    .do-list { margin:8px 0; padding-left:20px; font-size:14px; color:#e2e8f0; }
+    .do-list li { margin-bottom:6px; }
+    .tip { background:#11231b; border:1px solid #1f5c3e; border-radius:10px; padding:10px 14px; font-size:13.2px; color:#bbf7d0; margin-top:10px; }
+    .warn { background:#2a1815; border:1px solid #6b2c24; border-radius:10px; padding:10px 14px; font-size:13.2px; color:#fecaca; margin-top:10px; }
+    .combo-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(250px,1fr)); gap:10px; margin-top:10px; }
+    .combo { background:#101525; border:1px solid #2e3858; border-radius:10px; padding:10px 12px; font-size:13px; }
+    .combo b { display:block; color:var(--gold); margin-bottom:3px; }
+    .jei-links { display:flex; gap:8px; flex-wrap:wrap; margin-top:10px; }
+    .jei-btn { font-size:12px; font-weight:700; padding:5px 10px; border-radius:8px; background:#121829; border:1px solid var(--border); color:var(--cyan); }
+    .jei-btn:hover { border-color:var(--gold); text-decoration:none; }
+    h2 { margin:30px 0 12px; font-size:19px; color:#c4b5fd; border-bottom:1px solid var(--border); padding-bottom:6px; }
+    details.faq { background:var(--card); border:1px solid var(--border); border-radius:11px; padding:11px 15px; margin-bottom:8px; }
+    details.faq[open] { border-color:var(--violet); }
+    summary { cursor:pointer; font-weight:700; font-size:14px; color:#fff; }
+    .faq-body { margin-top:8px; padding-top:8px; border-top:1px solid #28314c; font-size:13.5px; color:#d5deef; }
   </style>
 </head>
 <body>
   <header class="navbar">
     <div class="nav-inner">
       <div class="logo">⚔️ ConDanMC RPG</div>
-      <a class="nav-link" href="index.html?v=5">Trang chủ</a>
+      <a class="nav-link" href="index.html?v=6">Trang chủ</a>
       <a class="nav-link" href="ngoc.html">💎 Khảm Ngọc</a>
-      <a class="nav-link active" href="phep.html">✨ Phép Thuật (1.000 Hỏi-Đáp)</a>
+      <a class="nav-link active" href="phep.html">✨ Phép Thuật</a>
       <a class="nav-link" href="kynang.html">🌳 Kỹ Năng &amp; Phím</a>
-      <a class="nav-cta" href="items.html?v=5">🧊 Web JEI (3D + 2D)</a>
+      <a class="nav-link" href="faq.html">❓ Hỏi Đáp Nhanh</a>
+      <a class="nav-cta" href="items.html?v=6">🧊 Web JEI</a>
     </div>
   </header>
 
   <main class="wrap">
     <div class="hero">
-      <h1>✨ Cẩm Nang <span>Sách Phép, Phép Thuật &amp; 1.000 Hỏi-Đáp</span> (A→Z)</h1>
-      <p><strong>Tách riêng hoàn toàn khỏi Khảm Ngọc!</strong> Đầy đủ hướng dẫn từ con số 0 cho cả <strong>4 hệ thống phép thuật</strong> trong server, kèm <strong>1.000 câu hỏi - đáp chuyên sâu về cách dùng từng cuốn sách phép, cuộn phép, cổ ngữ Glyph, kỹ năng RPG &amp; vật phẩm phép</strong>.</p>
+      <h1>✨ Giáo Trình <span>Sách Phép &amp; Phép Thuật</span> (Cầm Tay Chỉ Việc)</h1>
+      <p><strong>Tách riêng hoàn toàn 4 hệ phép độc lập</strong> — bạn chỉ cần bấm chọn đúng <strong>1 tab</strong> mình muốn chơi và làm theo từng bước 1 → 2 → 3! Muốn tra công thức &amp; công dụng từng cuộn phép/cổ ngữ cụ thể, bấm nút sang <strong>Web JEI</strong> (mọi giải thích đã được gộp sẵn vào đó).</p>
     </div>
 
-    <h2>1. Hướng Dẫn A→Z Cho 4 Hệ Thống Phép Độc Lập</h2>
-    <div class="grid-2">
-      <div class="card" style="border-top:3px solid #f87171">
-        <h3>📕 1. Iron's Spells 'n Spellbooks (+ Cataclysm) — <em>Dễ chơi nhất</em></h3>
-        <ol>
-          <li>Chế <strong><code>Scroll Forge</code></strong> (Bàn Rèn Cuộn Phép) và <strong><code>Inscription Table</code></strong> (Bàn Chép Phép).</li>
-          <li>Chế <strong>Cuộn Phép (Scroll)</strong> bằng Giấy + Mực phép + Nguyên liệu hệ. Nâng cấp mực từ Thường → Hiếm → Sử Thi → Huyền Thoại bằng <strong><code>Vạc Giả Kim</code> (Alchemist Cauldron)</strong>.</li>
-          <li>Đặt <strong>Sách Phép (Spell Book) + Scroll</strong> vào <strong><code>Inscription Table</code></strong> để nạp phép vào sách.</li>
-          <li>Nâng cấp 2 cuộn giống nhau hoặc gắn <strong><code>Upgrade Orb</code></strong> vào giáp pháp sư bằng <strong><code>Arcane Anvil</code></strong>.</li>
-          <li>Đeo Sách vào ô <strong>Curios</strong> → giữ <code>R</code> xoay bánh xe chọn phép → bấm <code>V</code> để tung chiêu!</li>
-        </ol>
-      </div>
-      <div class="card" style="border-top:3px solid #38bdf8">
-        <h3>📘 2. Ars Nouveau — <em>Tự ghép câu thần chú</em></h3>
-        <ol>
-          <li>Chế <strong><code>Novice Spell Book</code></strong> (nâng dần lên <em>Apprentice</em> → <em>Archmage</em>).</li>
-          <li>Chế <strong><code>Scribe's Table</code></strong> học thêm <strong>Glyph (Cổ ngữ)</strong> — nhận cuộn rồi <strong>chuột phải để học vĩnh viễn</strong>.</li>
-          <li>Cầm Sách bấm <code>C</code> ghép phép theo công thức: <strong><code>[Hình thức] + [Hiệu ứng] + [Cường hóa]</code></strong>.<br><em>Ví dụ:</em> <code>Projectile + Harm + Amplify + Ignite</code> (Cầu lửa!).</li>
-          <li>Tạo <strong>Source</strong> bằng <em>Agronomic/Volcanic Sourcelink</em> cạnh <strong><code>Source Jar</code></strong>.</li>
-          <li>Dùng <strong><code>Imbuement Chamber</code></strong> tạo Source Gem/Essence và <strong><code>Enchanting Apparatus</code></strong> nâng cấp sách/nhẫn/bình thuốc.</li>
-        </ol>
-      </div>
-      <div class="card" style="border-top:3px solid #a78bfa">
-        <h3>🕯️ 3. Occultism — <em>Nghi lễ, Tinh linh &amp; Kho đồ</em></h3>
-        <ol>
-          <li>Chế sách <strong><code>Dictionary of Spirits</code></strong> để xem toàn bộ sơ đồ trận pháp (Pentacle).</li>
-          <li>Ném quả <strong><code>Demon's Dream Fruit</code></strong> xuống đất rồi bật lửa tạo <strong>Lửa Linh Hồn tím (Spirit Fire)</strong>.</li>
-          <li>Thả Phấn / Đá vào lửa tím để luyện nguyên liệu nghi lễ.</li>
-          <li>Vẽ trận pháp → đặt Bát Cúng (<em>Sacrificial Bowl</em>) → chuột phải <strong><code>Book of Binding</code></strong> gọi tinh linh nghiền quặng (×2–×6), đào mỏ và làm <strong>Kho Không Gian (Storage Actuator)</strong>!</li>
-        </ol>
-      </div>
-      <div class="card" style="border-top:3px solid #4ade80">
-        <h3>⚔️ 4. Spell Engine / RPG Series — <em>Phép gắn theo vũ khí</em></h3>
-        <ol>
-          <li>Chọn nhánh vũ khí/giáp: <strong>Paladin / Priest</strong>, <strong>Archer</strong>, <strong>Rogue / Warrior</strong>.</li>
-          <li>Chế <strong><code>Rune</code></strong> (từ <em>Rune Crafting Altar</em>) để làm năng lượng tung chiêu.</li>
-          <li>Dùng <strong><code>Spell Binding Table</code></strong> gắn kỹ năng vào Sách Phép / Vũ khí.</li>
-          <li>Bấm trực tiếp phím số trên thanh <strong>Spell Hotbar</strong> để tung chiêu ngay trong giao tranh!</li>
-        </ol>
-      </div>
+    <div class="tabs" id="magicTabs">
+      <button class="tab-btn active" data-tab="irons">📕 1. Iron's Spells (Dễ nhất)</button>
+      <button class="tab-btn" data-tab="ars">📘 2. Ars Nouveau (Tự ghép phép)</button>
+      <button class="tab-btn" data-tab="occult">🕯️ 3. Occultism (Nghi lễ &amp; Kho đồ)</button>
+      <button class="tab-btn" data-tab="rpg">⚔️ 4. RPG Series (Phép theo vũ khí)</button>
     </div>
 
-    <h2>2. Ngân Hàng 1.000 Câu Hỏi - Đáp Chuyên Về Sách Phép &amp; Phép Thuật</h2>
-    <div class="quiz-box" id="quizBox">
-      <div style="display:flex;justify-content:space-between;align-items:center">
-        <span class="badge" style="margin:0" id="quizMeta">Đố vui</span>
-        <button class="pill" id="quizClose">Đóng ✕</button>
+    <!-- TAB 1: IRON'S SPELLS -->
+    <div id="pane-irons">
+      <div class="lesson" style="border-left-color:#f87171">
+        <div class="lesson-head"><span class="lesson-title">Chế Sách Phép Đầu Tiên &amp; 2 Bàn Cơ Bản</span><span class="step-badge">BƯỚC 1</span></div>
+        <ol class="do-list">
+          <li>Tìm hoặc chế 1 cuốn <strong>Sách Phép</strong> (bắt đầu từ <em>Iron/Copper Spell Book</em>, sau này nâng lên <em>Netherite / Dragonskin / Cataclysm Spellbook</em>).</li>
+          <li>Chế đặt cạnh nhau ở nhà: <strong><code>Scroll Forge</code></strong> (làm cuộn phép) và <strong><code>Inscription Table</code></strong> (nạp phép vào sách).</li>
+        </ol>
+        <div class="jei-links">
+          <a class="jei-btn" href="items.html?v=6#irons_spellbooks:scroll_forge">🧊 Scroll Forge</a>
+          <a class="jei-btn" href="items.html?v=6#irons_spellbooks:inscription_table">🧊 Inscription Table</a>
+          <a class="jei-btn" href="items.html?v=6&mod=irons_spellbooks">📦 Toàn bộ đồ Iron's Spells</a>
+        </div>
       </div>
-      <div class="quiz-q" id="quizQ"></div>
-      <div class="quiz-a" id="quizA"></div>
-      <div style="display:flex;gap:8px;flex-wrap:wrap">
-        <button class="pill active" id="quizReveal">👀 Xem đáp án</button>
-        <button class="pill" id="quizNext">🎲 Câu hỏi khác</button>
+
+      <div class="lesson" style="border-left-color:#f87171">
+        <div class="lesson-head"><span class="lesson-title">Chế Cuộn Phép &amp; Nấu Mực Cấp Cao Bằng Vạc Giả Kim</span><span class="step-badge">BƯỚC 2</span></div>
+        <ol class="do-list">
+          <li>Mở <strong><code>Scroll Forge</code></strong> → đặt <strong>Giấy + Mực phép (Common/Rare Ink) + Nguyên liệu hệ</strong> (vd: <em>Blaze Rod</em> ra phép Lửa, <em>Snowball</em> ra phép Băng, <em>Lightning</em> ra phép Sét) → chọn phép và lấy <strong>Scroll</strong>!</li>
+          <li>Muốn nâng cấp mực xịn hơn: đặt <strong><code>Alchemist Cauldron</code> (Vạc Giả Kim)</strong> lên trên <em>Lửa trại / Lava</em> → đổ mực cấp thấp vào → thả nguyên liệu nâng cấp (xem tab <em>Vạc Giả Kim</em> trong Web JEI) → cầm <strong>Bình Thủy Tinh trống</strong> chuột phải múc ra!</li>
+        </ol>
+        <div class="jei-links">
+          <a class="jei-btn" href="items.html?v=6#irons_spellbooks:alchemist_cauldron">🧊 Vạc Giả Kim</a>
+          <a class="jei-btn" href="items.html?v=6#irons_spellbooks:arcane_anvil">🧊 Arcane Anvil</a>
+        </div>
+      </div>
+
+      <div class="lesson" style="border-left-color:#f87171">
+        <div class="lesson-head"><span class="lesson-title">Nạp Phép Vào Sách, Nâng Cấp &amp; Tung Chiêu</span><span class="step-badge">BƯỚC 3</span></div>
+        <ol class="do-list">
+          <li>Mở <strong><code>Inscription Table</code></strong> → đặt <strong>Sách Phép</strong> bên trái + đặt các <strong>Scroll</strong> vào ô trống bên phải.</li>
+          <li>Muốn phép mạnh hơn: ra <strong><code>Arcane Anvil</code></strong> ghép <strong>2 cuộn phép giống nhau</strong> (cấp 1 + cấp 1 → cấp 2!), hoặc gắn <strong><code>Upgrade Orb</code></strong> vào giáp pháp sư để tăng Mana &amp; Sức mạnh phép!</li>
+          <li><strong>Ra trận:</strong> Đeo Sách Phép vào ô <strong>Curios</strong> (nút hình nhẫn góc nhân vật trong túi đồ <code>E</code>) → giữ <strong><code>R</code></strong> xoay bánh xe chọn phép → bấm <strong><code>V</code></strong> để bắn!</li>
+        </ol>
+        <div class="warn">⚠️ <strong>Bấm <code>R</code> hoặc <code>V</code> không ra phép?</strong> Kiểm tra: (1) Sách đã gắn vào ô Curios chưa? (2) Đã nạp ít nhất 1 Scroll chưa? (3) Phím <code>R/V</code> có bị trùng không (xem trang <a href="kynang.html">Kỹ Năng &amp; Phím</a>)!</div>
       </div>
     </div>
 
-    <div class="controls">
-      <div class="search-row">
-        <input id="searchInput" type="search" placeholder="Tìm bất kỳ phép thuật, sách phép, cổ ngữ Glyph, kỹ năng RPG hoặc phím tắt..." />
-        <select id="modSelect"><option value="">Tất cả mod phép</option></select>
+    <!-- TAB 2: ARS NOUVEAU -->
+    <div id="pane-ars" style="display:none">
+      <div class="lesson" style="border-left-color:#38bdf8">
+        <div class="lesson-head"><span class="lesson-title">Làm Sách Phép &amp; Học Cổ Ngữ (Glyph)</span><span class="step-badge">BƯỚC 1</span></div>
+        <ol class="do-list">
+          <li>Chế <strong><code>Novice Spell Book</code></strong> (sau này nâng lên <em>Apprentice</em> → <em>Archmage</em> để dùng Glyph cấp 2–3).</li>
+          <li>Chế <strong><code>Scribe's Table</code></strong> → chọn Glyph muốn học → bỏ đủ nguyên liệu + XP để chế ra cuộn Glyph.</li>
+          <li><strong>Bước cực quan trọng:</strong> Cầm cuộn Glyph trên tay → <strong>chuột phải</strong> để học vĩnh viễn vào nhân vật!</li>
+        </ol>
+        <div class="jei-links">
+          <a class="jei-btn" href="items.html?v=6#ars_nouveau:novice_spell_book">🧊 Novice Spell Book</a>
+          <a class="jei-btn" href="items.html?v=6#ars_nouveau:scribes_table">🧊 Scribe's Table</a>
+          <a class="jei-btn" href="items.html?v=6&mod=ars_nouveau">📦 Toàn bộ Glyph &amp; đồ Ars</a>
+        </div>
       </div>
-      <div class="cats" id="catBar">
-        <button class="pill active" data-cat="">🌟 Tất cả (<span id="cAll">1000</span>)</button>
-        <button class="pill" data-cat="irons">📕 Iron's &amp; Cataclysm (<span id="cIrons">0</span>)</button>
-        <button class="pill" data-cat="ars">📘 Ars Nouveau (<span id="cArs">0</span>)</button>
-        <button class="pill" data-cat="occult">🕯️ Occultism (<span id="cOccult">0</span>)</button>
-        <button class="pill" data-cat="rpg">⚔️ RPG Series (<span id="cRpg">0</span>)</button>
-        <button class="pill" data-cat="keys">⌨️ Phím tắt (<span id="cKeys">0</span>)</button>
-        <button class="quiz-btn" id="startQuizBtn">🎲 Đố vui phép thuật</button>
+
+      <div class="lesson" style="border-left-color:#38bdf8">
+        <div class="lesson-head"><span class="lesson-title">Tạo Nguồn Năng Lượng Source</span><span class="step-badge">BƯỚC 2</span></div>
+        <ol class="do-list">
+          <li>Chế 1 cái <strong><code>Source Jar</code></strong> (bình chứa tím) đặt cạnh 1 máy tạo năng lượng như <strong><em>Agronomic Sourcelink</em></strong> (đặt gần ruộng lúa) hoặc <strong><em>Volcanic Sourcelink</em></strong> (đốt than/gỗ).</li>
+          <li>Đặt <strong><code>Imbuement Chamber</code></strong> cạnh đó để chế <em>Source Gem</em> &amp; các <em>Essence</em>.</li>
+          <li>Đặt <strong><code>Enchanting Apparatus</code></strong> + các bệ <strong><code>Arcane Pedestal</code></strong> xung quanh để chế đồ phép, nhẫn, bình thuốc 8 ngụm (<em>Potion Flask</em>) và nâng cấp sách!</li>
+        </ol>
+        <div class="jei-links">
+          <a class="jei-btn" href="items.html?v=6#ars_nouveau:source_jar">🧊 Source Jar</a>
+          <a class="jei-btn" href="items.html?v=6#ars_nouveau:imbuement_chamber">🧊 Imbuement Chamber</a>
+          <a class="jei-btn" href="items.html?v=6#ars_nouveau:enchanting_apparatus">🧊 Enchanting Apparatus</a>
+        </div>
+      </div>
+
+      <div class="lesson" style="border-left-color:#38bdf8">
+        <div class="lesson-head"><span class="lesson-title">Cầm Sách Bấm <code>C</code> &amp; Ghép Thử 4 Phép Thực Chiến</span><span class="step-badge">BƯỚC 3</span></div>
+        <p style="margin:4px 0;font-size:14px">Quy tắc duy nhất: <strong><code>[Hình thức (Form)] + [Hiệu ứng (Effect)] + [Cường hóa (Augment)]</code></strong>. Xếp xong bấm <strong>Create</strong> rồi cầm sách <strong>chuột phải</strong> để bắn!</p>
+        <div class="combo-grid">
+          <div class="combo"><b>🔥 Cầu Lửa Hủy Diệt</b><code>Projectile</code> + <code>Harm</code> + <code>Amplify</code> + <code>Ignite</code></div>
+          <div class="combo"><b>⛏️ Đào Hầm Siêu Tốc</b><code>Projectile</code> + <code>Break</code> + <code>AOE</code> + <code>Fortune</code></div>
+          <div class="combo"><b>💚 Tự Hồi Máu &amp; Khiên</b><code>Self</code> + <code>Heal</code> + <code>Amplify</code> + <code>Shield</code></div>
+          <div class="combo"><b>🚀 Nhảy Cao An Toàn</b><code>Self</code> + <code>Leap</code> + <code>Amplify</code> + <code>Slowfall</code></div>
+        </div>
       </div>
     </div>
 
-    <div class="faq-list" id="faqList"><div class="card">Đang tải 1.000 câu hỏi phép thuật...</div></div>
-    <div class="pager">
-      <button id="prevBtn">← Trang trước</button>
-      <span id="pageInfo">0 / 0</span>
-      <button id="nextBtn">Trang sau →</button>
+    <!-- TAB 3: OCCULTISM -->
+    <div id="pane-occult" style="display:none">
+      <div class="lesson">
+        <div class="lesson-head"><span class="lesson-title">Luyện Lửa Linh Hồn Tím (Spirit Fire)</span><span class="step-badge">BƯỚC 1</span></div>
+        <ol class="do-list">
+          <li>Đập cỏ dại tìm hạt <em>Demon's Dream Seed</em> → trồng thu quả <strong><code>Demon's Dream Fruit</code></strong>.</li>
+          <li>Ném quả đó xuống đất → dùng <strong>Bật Lửa (Flint &amp; Steel)</strong> châm vào → xuất hiện <strong>Lửa tím vĩnh cửu!</strong></li>
+          <li>Thả đá/phấn trắng/phấn vàng/đá netherrack vào ngọn lửa tím để luyện thành nguyên liệu nghi lễ (<em>Otherstone, Chalk...</em>).</li>
+        </ol>
+        <div class="jei-links">
+          <a class="jei-btn" href="items.html?v=6#occultism:dictionary_of_spirits">🧊 Dictionary of Spirits</a>
+          <a class="jei-btn" href="items.html?v=6#occultism:datura">🧊 Demon's Dream Fruit</a>
+        </div>
+      </div>
+
+      <div class="lesson">
+        <div class="lesson-head"><span class="lesson-title">Mở Sách Vẽ Trận Pháp &amp; Gọi Tinh Linh Nghiền Quặng</span><span class="step-badge">BƯỚC 2</span></div>
+        <ol class="do-list">
+          <li>Mở sách <strong><code>Dictionary of Spirits</code></strong> → xem mục <em>Pentacles</em> để biết chính xác vị trí đặt nến/đầu lâu và vẽ phấn lên mặt đất.</li>
+          <li>Đặt <strong>Golden Sacrificial Bowl</strong> (bát vàng) ở giữa và các <strong>Sacrificial Bowl</strong> (bát thường) xung quanh chứa nguyên liệu hiến tế.</li>
+          <li>Chuột phải <strong><code>Book of Binding</code></strong> (đã ràng buộc tên) vào bát vàng để triệu hồi tinh linh (nghiền quặng <strong>×2 đến ×6</strong>, tự đào mỏ, hoặc xây <strong>Kho Không Gian <code>Storage Actuator</code></strong> chứa hàng vạn đồ!).</li>
+        </ol>
+        <div class="jei-links"><a class="jei-btn" href="items.html?v=6&mod=occultism">📦 Toàn bộ đồ Occultism</a></div>
+      </div>
     </div>
+
+    <!-- TAB 4: RPG SERIES -->
+    <div id="pane-rpg" style="display:none">
+      <div class="lesson" style="border-left-color:#4ade80">
+        <div class="lesson-head"><span class="lesson-title">Chọn Nhánh &amp; Gắn Phép Vào Vũ Khí / Sách</span><span class="step-badge">BƯỚC 1→3</span></div>
+        <ol class="do-list">
+          <li>Chọn vũ khí theo nhánh bạn thích: <strong>Paladins &amp; Priests</strong> (Thánh Kỵ Sĩ / Tư Tế), <strong>Archers</strong> (Cung Thủ), <strong>Rogues &amp; Warriors</strong> (Sát Thủ / Chiến Binh).</li>
+          <li>Chế <strong><code>Rune</code></strong> tại <em>Rune Crafting Altar</em> (làm năng lượng thi triển).</li>
+          <li>Đặt Sách Phép / Vũ khí vào <strong><code>Spell Binding Table</code></strong> để mở khóa kỹ năng → sau đó bấm trực tiếp các phím trên thanh <strong>Spell Hotbar</strong> trong lúc đánh boss!</li>
+        </ol>
+        <div class="tip">💡 Muốn xem danh sách toàn bộ 599 kỹ năng RPG Series kèm mô tả? Mở tab <strong>Nhánh 3</strong> tại trang <a href="kynang.html">Kỹ Năng &amp; Phím</a>!</div>
+      </div>
+    </div>
+
+    <h2>Câu Hỏi Hay Gặp Nhất Về Phép Thuật</h2>
+    <details class="faq"><summary>Tại sao tôi ghép phép trong Ars Nouveau mà không lưu được?</summary><div class="faq-body">Bạn phải chế cuộn Glyph tại <strong>Scribe's Table</strong> rồi <strong>cầm cuộn chuột phải</strong> để học trước. Sau đó bấm <code>C</code> → chọn ô số 1–10 → đặt tên rồi bấm nút <strong>Create</strong>!</div></details>
+    <details class="faq"><summary>Bình thuốc Ars Nouveau (Potion Flask) dùng hơn bình thường chỗ nào?</summary><div class="faq-body">Mỗi bình chứa được <strong>8 ngụm thuốc</strong>! Có 2 bản nâng cấp mạnh: <em>Extend Time</em> (kéo dài thời gian) và <em>Amplify</em> (tăng cấp hiệu ứng). Rót thuốc bằng cách ghép tự do <code>[Flask + Potion]</code> trên bàn chế tạo.</div></details>
+    <details class="faq"><summary>Sách phép Iron's Spells hết Mana nhanh quá thì làm sao?</summary><div class="faq-body">Mặc giáp pháp sư Iron's Spells, gắn <strong>Upgrade Orb (Mana / Cooldown)</strong> tại <em>Arcane Anvil</em>, uống thuốc hồi Mana hoặc khảm thêm ngọc tăng Mana Regen.</div></details>
+    <details class="faq"><summary>Chơi song song cả 2 hệ Iron's Spells và Ars Nouveau được không?</summary><div class="faq-body">Được! Chỉ cần chỉnh phím <strong>không bị trùng nhau</strong> (ví dụ: Iron's Spells dùng <code>R / V</code>, Ars Nouveau dùng <code>C / G</code>) theo hướng dẫn tại trang <a href="kynang.html">Kỹ Năng &amp; Phím</a>.</div></details>
   </main>
 
   <script>
-    var ALL = [], FILTERED = [], CAT = '', PAGE = 0, PER_PAGE = 40;
-    function esc(s) { return String(s || '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
-    function fmtMd(s) { return esc(s).replace(/\*\*([^*]+)\*\*/g,'<strong style="color:#fff">$1</strong>').replace(/`([^`]+)`/g,'<code>$1</code>').replace(/\n/g,'<br>'); }
-
-    function applyFilter() {
-      var q = (document.getElementById('searchInput').value || '').trim().toLowerCase();
-      var mod = document.getElementById('modSelect').value;
-      FILTERED = [];
-      for (var i = 0; i < ALL.length; i++) {
-        var f = ALL[i];
-        if (CAT && f.c !== CAT) continue;
-        if (mod && f.m !== mod) continue;
-        if (q && (f.q + ' ' + f.a + ' ' + f.m + ' ' + (f.i || '')).toLowerCase().indexOf(q) === -1) continue;
-        FILTERED.push({ idx: i + 1, item: f });
-      }
-      PAGE = 0; render();
-    }
-    function render() {
-      var box = document.getElementById('faqList');
-      var total = FILTERED.length, pages = Math.max(1, Math.ceil(total / PER_PAGE));
-      if (PAGE >= pages) PAGE = pages - 1;
-      var s = PAGE * PER_PAGE, e = Math.min(total, s + PER_PAGE);
-      document.getElementById('pageInfo').textContent = total ? ('Trang ' + (PAGE+1) + ' / ' + pages + ' · ' + total.toLocaleString() + ' câu') : '0 câu';
-      document.getElementById('prevBtn').disabled = PAGE <= 0;
-      document.getElementById('nextBtn').disabled = PAGE >= pages - 1;
-      if (!total) { box.innerHTML = '<div class="card">Không tìm thấy câu hỏi phù hợp.</div>'; return; }
-      var h = '';
-      for (var j = s; j < e; j++) {
-        var row = FILTERED[j], f = row.item;
-        h += '<details class="faq-item"' + (j < s + 3 && PAGE === 0 ? ' open' : '') + '>' +
-          '<summary class="faq-q"><span class="faq-num">#' + row.idx + '</span><span>' + esc(f.q) + '</span><span class="badge">@' + esc(f.m) + '</span></summary>' +
-          '<div class="faq-a">' + fmtMd(f.a) + (f.i ? '<div style="margin-top:8px"><a href="items.html?v=5#' + encodeURIComponent(f.i) + '">🧊 Xem hình 3D/2D &amp; công thức →</a></div>' : '') + '</div>' +
-          '</details>';
-      }
-      box.innerHTML = h;
-    }
-    function pickQuiz() {
-      var pool = FILTERED.length ? FILTERED : ALL.map(function(x,i){ return { idx:i+1, item:x }; });
-      if (!pool.length) return;
-      var p = pool[Math.floor(Math.random() * pool.length)];
-      document.getElementById('quizMeta').textContent = 'Câu #' + p.idx + ' · @' + p.item.m;
-      document.getElementById('quizQ').textContent = p.item.q;
-      document.getElementById('quizA').innerHTML = fmtMd(p.item.a);
-      document.getElementById('quizA').classList.remove('show');
-      document.getElementById('quizBox').classList.add('show');
-    }
-    document.getElementById('catBar').addEventListener('click', function(ev) {
-      var b = ev.target.closest('.pill'); if (!b || !b.hasAttribute('data-cat')) return;
-      CAT = b.getAttribute('data-cat') || '';
-      document.querySelectorAll('#catBar .pill').forEach(function(x){ x.classList.remove('active'); });
-      b.classList.add('active'); applyFilter();
-    });
-    document.getElementById('searchInput').addEventListener('input', function(){ clearTimeout(window._t); window._t=setTimeout(applyFilter,120); });
-    document.getElementById('modSelect').addEventListener('change', applyFilter);
-    document.getElementById('prevBtn').addEventListener('click', function(){ if(PAGE>0){ PAGE--; render(); } });
-    document.getElementById('nextBtn').addEventListener('click', function(){ PAGE++; render(); });
-    document.getElementById('startQuizBtn').addEventListener('click', pickQuiz);
-    document.getElementById('quizNext').addEventListener('click', pickQuiz);
-    document.getElementById('quizReveal').addEventListener('click', function(){ document.getElementById('quizA').classList.add('show'); });
-    document.getElementById('quizClose').addEventListener('click', function(){ document.getElementById('quizBox').classList.remove('show'); });
-
-    fetch('faq_magic_data.json?v=20261229_v1', { cache: 'no-store' }).then(function(r){ return r.json(); }).then(function(d) {
-      ALL = d.items || [];
-      var c = d.cats || {};
-      document.getElementById('cAll').textContent = d.total || ALL.length;
-      document.getElementById('cIrons').textContent = c.irons || 0;
-      document.getElementById('cArs').textContent = c.ars || 0;
-      document.getElementById('cOccult').textContent = c.occult || 0;
-      document.getElementById('cRpg').textContent = c.rpg || 0;
-      document.getElementById('cKeys').textContent = c.keys || 0;
-      var mc = {}; ALL.forEach(function(f){ mc[f.m] = (mc[f.m]||0)+1; });
-      var sel = document.getElementById('modSelect');
-      Object.keys(mc).sort(function(a,b){ return mc[b]-mc[a]; }).forEach(function(m){ var o=document.createElement('option'); o.value=m; o.textContent=m+' ('+mc[m]+')'; sel.appendChild(o); });
-      applyFilter();
+    document.getElementById('magicTabs').addEventListener('click', function(ev) {
+      var b = ev.target.closest('.tab-btn'); if (!b) return;
+      var t = b.getAttribute('data-tab');
+      document.querySelectorAll('#magicTabs .tab-btn').forEach(function(x){ x.classList.remove('active'); });
+      b.classList.add('active');
+      ['irons','ars','occult','rpg'].forEach(function(id){ document.getElementById('pane-'+id).style.display = (id===t ? '' : 'none'); });
     });
   </script>
 </body>
