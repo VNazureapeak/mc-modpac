@@ -3,12 +3,12 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ConDanMC RPG · Mini Wiki &amp; Hướng Dẫn Vào Server (1.21.1)</title>
+  <title>ConDanMC RPG · Cẩm Nang Toàn Tập (1.21.1 NeoForge)</title>
   <style>
     :root {
-      --bg: #0b0e17;
+      --bg: #0a0d16;
       --bg-soft: #111626;
-      --card: rgba(20, 26, 44, 0.85);
+      --card: rgba(18, 24, 41, 0.9);
       --border: rgba(148, 163, 184, 0.16);
       --text: #e2e8f0;
       --muted: #94a3b8;
@@ -17,189 +17,176 @@
       --gold: #fbbf24;
       --green: #4ade80;
       --red: #f87171;
-      --pink: #f472b6;
-      --radius: 16px;
+      --radius: 14px;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     html { scroll-behavior: smooth; }
     body {
       font-family: 'Segoe UI', system-ui, -apple-system, Roboto, sans-serif;
       background:
-        radial-gradient(900px 500px at 15% -10%, rgba(56, 189, 248, 0.14), transparent 60%),
-        radial-gradient(800px 500px at 85% 0%, rgba(192, 132, 252, 0.14), transparent 60%),
+        radial-gradient(900px 500px at 12% -10%, rgba(56,189,248,0.14), transparent 60%),
+        radial-gradient(800px 500px at 88% 0%, rgba(192,132,252,0.14), transparent 60%),
         var(--bg);
       color: var(--text);
-      line-height: 1.6;
+      line-height: 1.58;
     }
     a { color: var(--accent); text-decoration: none; }
     a:hover { text-decoration: underline; }
-    .container { max-width: 1120px; margin: 0 auto; padding: 0 20px; }
+    .container { max-width: 1180px; margin: 0 auto; padding: 0 18px; }
 
-    /* Top Navbar */
     header {
-      position: sticky; top: 0; z-index: 50;
+      position: sticky; top: 0; z-index: 60;
       backdrop-filter: blur(14px);
-      background: rgba(11, 14, 23, 0.82);
+      background: rgba(10, 13, 22, 0.88);
       border-bottom: 1px solid var(--border);
     }
     .nav {
       display: flex; align-items: center; justify-content: space-between;
-      flex-wrap: wrap; gap: 12px; padding: 12px 0;
+      flex-wrap: wrap; gap: 10px; padding: 10px 0;
     }
-    .brand { font-weight: 800; font-size: 1.1rem; letter-spacing: 0.4px; color: #fff; display: flex; align-items: center; gap: 8px; }
+    .brand { font-weight: 800; font-size: 1.08rem; color: #fff; display: flex; align-items: center; gap: 8px; }
     .brand span { color: var(--purple); }
-    .nav-links { display: flex; flex-wrap: wrap; gap: 8px; }
+    .nav-links { display: flex; flex-wrap: wrap; gap: 6px; }
     .nav-links a {
-      padding: 6px 12px; border-radius: 999px; font-size: 0.88rem;
-      color: var(--muted); border: 1px solid transparent; transition: 0.2s;
+      padding: 5px 11px; border-radius: 999px; font-size: 0.84rem; font-weight: 600;
+      color: var(--muted); border: 1px solid transparent; transition: 0.18s;
     }
     .nav-links a:hover {
-      color: #fff; background: rgba(255,255,255,0.06);
-      border-color: var(--border); text-decoration: none;
+      color: #fff; background: rgba(255,255,255,0.07); border-color: var(--border); text-decoration: none;
     }
 
-    /* Hero */
-    .hero { padding: 56px 0 36px; text-align: center; }
+    .hero { padding: 44px 0 26px; text-align: center; }
     .pill {
-      display: inline-block; padding: 6px 14px; border-radius: 999px;
-      font-size: 0.84rem; font-weight: 600;
-      background: rgba(192, 132, 252, 0.14); color: var(--purple);
-      border: 1px solid rgba(192, 132, 252, 0.35); margin-bottom: 16px;
+      display: inline-block; padding: 5px 14px; border-radius: 999px;
+      font-size: 0.82rem; font-weight: 700;
+      background: rgba(192,132,252,0.14); color: var(--purple);
+      border: 1px solid rgba(192,132,252,0.35); margin-bottom: 12px;
     }
     h1 {
-      font-size: clamp(2rem, 4.5vw, 3.1rem); line-height: 1.18; font-weight: 800;
+      font-size: clamp(1.9rem, 4.2vw, 2.9rem); font-weight: 800; line-height: 1.18;
       background: linear-gradient(135deg, #fff 15%, #38bdf8 55%, #c084fc 95%);
       -webkit-background-clip: text; -webkit-text-fill-color: transparent;
-      margin-bottom: 14px;
+      margin-bottom: 10px;
     }
-    .hero p { max-width: 720px; margin: 0 auto 24px; color: var(--muted); font-size: 1.05rem; }
-
-    .cta-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-bottom: 22px; }
+    .hero p { max-width: 760px; margin: 0 auto 18px; color: var(--muted); font-size: 1rem; }
+    .cta-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-bottom: 16px; }
     .btn {
       display: inline-flex; align-items: center; gap: 8px;
-      padding: 12px 22px; border-radius: 12px; font-weight: 700; font-size: 0.96rem;
-      cursor: pointer; border: none; transition: transform 0.15s, box-shadow 0.2s;
+      padding: 11px 20px; border-radius: 11px; font-weight: 700; font-size: 0.93rem;
+      cursor: pointer; border: none; transition: transform 0.15s;
     }
     .btn:hover { transform: translateY(-2px); text-decoration: none; }
-    .btn-primary {
-      background: linear-gradient(135deg, #2563eb, #9333ea);
-      color: #fff; box-shadow: 0 8px 24px rgba(147, 51, 234, 0.32);
-    }
-    .btn-copy {
-      background: var(--bg-soft); color: #fff;
-      border: 1px solid rgba(56, 189, 248, 0.45);
-    }
-    .btn-copy code { color: var(--accent); font-family: Consolas, monospace; font-size: 1rem; }
+    .btn-primary { background: linear-gradient(135deg, #2563eb, #9333ea); color: #fff; box-shadow: 0 8px 24px rgba(147,51,234,0.3); }
+    .btn-copy { background: var(--bg-soft); color: #fff; border: 1px solid rgba(56,189,248,0.45); }
+    .btn-copy code { color: var(--accent); font-family: Consolas, monospace; font-size: 0.98rem; }
 
-    .alert-box {
-      max-width: 780px; margin: 0 auto;
-      padding: 14px 18px; border-radius: 12px; text-align: left;
-      background: rgba(251, 191, 36, 0.09); border: 1px solid rgba(251, 191, 36, 0.35);
-      color: #fde68a; font-size: 0.93rem;
+    .search-box {
+      max-width: 680px; margin: 14px auto 0; position: relative;
     }
+    .search-box input {
+      width: 100%; padding: 12px 16px; border-radius: 12px;
+      background: rgba(15,23,42,0.92); color: #fff; font-size: 0.95rem;
+      border: 1px solid rgba(56,189,248,0.35); outline: none;
+    }
+    .search-box input:focus { border-color: var(--purple); box-shadow: 0 0 0 3px rgba(192,132,252,0.18); }
 
-    /* Sections */
-    section { padding: 38px 0; }
-    .sec-head { margin-bottom: 20px; }
-    .sec-head h2 { font-size: 1.55rem; font-weight: 800; color: #fff; margin-bottom: 4px; }
-    .sec-head p { color: var(--muted); font-size: 0.95rem; }
+    section { padding: 30px 0; }
+    .sec-head { margin-bottom: 16px; }
+    .sec-head h2 { font-size: 1.48rem; font-weight: 800; color: #fff; margin-bottom: 4px; }
+    .sec-head p { color: var(--muted); font-size: 0.93rem; }
 
-    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
-    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 16px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 14px; }
     .card {
       background: var(--card); border: 1px solid var(--border);
-      border-radius: var(--radius); padding: 20px;
-      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.28);
+      border-radius: var(--radius); padding: 18px;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.26);
     }
-    .step-num {
-      display: inline-flex; align-items: center; justify-content: center;
-      width: 30px; height: 30px; border-radius: 8px; font-weight: 800; font-size: 0.9rem;
-      background: rgba(56, 189, 248, 0.18); color: var(--accent); margin-bottom: 10px;
-    }
-    .card h3 { font-size: 1.12rem; color: #fff; margin-bottom: 8px; }
-    .card p, .card li { color: var(--muted); font-size: 0.93rem; }
-
-    /* Class cards */
-    .class-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 14px; }
-    .class-card { border-top: 3px solid var(--accent); }
-    .class-card.kysi { border-top-color: #38bdf8; }
-    .class-card.phapsu { border-top-color: #c084fc; }
-    .class-card.kiemsi { border-top-color: #f87171; }
-    .class-card.cungthu { border-top-color: #4ade80; }
-    .class-card.trilieu { border-top-color: #fbbf24; }
-    .tag {
-      display: inline-block; padding: 2px 8px; border-radius: 6px;
-      font-size: 0.78rem; font-weight: 700; margin-bottom: 8px;
-      background: rgba(255,255,255,0.08); color: #fff;
-    }
-    .stat-list { list-style: none; margin: 10px 0; font-size: 0.88rem; }
-    .stat-list li { margin-bottom: 3px; }
-    .skill-box {
-      margin-top: 10px; padding: 10px; border-radius: 10px;
-      background: rgba(15, 23, 42, 0.75); border: 1px solid var(--border);
-      font-size: 0.85rem;
-    }
-    .skill-box strong { color: #fff; display: block; margin-bottom: 2px; }
-
-    /* Timeline */
-    .timeline { display: grid; grid-template-columns: repeat(auto-fit, minmax(165px, 1fr)); gap: 12px; }
-    .tier {
-      background: var(--card); border: 1px solid var(--border);
-      border-radius: 12px; padding: 14px; position: relative;
-    }
-    .tier .t-badge { font-size: 0.75rem; font-weight: 700; color: var(--gold); text-transform: uppercase; }
-    .tier h4 { color: #fff; margin: 4px 0; font-size: 1rem; }
-    .tier p { font-size: 0.84rem; color: var(--muted); }
-
-    /* Boss table / cards */
-    .boss-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 14px; }
-    .boss-card { display: flex; flex-direction: column; gap: 6px; }
-    .boss-meta { font-size: 0.82rem; color: var(--accent); font-weight: 600; }
-    .relic { font-size: 0.86rem; color: var(--gold); }
-    .dragon-banner {
-      margin-top: 18px; border: 1px solid rgba(192, 132, 252, 0.45);
-      background: linear-gradient(135deg, rgba(88, 28, 135, 0.28), rgba(15, 23, 42, 0.92));
-    }
-    .dragon-phases { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin-top: 14px; }
-    .phase-item {
-      padding: 12px; border-radius: 10px;
-      background: rgba(11, 14, 23, 0.68); border: 1px solid rgba(192, 132, 252, 0.25);
-      font-size: 0.88rem;
-    }
-    .phase-item b { color: #fff; display: block; margin-bottom: 4px; }
+    .card h3 { font-size: 1.08rem; color: #fff; margin-bottom: 8px; }
+    .card p, .card li { color: var(--muted); font-size: 0.9rem; }
+    .card ul { padding-left: 18px; }
+    .card li { margin-bottom: 4px; }
 
     code.cmd {
-      background: rgba(56, 189, 248, 0.14); color: #bae6fd;
-      padding: 2px 7px; border-radius: 6px; font-family: Consolas, monospace; font-size: 0.88em;
+      background: rgba(56,189,248,0.14); color: #bae6fd;
+      padding: 2px 6px; border-radius: 5px; font-family: Consolas, monospace; font-size: 0.87em;
+    }
+    .badge-new {
+      display: inline-block; margin-left: 4px; padding: 1px 6px; border-radius: 5px;
+      font-size: 0.68rem; font-weight: 800; background: rgba(74,222,128,0.18); color: var(--green);
+      border: 1px solid rgba(74,222,128,0.35);
     }
 
+    /* Tables */
+    .tbl-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.89rem; }
+    th, td { text-align: left; padding: 9px 10px; border-bottom: 1px solid var(--border); vertical-align: top; }
+    th { color: #fff; background: rgba(15,23,42,0.7); font-weight: 700; white-space: nowrap; }
+    tr:last-child td { border-bottom: none; }
+
+    /* Crafting Grid 3x3 */
+    .recipe-wrap {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 18px;
+      margin-top: 12px; padding: 16px; border-radius: 12px;
+      background: rgba(11,14,23,0.75); border: 1px solid rgba(192,132,252,0.28);
+    }
+    .craft-grid {
+      display: grid; grid-template-columns: repeat(3, minmax(112px, 140px)); gap: 6px;
+    }
+    .slot {
+      background: rgba(30,41,59,0.9); border: 1px solid rgba(148,163,184,0.35);
+      border-radius: 8px; padding: 8px 6px; text-align: center; font-size: 0.78rem; color: #fff;
+      min-height: 62px; display: flex; flex-direction: column; justify-content: center;
+    }
+    .slot b { color: var(--gold); font-size: 0.8rem; margin-bottom: 2px; }
+    .slot span { color: var(--muted); font-size: 0.72rem; }
+    .arrow { font-size: 1.8rem; color: var(--purple); font-weight: 800; }
+    .result-slot {
+      background: rgba(88,28,135,0.35); border: 2px solid var(--purple);
+      border-radius: 10px; padding: 14px 18px; text-align: center; min-width: 145px;
+    }
+    .result-slot b { color: #f5d0fe; font-size: 1rem; display: block; }
+    .result-slot span { color: var(--gold); font-size: 0.82rem; }
+
+    .alert-box {
+      max-width: 820px; margin: 14px auto 0; padding: 12px 16px; border-radius: 11px;
+      text-align: left; font-size: 0.9rem;
+      background: rgba(251,191,36,0.09); border: 1px solid rgba(251,191,36,0.35); color: #fde68a;
+    }
+
+    .mod-cat { margin-bottom: 14px; }
+    .hidden-by-filter { display: none !important; }
+
     footer {
-      margin-top: 36px; padding: 28px 0 42px; text-align: center;
-      border-top: 1px solid var(--border); color: var(--muted); font-size: 0.88rem;
+      margin-top: 30px; padding: 24px 0 38px; text-align: center;
+      border-top: 1px solid var(--border); color: var(--muted); font-size: 0.86rem;
     }
   </style>
 </head>
 <body>
   <header>
     <div class="container nav">
-      <div class="brand">⚔️ ConDanMC <span>RPG Wiki</span></div>
+      <div class="brand">⚔️ ConDanMC <span>Cẩm Nang Toàn Tập</span></div>
       <nav class="nav-links">
-        <a href="#install">Cài đặt 3 bước</a>
-        <a href="#classes">5 Nghề &amp; /skill</a>
-        <a href="#worlds">6 Tầng Thế Giới</a>
-        <a href="#bosses">9 Siêu Boss &amp; Rồng 5M</a>
-        <a href="#faq">Quests &amp; Sửa lỗi</a>
+        <a href="#commands">Lệnh &amp; Phím</a>
+        <a href="#classes">5 Nghề &amp; /sk</a>
+        <a href="#systems">Cơ chế Mới</a>
+        <a href="#recipes">Công thức &amp; Boss</a>
+        <a href="#guides">Cách dùng Mod lớn</a>
+        <a href="#allmods">Tất cả 160 Mod</a>
+        <a href="#install">Cài đặt</a>
       </nav>
     </div>
   </header>
 
   <main class="container">
     <section class="hero">
-      <div class="pill">NeoForge 1.21.1 (21.1.268) · 150+ Mods · Việt Hóa 97.8%</div>
-      <h1>Thế Giới RPG Phép Thuật &amp; 9 Siêu Cấp Boss</h1>
+      <div class="pill">NeoForge 1.21.1 (21.1.268) · 160 Mods · Việt Hóa 97.8% + 213 File Sách</div>
+      <h1>Toàn Bộ Tác Dụng, Công Thức &amp; Cách Chơi Server</h1>
       <p>
-        Server Co-op bạn bè được cân bằng chống lạm phát sức mạnh, tích hợp sẵn 5 Nghề RPG kèm Kỹ năng Chủ động,
-        60 nhiệm vụ FTB Quests tiếng Việt, giao diện 3D Ender Dragon và hệ thống tự động tải modpack chỉ bằng 1 file.
+        Tổng hợp đầy đủ từ A–Z: bảng lệnh nhanh, 5 Nghề RPG &amp; kỹ năng <code class="cmd">/sk</code>,
+        hệ thống quái tăng cấp theo ngày, giữ đồ Curios + xác Corpse, công thức mở Cổng The End,
+        hướng dẫn các mod lớn và danh sách toàn bộ 160 mod đang chạy.
       </p>
       <div class="cta-row">
         <a class="btn btn-primary" href="https://modrinth.com/mod/automodpack/version/5.0.0-rc.11" target="_blank" rel="noopener">
@@ -209,256 +196,371 @@
           📋 Địa chỉ Server: <code id="domainText">sur.condanmc.online</code>
         </button>
       </div>
+      <div class="search-box">
+        <input type="text" id="wikiSearch" placeholder="🔎 Gõ để lọc nhanh tên mod, boss, lệnh, vật phẩm (vd: Corpse, Ignis, /sk, Apotheosis)..." oninput="filterWiki(this.value)" />
+      </div>
       <div class="alert-box">
-        <strong>⚠️ Lưu ý bắt buộc:</strong> Mọi người chơi cần cài đúng <strong>Minecraft 1.21.1 + NeoForge 21.1.268</strong> và dùng đúng
-        <strong>AutoModpack 5.0.0-rc.11</strong> (không dùng bản rc.10 hoặc v4 cũ) để tránh lỗi <em>Server identity mismatch</em> khi vào game.
+        <strong>💡 Mẹo quan trọng cho người mới:</strong> Bật <strong>Options → Resource Packs → VietHoa_ServerRPG.zip</strong> và đổi <strong>Language → Tiếng Việt (Việt Nam)</strong> để toàn bộ vật phẩm, phép thuật &amp; <strong>213 trang sách hướng dẫn</strong> (Iron's Spells, Apotheosis, Ice &amp; Fire Bestiary) hiển thị tiếng Việt 100%!
       </div>
     </section>
 
-    <section id="install">
+    <!-- 1. COMMANDS & HOTKEYS -->
+    <section id="commands">
       <div class="sec-head">
-        <h2>🚀 Hướng Dẫn Cài Đặt &amp; Vào Game Trong 3 Bước</h2>
-        <p>Không cần tự gửi file nặng hàng trăm MB qua Google Drive — hệ thống đồng bộ tự động qua CDN.</p>
+        <h2>⌨️ 1. Bảng Tra Cứu Lệnh &amp; Phím Tắt Nhanh</h2>
+        <p>Tất cả lệnh người chơi thường xuyên sử dụng nhất trong quá trình sinh tồn và đánh Boss.</p>
+      </div>
+      <div class="card tbl-wrap">
+        <table>
+          <thead><tr><th style="width:24%">Lệnh / Phím</th><th>Tác dụng</th></tr></thead>
+          <tbody>
+            <tr><td><code class="cmd">/class</code></td><td>Xem menu 5 nghề RPG, chỉ số, hiệu ứng và kỹ năng đi kèm.</td></tr>
+            <tr><td><code class="cmd">/class &lt;tên&gt;</code></td><td>Chọn nghề (<code class="cmd">kysi</code>, <code class="cmd">phapsu</code>, <code class="cmd">kiemsi</code>, <code class="cmd">cungthu</code>, <code class="cmd">trilieu</code>). Lần đầu miễn phí; đổi về sau cần <strong>Thẻ Đổi Nghề</strong>.</td></tr>
+            <tr><td><code class="cmd">/sk</code> (hoặc <code class="cmd">/skill</code>)</td><td><strong>Tung kỹ năng chủ động</strong> của nghề đang chọn (có hồi chiêu, hiệu ứng hạt &amp; âm thanh).</td></tr>
+            <tr><td><code class="cmd">/mobday</code></td><td>Xem server đang ở <strong>Ngày thứ mấy</strong> và hệ số máu/sát thương quái &amp; boss hiện tại.</td></tr>
+            <tr><td><code class="cmd">/corpse</code></td><td>Mở lịch sử chết, xem tọa độ &amp; hỗ trợ kiểm tra xác giữ đồ của bạn.</td></tr>
+            <tr><td><code class="cmd">/home</code> / <code class="cmd">/sethome</code> / <code class="cmd">/tpa</code></td><td>Đặt nhà, về nhà và xin dịch chuyển tới đồng đội (<em>FTB Essentials</em>).</td></tr>
+            <tr><td><code class="cmd">Ctrl + T</code></td><td>Mở menu <strong>5 Tầng Thế Giới Apotheosis</strong> (Haven → Frontier → Ascent → Summit → Pinnacle).</td></tr>
+            <tr><td><code class="cmd">M</code></td><td>Mở bản đồ <strong>Xaero's World Map</strong> — chuột phải lên ô đất (chunk) để <strong>Claim bảo vệ nhà</strong> (<em>Open Parties &amp; Claims</em>).</td></tr>
+            <tr><td><code class="cmd">C</code> / <code class="cmd">R</code></td><td>Soạn phép thuật <strong>Ars Nouveau</strong> (<code class="cmd">C</code>) và chọn/dùng phép <strong>Iron's Spells</strong> (<code class="cmd">R</code>).</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 2. CLASSES & /SK -->
+    <section id="classes">
+      <div class="sec-head">
+        <h2>🛡️ 2. Hệ Thống 5 Nghề (<code class="cmd">/class</code>) &amp; Kỹ Năng (<code class="cmd">/sk</code>)</h2>
+        <p>Mỗi nghề có huy hiệu Magma Rank hiện trên TAB, Chat &amp; trên đầu nhân vật kèm bộ chỉ số riêng.</p>
+      </div>
+      <div class="card tbl-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Nghề &amp; Lệnh</th>
+              <th>Máu / Sát thương / Giáp / Tốc</th>
+              <th>Kỹ năng <code class="cmd">/sk</code> &amp; Hồi chiêu</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong style="color:#38bdf8">[Kị Sĩ]</strong><br><code class="cmd">/class kysi</code></td>
+              <td>20 HP (10 tim) · <span style="color:var(--red)">-25% DMG</span> · <span style="color:var(--green)">+10 Giáp, +4 Toughness</span></td>
+              <td><strong>Khiên Thánh (45s CD):</strong> Bản thân Kháng ST IV (3s) + Hấp Thụ IV (10s); đồng đội 12b nhận Kháng ST II (5s) + Hấp Thụ II (8s).</td>
+            </tr>
+            <tr>
+              <td><strong style="color:#c084fc">[Pháp Sư]</strong><br><code class="cmd">/class phapsu</code></td>
+              <td><span style="color:var(--red)">10 HP (5 tim)</span> · <span style="color:var(--green)">+45% DMG</span> · <span style="color:var(--red)">-4 Giáp</span></td>
+              <td><strong>Thiên Thạch Sấm Sét (30s CD):</strong> Giáng sét + 35 DMG ma pháp lên tối đa 5 quái gần nhất trong 16 block.</td>
+            </tr>
+            <tr>
+              <td><strong style="color:#f87171">[Kiếm Sĩ]</strong><br><code class="cmd">/class kiemsi</code></td>
+              <td><span style="color:var(--green)">28 HP (14 tim)</span> · <span style="color:var(--green)">+35% DMG</span> · <span style="color:var(--red)">-3 Giáp</span></td>
+              <td><strong>Huyết Nộ (40s CD):</strong> Sức Mạnh II + Đào Nhanh II + Tốc Độ I (8s). Dưới 50% máu tăng thành <strong>Sức Mạnh III + Kháng ST I + hồi +4 HP</strong>!</td>
+            </tr>
+            <tr>
+              <td><strong style="color:#4ade80">[Cung Thủ]</strong><br><code class="cmd">/class cungthu</code></td>
+              <td>16 HP (8 tim) · <span style="color:var(--green)">+25% DMG</span> · <span style="color:var(--green)">+15% Tốc</span> · -2 Giáp</td>
+              <td><strong>Bậc Thầy Né Tránh (25s CD):</strong> Lướt nhanh theo hướng nhìn + Tàng Hình (4s) + Tốc Độ II &amp; Nhảy Cao II (5s).</td>
+            </tr>
+            <tr>
+              <td><strong style="color:#fbbf24">[Trị Liệu]</strong><br><code class="cmd">/class trilieu</code></td>
+              <td>14 HP (7 tim) · <span style="color:var(--red)">-45% DMG</span> · +20% Tốc · <span style="color:var(--green)">Nội tại: Hồi máu đội 12b mỗi 5s</span></td>
+              <td><strong>Phép Màu Hồi Sinh (60s CD):</strong> Hồi đầy 100% máu + xóa sạch mọi hiệu ứng xấu + Hồi Phục II (8s) &amp; Hấp Thụ II (10s) cho cả đội trong 16 block!</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 3. SERVER SYSTEMS -->
+    <section id="systems">
+      <div class="sec-head">
+        <h2>⚙️ 3. Các Cơ Chế Cốt Lõi Của Server</h2>
+        <p>Tất cả thay đổi cân bằng &amp; bảo vệ người chơi đã được kích hoạt tự động trên server.</p>
       </div>
       <div class="grid-3">
         <div class="card">
-          <div class="step-num">1</div>
-          <h3>Tạo Profile NeoForge 1.21.1</h3>
-          <p>Dùng Prism Launcher, Modrinth App hoặc TLauncher tạo profile <strong>Minecraft 1.21.1</strong> với loader <strong>NeoForge 21.1.268</strong> (khuyến nghị cấp 4–6 GB RAM).</p>
+          <h3>💀 Chết Không Mất Đồ (Corpse + Curios)</h3>
+          <ul>
+            <li>Đã bật <code class="cmd">keepCurios = "ON"</code>: toàn bộ <strong>nhẫn, dây chuyền, cổ vật Artifacts/Relics</strong> luôn <strong>giữ nguyên trên người khi hồi sinh</strong>.</li>
+            <li>Giáp, vũ khí, balo &amp; đồ trong túi nằm trọn trong <strong>xác Corpse</strong> (không cháy trong dung nham, không nổ mất).</li>
+          </ul>
         </div>
         <div class="card">
-          <div class="step-num">2</div>
-          <h3>Bỏ đúng 1 file Mod vào mods/</h3>
-          <p>Tải <a href="https://modrinth.com/mod/automodpack/version/5.0.0-rc.11" target="_blank" rel="noopener">automodpack-5.0.0-rc.11.jar</a> bỏ vào thư mục <code class="cmd">mods/</code> (đảm bảo thư mục mods sạch, không trộn mod cũ).</p>
+          <h3>🏠 Claim Đất &amp; Tự Backup</h3>
+          <ul>
+            <li>Mở bản đồ <code class="cmd">M</code> → chuột phải vào chunk đất nhà bạn → <strong>Claim</strong> để chống Creeper/quái nổ phá rương.</li>
+            <li><strong>Simple Backups</strong> tự động sao lưu thế giới định kỳ trên server.</li>
+          </ul>
         </div>
         <div class="card">
-          <div class="step-num">3</div>
-          <h3>Vào <code class="cmd">sur.condanmc.online</code></h3>
-          <p>Bấm Multiplayer → Add Server → nhập <code class="cmd">sur.condanmc.online</code> → Join. AutoModpack sẽ tự tải toàn bộ 150+ mod, gói Việt Hóa RPG, Magma Rank &amp; 3D Rồng!</p>
+          <h3>📈 Quái Tăng Cấp Theo Ngày (<code class="cmd">/mobday</code>)</h3>
+          <ul>
+            <li>Áp dụng cho <strong>toàn bộ quái 160 mod</strong> và sửa triệt để lỗi boss trong công trình bị máu thấp.</li>
+            <li>Ngày 1: Overworld <strong>×2.2 HP / ×1.55 DMG</strong> · Chiều khác <strong>×2.8 HP / ×1.75 DMG</strong> · Siêu Boss <strong>×4.0–5.5 HP</strong>.</li>
+            <li>Mỗi ngày tăng thêm <strong>+2.5% HP / +1.2% DMG</strong> (Boss: +1.5% / +0.8%), tối đa ở <strong>Ngày 101</strong>.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="card" style="margin-top:14px">
+        <h3>🌍 Lộ Trình Mở Cổng 6 Tầng Thế Giới</h3>
+        <div class="tbl-wrap">
+          <table>
+            <thead><tr><th>Tầng</th><th>Thế giới</th><th>Cách mở cổng &amp; Vào</th></tr></thead>
+            <tbody>
+              <tr><td><strong>1</strong></td><td>Overworld</td><td>Thế giới khởi đầu — chọn <code class="cmd">/class</code>, nâng <code class="cmd">Ctrl+T</code>, săn Rồng Lửa &amp; Wroughtnaut.</td></tr>
+              <tr><td><strong>2</strong></td><td>The Nether</td><td>Khung Obsidian + Bật lửa. Nơi ở của <strong>Ignis</strong> &amp; <strong>Netherite Monstrosity</strong>.</td></tr>
+              <tr><td><strong>3</strong></td><td>Twilight Forest</td><td>Đào hố nước <strong>2×2×1</strong>, trồng hoa/cây quanh viền rồi <strong>ném 1 Kim Cương</strong> xuống nước.</td></tr>
+              <tr><td><strong>4</strong></td><td>The Aether</td><td>Xây khung cổng bằng <strong>Đá phát sáng (Glowstone)</strong> rồi đổ <strong>Xô nước</strong> vào trong.</td></tr>
+              <tr><td><strong>5</strong></td><td>Otherside</td><td>Hạ <strong>Warden</strong> lấy <em>Heart of the Deep</em> → kích hoạt khung đá trung tâm <strong>Ancient City</strong>.</td></tr>
+              <tr><td><strong>6 → End</strong></td><td>Starlight &amp; The End</td><td>Khám phá <strong>Eternal Starlight</strong> rồi ghép công thức <strong>9 Thánh Vật → 12 Mắt Ender</strong> bên dưới!</td></tr>
+            </tbody>
+          </table>
         </div>
       </div>
     </section>
 
-    <section id="classes">
+    <!-- 4. END GATE RECIPE & 9 SUPER BOSSES -->
+    <section id="recipes">
       <div class="sec-head">
-        <h2>🛡️ Hệ Thống 5 Nghề (<code class="cmd">/class</code>) &amp; Kỹ Năng Chủ Động (<code class="cmd">/skill</code>)</h2>
-        <p>Chọn nghề lần đầu miễn phí bằng <code class="cmd">/class &lt;tên&gt;</code>; đổi nghề sau cần <strong>Thẻ Đổi Nghề</strong>. Tung chiêu bằng <code class="cmd">/skill</code> hoặc <code class="cmd">/class skill</code>.</p>
+        <h2>🐉 4. Công Thức Mở Cổng The End &amp; Bản Đồ 9 Siêu Boss</h2>
+        <p>Công thức Eye of Ender thường đã bị khóa. Xếp đủ <strong>9 Thánh Vật</strong> bất kỳ vị trí trên bàn chế tạo 3×3 để ghép 12 Mắt Ender.</p>
       </div>
-      <div class="class-grid">
-        <div class="card class-card kysi">
-          <span class="tag">[Kị Sĩ] · Tanker</span>
-          <h3>/class kysi</h3>
-          <ul class="stat-list">
-            <li>❤️ Máu: <strong>20 HP (10 tim)</strong></li>
-            <li>⚔️ Sát thương: <span style="color:var(--red)">-25%</span></li>
-            <li>🛡️ Giáp: <span style="color:var(--green)">+10 Giáp, +4 Tough</span></li>
-          </ul>
-          <div class="skill-box">
-            <strong>⚡ Khiên Thánh (45s CD)</strong>
-            Kháng Sát Thương IV (3s) + Hấp Thụ IV (10s) bản thân &amp; giáp bảo hộ đồng đội trong 12 block.
+      <div class="card">
+        <h3>🧩 Công Thức Ghép 12 Mắt Ender (Bàn chế tạo 3×3 — xếp bất kỳ ô nào)</h3>
+        <div class="recipe-wrap">
+          <div class="craft-grid">
+            <div class="slot"><b>Ignitium Ingot</b><span>1. Ignis</span></div>
+            <div class="slot"><b>Monstrous Horn</b><span>2. Monstrosity</span></div>
+            <div class="slot"><b>Abyssal Egg</b><span>3. Leviathan</span></div>
+            <div class="slot"><b>Hydra Trophy</b><span>4. Hydra</span></div>
+            <div class="slot"><b>Victory Medal</b><span>5. Valkyrie Queen</span></div>
+            <div class="slot"><b>Heart of the Deep</b><span>6. Warden</span></div>
+            <div class="slot"><b>Wrought Helmet</b><span>7. Wroughtnaut</span></div>
+            <div class="slot"><b>Abyssal Amethyst</b><span>8. Cornelia</span></div>
+            <div class="slot"><b>Fire Dragon Blood</b><span>9. Rồng Lửa</span></div>
           </div>
-        </div>
-
-        <div class="card class-card phapsu">
-          <span class="tag">[Pháp Sư] · Dồn Sát Thương</span>
-          <h3>/class phapsu</h3>
-          <ul class="stat-list">
-            <li>❤️ Máu: <span style="color:var(--red)">10 HP (5 tim)</span></li>
-            <li>⚔️ Sát thương: <span style="color:var(--green)">+45% DMG</span></li>
-            <li>🛡️ Giáp: <span style="color:var(--red)">-4 Giáp</span></li>
-          </ul>
-          <div class="skill-box">
-            <strong>⚡ Thiên Thạch Sấm Sét (30s CD)</strong>
-            Giáng sét + 35 sát thương ma pháp diện rộng lên tối đa 5 quái trong bán kính 16 block.
-          </div>
-        </div>
-
-        <div class="card class-card kiemsi">
-          <span class="tag">[Kiếm Sĩ] · Đấu Sĩ</span>
-          <h3>/class kiemsi</h3>
-          <ul class="stat-list">
-            <li>❤️ Máu: <span style="color:var(--green)">28 HP (14 tim)</span></li>
-            <li>⚔️ Sát thương: <span style="color:var(--green)">+35% DMG</span></li>
-            <li>🛡️ Giáp: <span style="color:var(--red)">-3 Giáp</span></li>
-          </ul>
-          <div class="skill-box">
-            <strong>⚡ Huyết Nộ (40s CD)</strong>
-            Sức Mạnh II + Đào Nhanh II (8s). Dưới 50% máu tăng thành Sức Mạnh III + hồi +4 HP!
-          </div>
-        </div>
-
-        <div class="card class-card cungthu">
-          <span class="tag">[Cung Thủ] · Cơ Động</span>
-          <h3>/class cungthu</h3>
-          <ul class="stat-list">
-            <li>❤️ Máu: <span style="color:var(--gold)">16 HP (8 tim)</span></li>
-            <li>⚔️ Sát thương: <span style="color:var(--green)">+25% DMG</span></li>
-            <li>💨 Tốc chạy: <span style="color:var(--green)">+15%</span> · -2 Giáp</li>
-          </ul>
-          <div class="skill-box">
-            <strong>⚡ Bậc Thầy Né Tránh (25s CD)</strong>
-            Lướt nhanh theo hướng nhìn + Tàng Hình (4s) + Tốc Độ II &amp; Nhảy Cao II (5s).
-          </div>
-        </div>
-
-        <div class="card class-card trilieu">
-          <span class="tag">[Trị Liệu] · Hỗ Trợ Đội</span>
-          <h3>/class trilieu</h3>
-          <ul class="stat-list">
-            <li>❤️ Máu: <span style="color:var(--red)">14 HP (7 tim)</span></li>
-            <li>⚔️ Sát thương: <span style="color:var(--red)">-45% DMG</span></li>
-            <li>💚 Nội tại: <span style="color:var(--green)">Hồi máu đội 12b</span> · +20% Tốc</li>
-          </ul>
-          <div class="skill-box">
-            <strong>⚡ Phép Màu Hồi Sinh (60s CD)</strong>
-            Hồi đầy 100% máu + xóa sạch hiệu ứng xấu + Hồi Phục II &amp; Hấp Thụ II cho cả đội trong 16 block!
+          <div class="arrow">➜</div>
+          <div class="result-slot">
+            <b>12× Eye of Ender</b>
+            <span>Mở Phong Ấn The End!</span>
           </div>
         </div>
       </div>
-    </section>
 
-    <section id="worlds">
-      <div class="sec-head">
-        <h2>🌍 Lộ Trình 6 Tầng Thế Giới (World Progression Gate)</h2>
-        <p>Các chiều không gian được mở khóa tuần tự theo tiến độ hạ Boss của đội (lưu tiến trình trực tiếp trên server).</p>
-      </div>
-      <div class="timeline">
-        <div class="tier">
-          <div class="t-badge">Tầng 1</div>
-          <h4>Overworld</h4>
-          <p>Chọn <code class="cmd">/class</code>, cày cấp kỹ năng, nâng tầng Apotheosis (<code class="cmd">Ctrl+T</code>), săn Rồng Lửa &amp; Wroughtnaut.</p>
-        </div>
-        <div class="tier">
-          <div class="t-badge">Tầng 2</div>
-          <h4>The Nether</h4>
-          <p>Địa ngục mở rộng, quái trâu gấp đôi. Đối đầu <strong>Ignis</strong> &amp; <strong>Netherite Monstrosity</strong>.</p>
-        </div>
-        <div class="tier">
-          <div class="t-badge">Tầng 3</div>
-          <h4>Twilight Forest</h4>
-          <p>Hố nước 2x2 viền hoa + ném Kim Cương. Hạ <strong>Hydra</strong> để đoạt Hydra Trophy.</p>
-        </div>
-        <div class="tier">
-          <div class="t-badge">Tầng 4</div>
-          <h4>The Aether</h4>
-          <p>Khung Glowstone + Xô nước. Vượt Hầm Đồng, Đền Bạc (<strong>Valkyrie Queen</strong>), Đền Vàng &amp; Deep Aether.</p>
-        </div>
-        <div class="tier">
-          <div class="t-badge">Tầng 5</div>
-          <h4>Otherside</h4>
-          <p>Hạ <strong>Warden</strong> lấy Heart of the Deep kích hoạt cổng Ancient City xuống vực sâu.</p>
-        </div>
-        <div class="tier">
-          <div class="t-badge">Tầng 6 → End</div>
-          <h4>Starlight &amp; The End</h4>
-          <p>Chinh phục <strong>Eternal Starlight</strong> rồi gom đủ 9 Thánh Vật ghép 12 Mắt Ender mở The End!</p>
-        </div>
-      </div>
-    </section>
-
-    <section id="bosses">
-      <div class="sec-head">
-        <h2>🐉 9 Siêu Cấp Boss &amp; Đại Chiến Ender Dragon 5.000.000 HP</h2>
-        <p>Công thức Eye of Ender thường đã bị khóa. Toàn bộ 9 Siêu Boss đều có Phase 2 Cuồng Nộ ở <strong>≤ 50% HP</strong>!</p>
-      </div>
-      <div class="boss-grid">
-        <div class="card boss-card">
-          <div class="boss-meta">1. The Nether · Cataclysm</div>
-          <h3>Ignis · Bạo Chúa Dung Nham</h3>
-          <p>Phase 2 bùng phát bão lửa Wither thiêu đốt cận chiến.</p>
-          <div class="relic">🔑 Thánh Vật: Ignitium Ingot</div>
-        </div>
-        <div class="card boss-card">
-          <div class="boss-meta">2. The Nether · Cataclysm</div>
-          <h3>Netherite Monstrosity</h3>
-          <p>Phase 2 đập đất tạo sóng chấn động hất tung &amp; làm chậm.</p>
-          <div class="relic">🔑 Thánh Vật: Monstrous Horn</div>
-        </div>
-        <div class="card boss-card">
-          <div class="boss-meta">3. Sunken City · Cataclysm</div>
-          <h3>The Leviathan</h3>
-          <p>Phase 2 phủ bóng tối &amp; giáng sét vực thẳm giữa lòng đại dương.</p>
-          <div class="relic">🔑 Thánh Vật: Abyssal Egg</div>
-        </div>
-        <div class="card boss-card">
-          <div class="boss-meta">4. Twilight Forest</div>
-          <h3>Hydra · Mãng Xà Ba Đầu</h3>
-          <p>Phase 2 tái tạo vảy rồng hồi máu &amp; phun mưa lửa liên hoàn.</p>
-          <div class="relic">🔑 Thánh Vật: Hydra Trophy</div>
-        </div>
-        <div class="card boss-card">
-          <div class="boss-meta">5. The Aether · Đền Bạc</div>
-          <h3>Valkyrie Queen</h3>
-          <p>Cần 10 Victory Medal để khiêu chiến; Phase 2 giáng thiên lôi đa mục tiêu.</p>
-          <div class="relic">🔑 Thánh Vật: Victory Medal</div>
-        </div>
-        <div class="card boss-card">
-          <div class="boss-meta">6. Ancient City / Otherside</div>
-          <h3>Warden · Kẻ Gác Đền</h3>
-          <p>Phase 2 tung Sonic Boom tầm xa &amp; che phủ tầm nhìn bóng tối.</p>
-          <div class="relic">🔑 Thánh Vật: Heart of the Deep</div>
-        </div>
-        <div class="card boss-card">
-          <div class="boss-meta">7. Overworld · Mowzie's Mobs</div>
-          <h3>Ferrous Wroughtnaut</h3>
-          <p>Chỉ nhận sát thương sau lưng khi rìu cắm đất; Phase 2 gây tê liệt địa chấn.</p>
-          <div class="relic">🔑 Thánh Vật: Wrought Helmet</div>
-        </div>
-        <div class="card boss-card">
-          <div class="boss-meta">8. Biển Băng · Aquamirae</div>
-          <h3>Captain Cornelia</h3>
-          <p>Phase 2 giải phóng bão tuyết đóng băng &amp; giảm tốc độ đánh cả đội.</p>
-          <div class="relic">🔑 Thánh Vật: Abyssal Amethyst</div>
-        </div>
-        <div class="card boss-card">
-          <div class="boss-meta">9. Overworld · Ice &amp; Fire CE</div>
-          <h3>Hỏa Long Cổ Đại</h3>
-          <p>Rồng khổng lồ với Phase 2 bão lửa &amp; sét rồng càn quét.</p>
-          <div class="relic">🔑 Thánh Vật: Fire Dragon Blood</div>
-        </div>
+      <div class="card tbl-wrap" style="margin-top:14px">
+        <h3>🗺️ Vị Trí &amp; Cách Triệu Hồi 9 Siêu Boss (Đều có Phase 2 Cuồng Nộ ở ≤ 50% HP)</h3>
+        <table>
+          <thead><tr><th>#</th><th>Boss</th><th>Nơi tìm / Cách gọi</th><th>Thánh Vật</th><th>Chiêu Phase 2 (≤ 50%)</th></tr></thead>
+          <tbody>
+            <tr><td>1</td><td><strong>Ignis</strong> (Cataclysm)</td><td>The Nether · <em>Burning Arena</em> (đặt Burning Ashes lên Altar)</td><td>Ignitium Ingot</td><td>Bão lửa Wither thiêu đốt cận chiến</td></tr>
+            <tr><td>2</td><td><strong>Netherite Monstrosity</strong></td><td>The Nether · <em>Soul Black Smith</em></td><td>Monstrous Horn</td><td>Sóng chấn động hất tung &amp; làm chậm</td></tr>
+            <tr><td>3</td><td><strong>The Leviathan</strong></td><td>Đại dương · <em>Sunken City</em> (đặt Abyssal Sacrifice lên Altar)</td><td>Abyssal Egg</td><td>Bóng tối &amp; thiên lôi vực thẳm</td></tr>
+            <tr><td>4</td><td><strong>Hydra</strong> (Twilight)</td><td>Twilight Forest · <em>Fire Swamp</em> (sau Naga → Lich → Minoshroom)</td><td>Hydra Trophy</td><td>Hồi máu vảy rồng &amp; mưa lửa</td></tr>
+            <tr><td>5</td><td><strong>Valkyrie Queen</strong></td><td>The Aether · <em>Đền Bạc</em> (lấy 10 Victory Medal thách đấu)</td><td>Victory Medal</td><td>Thiên lôi đa mục tiêu</td></tr>
+            <tr><td>6</td><td><strong>Warden</strong></td><td>Ancient City (tầng sâu âm, gây tiếng ồn)</td><td>Heart of the Deep</td><td>Sonic Boom tầm xa &amp; Bóng tối</td></tr>
+            <tr><td>7</td><td><strong>Ferrous Wroughtnaut</strong></td><td>Overworld · phòng đá dưới lòng đất (<strong>đánh sau lưng khi rìu cắm đất!</strong>)</td><td>Wrought Helmet</td><td>Địa chấn làm chậm &amp; yếu</td></tr>
+            <tr><td>8</td><td><strong>Captain Cornelia</strong></td><td>Biển Băng · <em>Ice Maze</em> (dùng <em>Shell Horn</em> gọi)</td><td>Abyssal Amethyst</td><td>Bão tuyết đóng băng &amp; giảm tốc đánh</td></tr>
+            <tr><td>9</td><td><strong>Hỏa Long Cổ Đại</strong></td><td>Overworld · ổ rồng / hang ngầm Bậc 4–5 (≥ 1500 HP)</td><td>Fire Dragon Blood</td><td>Bão lửa &amp; sét rồng càn quét</td></tr>
+          </tbody>
+        </table>
       </div>
 
-      <div class="card dragon-banner">
+      <div class="card" style="margin-top:14px; border-color:rgba(192,132,252,0.45); background:linear-gradient(135deg, rgba(88,28,135,0.28), rgba(15,23,42,0.92))">
         <h3>👑 FINAL RAID: ENDER DRAGON — 5.000.000 HP (3 PHASE)</h3>
-        <p style="margin-top:4px;">Model 3D cánh rồng riêng, chữ hiển thị máu đổi màu qua từng giai đoạn:</p>
-        <div class="dragon-phases">
-          <div class="phase-item">
-            <b>Phase 1 &amp; 2 (100% → 33% HP)</b>
-            Mốc 66% gọi 6 Enderman Hộ Vệ &amp; giáng sét hư không; hơi thở rồng 1.21.1 liên hoàn.
-          </div>
-          <div class="phase-item">
-            <b>Phase 3 Cuồng Nộ (≤ 33% HP)</b>
-            Tăng tốc tung kỹ năng mỗi 3.5 giây. Dưới <strong>5% HP</strong> tự hồi 2% máu mỗi phút + khóa chiêu 1 đổi 1 (5p CD)!
-          </div>
-          <div class="phase-item">
-            <b>Đại Chiêu Cuối (1 HP · Bất Tử 20s)</b>
-            Gồng 10s → 5s cuối giáng sét dồn dập → nổ <em>Sonic Boom</em> xuyên giáp toàn đảo (không phá giáp, <strong style="color:var(--gold)">cầm sẵn Totem of Undying để sống!</strong>).
-          </div>
-        </div>
+        <ul>
+          <li><strong>Phase 1 (100% → 66% HP):</strong> Bay lượn, bắn cầu lửa &amp; hơi thở rồng 1.21.1.</li>
+          <li><strong>Phase 2 (66% → 33% HP):</strong> Triệu hồi 6 Enderman Hộ Vệ &amp; giáng sét hư không liên hoàn.</li>
+          <li><strong>Phase 3 (≤ 33% HP):</strong> Cuồng Nộ — tung chiêu mỗi 3.5 giây. Dưới <strong>5% HP</strong> tự hồi 2% máu mỗi phút &amp; khóa chiêu 1 đổi 1 (5p CD).</li>
+          <li><strong>Đại Chiêu Cuối (1 HP · Bất Tử 20s):</strong> Gồng 10s → 5s cuối giáng sét dồn dập → nổ <em>Sonic Boom</em> xuyên giáp toàn đảo (không phá giáp — <strong style="color:var(--gold)">CẦM SẴN TOTEM OF UNDYING TRONG TAY ĐỂ SỐNG!</strong>).</li>
+        </ul>
       </div>
     </section>
 
-    <section id="faq">
+    <!-- 5. BIG MOD GUIDES -->
+    <section id="guides">
       <div class="sec-head">
-        <h2>📘 Nhiệm Vụ FTB Quests &amp; Mẹo Chơi / Sửa Lỗi Nhanh</h2>
-        <p>Mở bảng nhiệm vụ trong game để theo dõi toàn bộ 9 Chương (60 nhiệm vụ tiếng Việt) + Rương Thưởng Ngẫu Nhiên.</p>
+        <h2>📘 5. Hướng Dẫn Sử Dụng Các Hệ Thống Mod Lớn</h2>
+        <p>Tóm tắt ngắn gọn để bắt đầu ngay mà không bị ngợp (xem chi tiết từng bước trong sách FTB Quests 9 Chương / 60 Nhiệm vụ).</p>
       </div>
       <div class="grid-2">
         <div class="card">
-          <h3>📖 Hệ thống Chế Tạo &amp; Nâng Cấp Chính</h3>
-          <ul class="stat-list">
-            <li>• <strong>Apotheosis (<code class="cmd">Ctrl + T</code>):</strong> Tăng Tầng Thế Giới để rớt đồ Mythic &amp; Ngọc quý (chỉ số đã được cân bằng tránh one-shot boss).</li>
-            <li>• <strong>Iron's Spells &amp; Ars Nouveau:</strong> Đúc Cuộn Phép, ghép Glyph tự do trên Sách Phép để phối hợp với <code class="cmd">/class phapsu</code>.</li>
-            <li>• <strong>Ice &amp; Fire + Mystical Agriculture:</strong> Luyện thép rồng &amp; trồng tinh chất Supremium cho giai đoạn Late Game.</li>
+          <h3>✨ Apotheosis (Luyện Khí &amp; Khảm Ngọc)</h3>
+          <ul>
+            <li>Bấm <code class="cmd">Ctrl + T</code> để nâng <strong>5 Tầng Thế Giới</strong> (Haven → Pinnacle) nhằm rơi đồ Mythic.</li>
+            <li><strong>Salvaging Table:</strong> nghiền đồ dòng xanh/tím thừa ra nguyên liệu.</li>
+            <li><strong>Simple Reforging / Reforging Table:</strong> gắn/xoay dòng chỉ số (dùng <em>Sigil of Rebirth</em>).</li>
+            <li><strong>Gem Cutting Table:</strong> nâng cấp Ngọc Quý (dùng <em>Gem Dust</em>).</li>
+            <li><strong>Augmenting Table:</strong> ép chỉ số vượt ngưỡng (dùng <em>Sigil of Supremacy</em>).</li>
+            <li><strong>Sigil of Socketing:</strong> ghép trên Smithing Table để đục thêm lỗ khảm ngọc.</li>
           </ul>
         </div>
         <div class="card">
-          <h3>🛠️ Khắc Phục Sự Cố Thường Gặp</h3>
-          <ul class="stat-list">
-            <li>• <strong>Lỗi <em>Server identity mismatch</em>:</strong> Kiểm tra lại đúng phiên bản <strong>Minecraft 1.21.1 + NeoForge 21.1.268 + AutoModpack 5.0.0-rc.11</strong>; nếu từng lưu địa chỉ cũ, xóa server trong Multiplayer và thêm lại <code class="cmd">sur.condanmc.online</code>.</li>
-            <li>• <strong>Quạt máy kêu to / nóng máy:</strong> Giới hạn Max Framerate bằng 60–90 FPS hoặc bật VSync, tắt Distant Horizons khi đứng AFK trong căn cứ.</li>
-            <li>• <strong>Lệnh hữu ích:</strong> <code class="cmd">/class</code> (chọn nghề), <code class="cmd">/skill</code> (tung chiêu), <code class="cmd">/ftbquests</code> (mở nhiệm vụ).</li>
+          <h3>🔮 Iron's Spells 'n Spellbooks</h3>
+          <ul>
+            <li>Săn pháp sư lang thang lấy <strong>Arcane Essence</strong>.</li>
+            <li><strong>Scroll Forge:</strong> chế tạo mọi Cuộn Phép (Scroll).</li>
+            <li><strong>Inscription Table:</strong> chép Cuộn Phép vào Sách Phép (vd: Iron → Dragonskin Spell Book).</li>
+            <li><strong>Arcane Anvil:</strong> ghép 2 cuộn cùng cấp để tăng level phép, hoặc khảm phép lên vũ khí.</li>
+            <li>Boss chính: <strong>Dead King</strong> trong hầm mộ <em>Catacombs</em> dưới lòng đất.</li>
           </ul>
+        </div>
+        <div class="card">
+          <h3>📜 Ars Nouveau (Tự Soạn Phép Thuật)</h3>
+          <ul>
+            <li>Chế <strong>Novice Spell Book</strong> → bấm <code class="cmd">C</code> tự ghép tổ hợp Glyph (Projectile + Harm + Amplify...).</li>
+            <li><strong>Imbuement Chamber:</strong> nén Lapis / Amethyst thành <strong>Source Gem</strong>.</li>
+            <li><strong>Source Jar + Agronomic Sourcelink:</strong> tích trữ năng lượng tự nhiên từ cây trồng.</li>
+            <li><strong>Enchanting Apparatus + Arcane Core:</strong> chế tạo pháp bảo &amp; nâng lên <em>Archmage Spell Book</em>.</li>
+            <li>Boss chính: <strong>Wilden Chimera</strong> (rơi <em>Wilden Tribute</em>).</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>🔥 Ice &amp; Fire CE + Mystical Agriculture</h3>
+          <ul>
+            <li><strong>Bestiary:</strong> cẩm nang săn Rồng Lửa / Băng / Sét (đã Việt Hóa 80 trang!).</li>
+            <li><strong>Lò Rồng (Dragon Forge):</strong> dẫn rồng thuần hóa thổi lửa vào <em>Dragonforge Core</em> để rèn <strong>Dragonsteel</strong>.</li>
+            <li><strong>Mystical Agriculture:</strong> thu hoạch <em>Inferium Essence</em> + <em>Prosperity Shard</em> → xếp <strong>Infusion Altar + 8 Pedestal</strong> chế hạt giống tài nguyên vĩnh cửu → nâng cấp dần lên <strong>Supremium</strong>.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. ALL 160 MODS -->
+    <section id="allmods">
+      <div class="sec-head">
+        <h2>📦 6. Danh Sách Đầy Đủ Toàn Bộ Mod Đang Chạy</h2>
+        <p>Sử dụng ô tìm kiếm phía đầu trang để lọc nhanh bất kỳ mod nào bạn chưa rõ công dụng.</p>
+      </div>
+      <div class="card mod-cat searchable-section" style="border-color:rgba(74,222,128,0.4)"><h3>0. Các Mod Vừa Cập Nhật Thêm (Mới Nhất)</h3><div class="tbl-wrap"><table><thead><tr><th style="width:28%">Mod</th><th>Tác dụng chính</th></tr></thead><tbody><tr><td><code class="cmd">Corpse</code> <span class="badge-new">MỚI</span></td><td>Tạo xác giữ 100% đồ khi chết (chống cháy dung nham, có /corpse xem tọa độ). Đã bật keepCurios = ON để nhẫn/cổ vật luôn giữ trên người!</td></tr>
+<tr><td><code class="cmd">Open Parties and Claims</code> <span class="badge-new">MỚI</span></td><td>Claim đất &amp; bảo vệ căn cứ trực tiếp trên Xaero&#x27;s World Map (phím M) chống Creeper/quái nổ phá nhà.</td></tr>
+<tr><td><code class="cmd">Simple Backups</code> <span class="badge-new">MỚI</span></td><td>Chỉ chạy phía Server — tự động sao lưu /world định kỳ phòng hỏng map.</td></tr>
+<tr><td><code class="cmd">AppleSkin</code> <span class="badge-new">MỚI</span></td><td>Chỉ chạy phía Client — xem trước thanh độ no &amp; bão hòa của thức ăn (Farmer&#x27;s Delight, Vinery).</td></tr>
+<tr><td><code class="cmd">Mouse Tweaks</code> <span class="badge-new">MỚI</span></td><td>Chỉ chạy phía Client — kéo thả chuột chia/chuyển đồ siêu nhanh trong rương &amp; balo.</td></tr>
+<tr><td><code class="cmd">Controlling</code> <span class="badge-new">MỚI</span></td><td>Chỉ chạy phía Client — tìm kiếm &amp; lọc phím bấm bị trùng trong Options → Controls.</td></tr>
+<tr><td><code class="cmd">Searchables</code> <span class="badge-new">MỚI</span></td><td>Thư viện hỗ trợ tìm kiếm đi kèm với Controlling.</td></tr></tbody></table></div></div>
+<div class="card mod-cat searchable-section"><h3>1. Hệ thống Phép thuật &amp; Cường hóa (Magic &amp; Enchanting)</h3><div class="tbl-wrap"><table><thead><tr><th style="width:28%">Mod</th><th>Tác dụng chính</th></tr></thead><tbody><tr><td><code class="cmd">irons_spellbooks</code></td><td>Hệ thống phép thuật RPG (sách phép, cuộn phép, mana, nguyên tố lửa/băng/sét/máu/hư không, NPC pháp sư).</td></tr>
+<tr><td><code class="cmd">cataclysm_spellbooks</code></td><td>Phép thuật &amp; sách phép mở rộng theo chủ đề boss <code class="cmd">Cataclysm</code> (Vực Thẳm, Cơ Giới Ma Pháp...).</td></tr>
+<tr><td><code class="cmd">ars_nouveau</code></td><td>Hệ thống tự soạn phép bằng Cổ tự (Glyph), nguồn ma lực Source, linh thú, tự động hóa ma pháp.</td></tr>
+<tr><td><code class="cmd">occultism</code></td><td>Ma thuật triệu hồi linh hồn, nghi thức, thợ mỏ chiều không gian, kho đồ ma pháp.</td></tr>
+<tr><td><code class="cmd">Apotheosis</code></td><td><strong>Hệ thống nâng tầm RPG:</strong> 5 bậc độ khó thế giới (<code class="cmd">Ctrl + T</code>), đồ có phẩm chất (<em>Thường → Thần Thoại</em>), dòng thuộc tính ngẫu nhiên, khảm ngọc quý, boss Invader ngẫu nhiên.</td></tr>
+<tr><td><code class="cmd">ApothicAttributes</code></td><td>Nền tảng chỉ số chiến đấu (chí mạng, hút máu, xuyên giáp, hồi máu...) cho Apotheosis.</td></tr>
+<tr><td><code class="cmd">ApothicEnchanting</code></td><td>Mở rộng bàn phù phép (vượt cấp vanilla, kệ sách cấp cao, phù phép mới).</td></tr>
+<tr><td><code class="cmd">ApothicSpawners</code></td><td>Cho phép đập/nâng cấp lồng sinh quái (Spawner) bằng Silk Touch &amp; chỉnh tốc độ sinh.</td></tr></tbody></table></div></div>
+<div class="card mod-cat searchable-section"><h3>2. Nghề nghiệp, Kỹ năng &amp; Chiến đấu (Classes, Skills &amp; Combat)</h3><div class="tbl-wrap"><table><thead><tr><th style="width:28%">Mod</th><th>Tác dụng chính</th></tr></thead><tbody><tr><td><code class="cmd">paladins</code></td><td>Bộ vũ khí, giáp &amp; phép nhánh <strong>Paladin / Trị Liệu</strong>.</td></tr>
+<tr><td><code class="cmd">rogues</code></td><td>Bộ dao găm, giáp nhẹ &amp; kỹ năng nhánh <strong>Sát Thủ / Đấu Sĩ</strong>.</td></tr>
+<tr><td><code class="cmd">archers</code></td><td>Bộ cung, nỏ &amp; kỹ năng nhánh <strong>Cung Thủ</strong>.</td></tr>
+<tr><td><code class="cmd">archers_expansion</code></td><td>Mở rộng vũ khí &amp; chiêu thức cho nhánh Cung Thủ.</td></tr>
+<tr><td><code class="cmd">spell_engine</code></td><td>Bộ máy thi triển phép &amp; hiệu ứng cho RPG Series.</td></tr>
+<tr><td><code class="cmd">spell_power</code></td><td>Chỉ số sức mạnh phép thuật theo hệ nguyên tố.</td></tr>
+<tr><td><code class="cmd">runes</code></td><td>Đá cổ ngữ (Runes) dùng để thi triển kỹ năng RPG Series.</td></tr>
+<tr><td><code class="cmd">jewelry</code></td><td>Nhẫn &amp; dây chuyền tăng chỉ số phép/chiến đấu.</td></tr>
+<tr><td><code class="cmd">skill_tree</code></td><td>Cây kỹ năng RPG Series <em>(chạy trên nền <code class="cmd">puffish_skills</code>)</em>.</td></tr>
+<tr><td><code class="cmd">mrpgc_skill_tree</code></td><td>Mở rộng cây kỹ năng More RPG Classes.</td></tr>
+<tr><td><code class="cmd">puffish_skills</code></td><td>Khung nền hiển thị &amp; lưu điểm Cây Kỹ Năng.</td></tr>
+<tr><td><code class="cmd">puffish_attributes</code></td><td>Bổ sung các thuộc tính cộng điểm cho Cây Kỹ Năng.</td></tr>
+<tr><td><code class="cmd">bettercombat</code></td><td>Đổi kiểu đánh cận chiến mượt như game hành động (combo vung kiếm, 2 tay).</td></tr>
+<tr><td><code class="cmd">combat_roll</code></td><td>Thêm động tác lộn né đòn (Roll) + 3 phù phép né tránh.</td></tr>
+<tr><td><code class="cmd">critical_strike</code></td><td>Hệ thống đòn chí mạng + 2 phù phép Chí Mạng.</td></tr></tbody></table></div></div>
+<div class="card mod-cat searchable-section"><h3>3. Siêu Boss &amp; Quái Vật Đặc Biệt (Bosses &amp; Mobs)</h3><div class="tbl-wrap"><table><thead><tr><th style="width:28%">Mod</th><th>Tác dụng chính</th></tr></thead><tbody><tr><td><code class="cmd">L_Ender&#x27;s Cataclysm</code></td><td>6+ siêu boss cực ngầu: <em>Ignis</em>, <em>Netherite Monstrosity</em>, <em>The Leviathan</em>, <em>The Harbinger</em>, <em>Ender Guardian</em>, <em>Ancient Remnant</em>.</td></tr>
+<tr><td><code class="cmd">mowziesmobs</code></td><td>Boss <em>Ferrous Wroughtnaut</em>, <em>Frostmaw</em>, <em>Umvuthi</em> &amp; quái có AI thông minh.</td></tr>
+<tr><td><code class="cmd">block_factorys_bosses` (*Bosses&#x27;Rise*)</code></td><td>Thêm các đấu trường &amp; boss RPG quy mô lớn.</td></tr>
+<tr><td><code class="cmd">legendary_monsters</code></td><td>Quái &amp; boss huyền thoại rải rác khắp thế giới.</td></tr>
+<tr><td><code class="cmd">BOMD` (*Bosses of Mass Destruction*)</code></td><td>4 boss khổng lồ: <em>Night Lich</em>, <em>Obsidilith</em>, <em>Nether Gauntlet</em>, <em>Void Blossom</em>.</td></tr>
+<tr><td><code class="cmd">aquamirae</code></td><td>Vùng biển băng &amp; boss <em>Captain Cornelia</em>.</td></tr>
+<tr><td><code class="cmd">IceAndFireCE</code></td><td><strong>Rồng Lửa / Băng / Sét</strong>, Thủy quái, Cyclops, trang bị rồng cực mạnh.</td></tr></tbody></table></div></div>
+<div class="card mod-cat searchable-section"><h3>4. Thế giới, Chiều không gian &amp; Cấu trúc (Worlds &amp; Structures)</h3><div class="tbl-wrap"><table><thead><tr><th style="width:28%">Mod</th><th>Tác dụng chính</th></tr></thead><tbody><tr><td><code class="cmd">aether</code></td><td>Thế giới <strong>Thiên Đường</strong> (cổng Glowstone + nước) với 3 boss: <em>Slider</em>, <em>Valkyrie Queen</em>, <em>Sun Spirit</em>.</td></tr>
+<tr><td><code class="cmd">deep_aether</code></td><td>Mở rộng Thiên Đường: 4 biome mới, quặng Skyjade/Stratus &amp; boss <em>Eye of the Storm</em>.</td></tr>
+<tr><td><code class="cmd">AetherVillages</code></td><td>Các ngôi làng trên mây trong The Aether.</td></tr>
+<tr><td><code class="cmd">twilightforest</code></td><td><strong>Rừng Chạng Vạng</strong> (hố 2×2 + hoa + kim cương) với chuỗi boss <em>Naga → Lich → Hydra...</em>.</td></tr>
+<tr><td><code class="cmd">deeperdarker</code></td><td><strong>The Otherside</strong> (hạ Warden lấy <em>Heart of the Deep</em> mở cổng Ancient City) + đồ Warden.</td></tr>
+<tr><td><code class="cmd">eternalstarlight</code></td><td>Chiều không gian ánh sao mới với biome phát sáng, vũ khí cổ &amp; boss riêng.</td></tr>
+<tr><td><code class="cmd">Oh-The-Biomes-Weve-Gone</code></td><td>Hàng chục quần xã (biome) đẹp mắt mới cho Overworld/Nether.</td></tr>
+<tr><td><code class="cmd">Terralith</code></td><td>Đại tu địa hình Overworld với núi cao, hẻm vực, thung lũng hoành tráng.</td></tr>
+<tr><td><code class="cmd">tectonic</code></td><td>Nâng độ hoành tráng địa hình (núi siêu lớn, sông sâu xuyên lục địa).</td></tr>
+<tr><td><code class="cmd">DungeonsArise</code></td><td>Các pháo đài, tàu bay &amp; dungeon khổng lồ ngoài Overworld.</td></tr>
+<tr><td><code class="cmd">dungeons-and-taverns</code></td><td>Thêm nhiều dungeon, quán trọ &amp; 13 phù phép mới.</td></tr>
+<tr><td><code class="cmd">YungsBetterDungeons</code></td><td>Làm lại hầm ngục vanilla đẹp và khó hơn.</td></tr>
+<tr><td><code class="cmd">Explorify</code></td><td>Thêm nhiều công trình khám phá nhỏ gọn trên đường phiêu lưu.</td></tr>
+<tr><td><code class="cmd">Jadens-Nether-Expansion</code></td><td>Nâng cấp lớn cho <strong>Nether</strong> (biome, quái, vật phẩm, vũ khí mới).</td></tr>
+<tr><td><code class="cmd">gardens-of-the-dead</code></td><td>Thêm 2 biome mới tuyệt đẹp trong Nether.</td></tr>
+<tr><td><code class="cmd">bygonenether</code></td><td>Thêm pháo đài, lâu đài &amp; quái mới trong Nether.</td></tr>
+<tr><td><code class="cmd">YungsBetterNetherFortresses</code></td><td>Đại tu Pháo đài Nether to &amp; hoành tráng hơn.</td></tr>
+<tr><td><code class="cmd">MoogsNetherStructures</code></td><td>Thêm nhiều cấu trúc &amp; kho báu mới ở Nether.</td></tr>
+<tr><td><code class="cmd">Nullscape</code></td><td>Đại tu địa hình đảo ngoài <strong>The End</strong> (giữ nguyên bệ cổng &amp; Rồng gốc).</td></tr>
+<tr><td><code class="cmd">MoogsEndStructures</code></td><td>Thêm cấu trúc &amp; dungeon khám phá ở <strong>The End</strong>.</td></tr></tbody></table></div></div>
+<div class="card mod-cat searchable-section"><h3>5. Động vật &amp; Nông trại (Animals &amp; Farming)</h3><div class="tbl-wrap"><table><thead><tr><th style="width:28%">Mod</th><th>Tác dụng chính</th></tr></thead><tbody><tr><td><code class="cmd">naturalist</code></td><td>Thêm động vật tự nhiên (gấu, sư tử, voi, hươu, chim, rắn...).</td></tr>
+<tr><td><code class="cmd">hybrid_aquatic</code></td><td>Đại tu sinh vật biển (cá mập, sứa, cá nhiệt đới, cua...).</td></tr>
+<tr><td><code class="cmd">crittersandcompanions</code></td><td>Thêm thú cưng &amp; sinh vật đáng yêu có thể thuần hóa.</td></tr>
+<tr><td><code class="cmd">FarmersDelight</code></td><td>Hệ thống nấu ăn, thớt, nồi nấu &amp; cây trồng phong phú.</td></tr>
+<tr><td><code class="cmd">BrewinAndChewin</code></td><td>Ủ rượu, bia, phô mai &amp; thực phẩm lên men.</td></tr>
+<tr><td><code class="cmd">culturaldelights</code></td><td>Thêm món ăn &amp; nguyên liệu ẩm thực đa văn hóa.</td></tr>
+<tr><td><code class="cmd">oceansdelight</code></td><td>Món ăn &amp; chế biến từ hải sản.</td></tr>
+<tr><td><code class="cmd">letsdo-vinery</code></td><td>Trồng nho, làm rượu vang &amp; trang trí hầm rượu.</td></tr>
+<tr><td><code class="cmd">MysticalAgriculture</code></td><td>Trồng cây ma thuật để thu hoạch quặng, nguyên liệu &amp; tinh chất (Essence).</td></tr></tbody></table></div></div>
+<div class="card mod-cat searchable-section"><h3>6. Trang bị, Tiện ích &amp; Giao diện (Gear &amp; QoL)</h3><div class="tbl-wrap"><table><thead><tr><th style="width:28%">Mod</th><th>Tác dụng chính</th></tr></thead><tbody><tr><td><code class="cmd">simplyswords</code></td><td>Hàng chục vũ khí cận chiến độc lạ (đại kiếm, thương, lưỡi hái, vũ khí truyền thuyết).</td></tr>
+<tr><td><code class="cmd">immersive_armors</code></td><td>Thêm nhiều bộ giáp đẹp mắt với chỉ số &amp; hiệu ứng riêng.</td></tr>
+<tr><td><code class="cmd">artifacts</code></td><td>Cổ vật quý hiếm mang lại khả năng bị động (giày nhảy cao, găng đào nhanh, Rương Ma Mimic).</td></tr>
+<tr><td><code class="cmd">relics</code></td><td>Thánh vật (Relics) có cấp độ, kinh nghiệm &amp; nâng cấp kỹ năng riêng.</td></tr>
+<tr><td><code class="cmd">curios</code></td><td>Thêm ô trang sức (nhẫn, dây chuyền, găng tay, áo choàng, thắt lưng).</td></tr>
+<tr><td><code class="cmd">sophisticatedbackpacks</code></td><td>Balo đeo lưng mở rộng, nâng cấp tự hút đồ, tự ăn, lọc đồ.</td></tr>
+<tr><td><code class="cmd">toms_storage</code></td><td>Hệ thống kho đồ tập trung đơn giản cho căn cứ.</td></tr>
+<tr><td><code class="cmd">supplementaries</code></td><td>Hàng loạt vật dụng trang trí, đèn, biển chỉ đường, súng cao su, ống tên.</td></tr>
+<tr><td><code class="cmd">waystones</code></td><td>Cột dịch chuyển Waystone giữa các vùng đã mở.</td></tr>
+<tr><td><code class="cmd">lootr</code></td><td>Rương kho báu riêng từng người chơi (mọi người đều có quà khi đi chung dungeon!).</td></tr>
+<tr><td><code class="cmd">jei</code></td><td>Tra cứu mọi công thức chế tạo &amp; công dụng vật phẩm trong game.</td></tr>
+<tr><td><code class="cmd">Jade</code></td><td>Hiển thị thông tin khối/máu quái/độ lớn cây khi nhìn vào.</td></tr>
+<tr><td><code class="cmd">SimplyTooltips` &amp; `better-advanced-tooltips</code></td><td>Làm đẹp &amp; rõ khung thông tin vật phẩm.</td></tr>
+<tr><td><code class="cmd">voicechat</code></td><td>Voice chat trực tiếp trong game theo khoảng cách.</td></tr></tbody></table></div></div>
+<div class="card mod-cat searchable-section"><h3>7. Quản trị, Nhiệm vụ, Độ khó &amp; Tối ưu (Admin, Quests &amp; Perf)</h3><div class="tbl-wrap"><table><thead><tr><th style="width:28%">Mod</th><th>Tác dụng chính</th></tr></thead><tbody><tr><td><code class="cmd">kubejs` &amp; `rhino</code></td><td>Chạy 5 script tùy chỉnh của server (<code class="cmd">class_system.js</code>, <code class="cmd">ender_dragon_3phase.js</code>, <code class="cmd">end_gate_9_bosses.js</code>, <code class="cmd">world_progression_gate.js</code>, <code class="cmd">server_admin.js</code>).</td></tr>
+<tr><td><code class="cmd">incontrol</code></td><td>Điều khiển máu/sát thương toàn bộ quái &amp; boss (<code class="cmd">spawn.json</code>).</td></tr>
+<tr><td><code class="cmd">badmobs</code></td><td>Công cụ cấm quái nếu cần.</td></tr>
+<tr><td><code class="cmd">attributefix</code></td><td>Mở trần chỉ số Minecraft (<code class="cmd">max_health</code> lên <code class="cmd">20,000,000</code> cho Rồng 5M HP!).</td></tr>
+<tr><td><code class="cmd">hostile-mobs-improve-over-time</code></td><td>Quái mạnh dần theo số ngày sinh tồn.</td></tr>
+<tr><td><code class="cmd">LuckPerms</code></td><td>Quản lý quyền hạn &amp; Rank (v5.4.150 đã vá lỗi crash).</td></tr>
+<tr><td><code class="cmd">ftb-library` / `ftb-teams` / `ftb-essentials` / `ftb-quests` / `ftb-xmod-compat</code></td><td>Lập đội (Party), lệnh tiện ích (<code class="cmd">/home</code>, <code class="cmd">/tpa</code>, <code class="cmd">/spawn</code>), <strong>Sách cốt truyện 5 chương tiếng Việt</strong>.</td></tr>
+<tr><td><code class="cmd">Multiworld` &amp; `DimensionTeleport</code></td><td>Quản lý thế giới &amp; lệnh dịch chuyển Admin (<code class="cmd">/mw</code>, <code class="cmd">/dimtp</code>).</td></tr>
+<tr><td><code class="cmd">spark</code></td><td>Đo CPU/TPS tìm nguyên nhân lag (<code class="cmd">/spark profiler</code>).</td></tr>
+<tr><td><code class="cmd">Chunky</code></td><td>Pre-gen bản đồ trước tránh tụt TPS.</td></tr>
+<tr><td><code class="cmd">worldedit</code></td><td>Công cụ xây dựng &amp; chỉnh sửa map nhanh cho Admin.</td></tr>
+<tr><td><code class="cmd">tabtps</code></td><td>Hiển thị TPS / MSPT / RAM trên màn hình.</td></tr>
+<tr><td><code class="cmd">ferritecore` / `modernfix` / `servercore</code></td><td>Bộ 3 tối ưu RAM, tốc độ khởi động &amp; TPS phía server.</td></tr>
+<tr><td><code class="cmd">DistantHorizons</code></td><td>Hiển thị cảnh quan từ xa (đã chỉnh <code class="cmd">PRE_EXISTING_ONLY</code> trên server cho siêu nhẹ).</td></tr>
+<tr><td><code class="cmd">automodpack</code></td><td>Tự động đồng bộ mod/resource pack cho người chơi qua GitHub Pages.</td></tr></tbody></table></div></div>
+<div class="card mod-cat searchable-section"><h3>8. Mod Nền / Thư viện (Libraries — bắt buộc để các mod trên chạy)</h3><p><code class="cmd">architectury</code>, <code class="cmd">armor_model_api</code>, <code class="cmd">azurelib</code>, <code class="cmd">balm</code>, <code class="cmd">bookshelf</code>, <code class="cmd">bundle-api</code>, <code class="cmd">CerbonsAPI</code>, <code class="cmd">cloth-config</code>, <code class="cmd">Corgilib</code>, <code class="cmd">cpapireforged</code>, <code class="cmd">Cucumber</code>, <code class="cmd">ElysiumAPI</code>, <code class="cmd">fragmentum</code>, <code class="cmd">fzzy_config</code>, <code class="cmd">geckolib</code>, <code class="cmd">hapi</code>, <code class="cmd">irons_lib</code>, <code class="cmd">jupiter</code>, <code class="cmd">kotlinforforge</code>, <code class="cmd">letsdo-foundation</code>, <code class="cmd">lionfishapi</code>, <code class="cmd">lithostitched</code>, <code class="cmd">lodestone</code>, <code class="cmd">mezz_config</code>, <code class="cmd">modonomicon</code>, <code class="cmd">MoogsStructureLib</code>, <code class="cmd">moonlight</code>, <code class="cmd">mrpg-lib</code>, <code class="cmd">OctoLib</code>, <code class="cmd">Oh-The-Trees-Youll-Grow</code>, <code class="cmd">owo-lib</code>, <code class="cmd">Patchouli</code>, <code class="cmd">Placebo</code>, <code class="cmd">player-animation-lib</code>, <code class="cmd">prickle</code>, <code class="cmd">ranged_weapon_api</code>, <code class="cmd">shield_api</code>, <code class="cmd">SmartBrainLib</code>, <code class="cmd">sophisticatedcore</code>, <code class="cmd">structure_pool_api</code>, <code class="cmd">TerraBlender</code>, <code class="cmd">uranus</code>, <code class="cmd">yet_another_config_lib_v3</code>, <code class="cmd">aces_spell_utils</code>. ---</p></div>
+<div class="card mod-cat searchable-section"><h3>9. Mod Chỉ Chạy Phía Client (11 mod — AutoModpack tự tải cho người chơi)</h3><div class="tbl-wrap"><table><thead><tr><th style="width:28%">Mod</th><th>Tác dụng chính</th></tr></thead><tbody><tr><td><code class="cmd">sodium</code></td><td>Tăng mạnh FPS cho máy người chơi.</td></tr>
+<tr><td><code class="cmd">iris</code></td><td>Hỗ trợ bật Shader đẹp.</td></tr>
+<tr><td><code class="cmd">ImmediatelyFast</code></td><td>Tối ưu render giao diện &amp; thực thể.</td></tr>
+<tr><td><code class="cmd">entityculling</code></td><td>Bỏ qua vẽ quái/đồ vật bị tường che để tăng FPS.</td></tr>
+<tr><td><code class="cmd">entity_model_features` (EMF)</code></td><td>Hỗ trợ hiển thị model 3D mới (dùng cho <strong><code class="cmd">Ender Dragon Reborn</code></strong>).</td></tr>
+<tr><td><code class="cmd">entity_texture_features` (ETF)</code></td><td>Hỗ trợ texture phát sáng/biến thể cho EMF.</td></tr>
+<tr><td><code class="cmd">particlerain</code></td><td>Hiệu ứng mưa/tuyết rơi chân thực hơn.</td></tr>
+<tr><td><code class="cmd">SubtleEffects</code></td><td>Thêm hiệu ứng hạt nhỏ sinh động (bọt nước, bụi, lửa...).</td></tr>
+<tr><td><code class="cmd">TravelersTitles</code></td><td>Hiện tên vùng/thế giới đẹp mắt khi bước sang biome mới.</td></tr>
+<tr><td><code class="cmd">xaerominimap</code></td><td>Bản đồ nhỏ góc màn hình.</td></tr>
+<tr><td><code class="cmd">xaeroworldmap</code></td><td>Bản đồ thế giới toàn màn hình (phím <code class="cmd">M</code>).</td></tr></tbody></table></div></div>
+    </section>
+
+    <!-- 7. INSTALL -->
+    <section id="install">
+      <div class="sec-head">
+        <h2>🚀 7. Hướng Dẫn Cài Đặt &amp; Sửa Lỗi Nhanh</h2>
+      </div>
+      <div class="grid-3">
+        <div class="card">
+          <h3>Bước 1 · NeoForge 1.21.1</h3>
+          <p>Tạo profile <strong>Minecraft 1.21.1</strong> với loader <strong>NeoForge 21.1.268</strong> (khuyến nghị cấp 4–6 GB RAM).</p>
+        </div>
+        <div class="card">
+          <h3>Bước 2 · 1 File AutoModpack</h3>
+          <p>Bỏ đúng 1 file <a href="https://modrinth.com/mod/automodpack/version/5.0.0-rc.11" target="_blank" rel="noopener">automodpack-5.0.0-rc.11.jar</a> vào thư mục <code class="cmd">mods/</code>.</p>
+        </div>
+        <div class="card">
+          <h3>Bước 3 · Vào <code class="cmd">sur.condanmc.online</code></h3>
+          <p>Tự động tải đủ 160 mod, 213 file sách Việt Hóa, Magma Rank &amp; 3D Rồng qua CDN tốc độ cao!</p>
         </div>
       </div>
     </section>
@@ -466,7 +568,7 @@
 
   <footer>
     <div class="container">
-      ConDanMC RPG Server (1.21.1 NeoForge) · Domain kết nối: <strong>sur.condanmc.online</strong> · Đồng bộ tự động bởi AutoModpack v5
+      ConDanMC RPG Server (1.21.1 NeoForge) · Địa chỉ kết nối: <strong>sur.condanmc.online</strong> · Đồng bộ tự động bởi AutoModpack v5
     </div>
   </footer>
 
@@ -479,6 +581,25 @@
         setTimeout(function() {
           btn.innerHTML = '📋 Địa chỉ Server: <code id="domainText">' + txt + '</code>';
         }, 2200);
+      });
+    }
+
+    function filterWiki(q) {
+      var needle = (q || '').toLowerCase().trim();
+      var rows = document.querySelectorAll('tbody tr');
+      rows.forEach(function(tr) {
+        var match = !needle || tr.textContent.toLowerCase().indexOf(needle) !== -1;
+        tr.classList.toggle('hidden-by-filter', !match);
+      });
+      var cats = document.querySelectorAll('.searchable-section');
+      cats.forEach(function(sec) {
+        if (!needle) {
+          sec.classList.remove('hidden-by-filter');
+          return;
+        }
+        var visibleRows = sec.querySelectorAll('tbody tr:not(.hidden-by-filter)');
+        var titleMatch = sec.querySelector('h3') && sec.querySelector('h3').textContent.toLowerCase().indexOf(needle) !== -1;
+        sec.classList.toggle('hidden-by-filter', !titleMatch && visibleRows.length === 0);
       });
     }
   </script>
