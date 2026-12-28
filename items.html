@@ -29,7 +29,7 @@
 
     /* Header */
     .topbar {
-      position: sticky; top: 0; z-index: 50;
+      position: sticky; top: 0; z-index: 60;
       background: linear-gradient(180deg, #1b2030, #131722);
       border-bottom: 1px solid var(--border);
       padding: 10px 16px;
@@ -50,6 +50,7 @@
 
     /* Quick Station Pills */
     .pills-bar {
+      position: sticky; top: 58px; z-index: 50;
       display: flex; gap: 6px; overflow-x: auto; padding: 8px 16px;
       background: #131722; border-bottom: 1px solid var(--border);
       scrollbar-width: thin;
@@ -69,18 +70,18 @@
       grid-template-columns: 440px 1fr;
       min-height: calc(100vh - 104px);
     }
-    @media (max-width: 980px) {
-      .app { grid-template-columns: 1fr; }
-      .sidebar { max-height: 52vh; border-right: none; border-bottom: 1px solid var(--border); }
-    }
-
     /* Sidebar (Item List) */
     .sidebar {
       background: var(--bg2);
       border-right: 1px solid var(--border);
       display: flex; flex-direction: column;
-      height: calc(100vh - 104px);
-      position: sticky; top: 104px;
+      height: calc(100vh - 106px);
+      position: sticky; top: 106px; z-index: 20;
+    }
+    @media (max-width: 980px) {
+      .app { grid-template-columns: 1fr; }
+      .pills-bar { position: static; }
+      .sidebar { position: static; height: auto; max-height: 52vh; border-right: none; border-bottom: 1px solid var(--border); }
     }
     .controls {
       padding: 10px; border-bottom: 1px solid var(--border);
@@ -169,7 +170,7 @@
     }
 
     /* Detail Pane */
-    .detail-pane { padding: 18px 22px 60px; overflow-y: auto; max-width: 1120px; }
+    .detail-pane { position: relative; z-index: 1; padding: 18px 22px 60px; overflow-y: auto; max-width: 1120px; }
     .hero-card {
       background: linear-gradient(135deg, #1f2536, #181d2b);
       border: 1px solid var(--border); border-radius: 14px;
@@ -213,6 +214,7 @@
       display: grid; grid-template-columns: repeat(auto-fill, minmax(310px, 1fr)); gap: 12px;
     }
     .r-card {
+      position: relative; z-index: 0; isolation: isolate;
       background: #1a1f2e; border: 1px solid var(--border); border-radius: 12px;
       overflow: hidden; display: flex; flex-direction: column;
     }
@@ -412,7 +414,7 @@
   <div id="toast" class="toast"></div>
 
   <script>
-    var ASSET_VER = '20261228_v2';
+    var ASSET_VER = '20261228_v3';
     var META = { sheets: 4, cols: 64, tile: 16 };
     var ITEMS = {}, TAGS = {}, RECIPES = [];
     var ALL_IDS = [], BY_OUT = {}, BY_IN = {}, BY_MOD = {}, HAS_REC = {};
@@ -1013,6 +1015,30 @@
           ALL_IDS.length.toLocaleString() + ' vật phẩm · ' +
           (META.icons || 0).toLocaleString() + ' ảnh thật · ' +
           RECIPES.length.toLocaleString() + ' công thức';
+
+        var NS_RANK = {
+          server: 0, minecraft: 1, cataclysm: 2, iceandfire: 3, irons_spellbooks: 4,
+          apotheosis: 5, simplyswords: 6, twilightforest: 7, aether: 8, deeperdarker: 9,
+          mowziesmobs: 10, aquamirae: 11, ars_nouveau: 12, mysticalagriculture: 13,
+          farmersdelight: 14, occultism: 15, eternal_starlight: 16
+        };
+        ALL_IDS.sort(function(a, b) {
+          var ea = ITEMS[a] || [], eb = ITEMS[b] || [];
+          var ia = Array.isArray(ea[3]) ? 0 : 1;
+          var ib = Array.isArray(eb[3]) ? 0 : 1;
+          if (ia !== ib) return ia - ib; // Items with REAL icons ALWAYS first!
+          var da = (a.indexOf(':example_') !== -1 || a.indexOf('debug') !== -1) ? 1 : 0;
+          var db = (b.indexOf(':example_') !== -1 || b.indexOf('debug') !== -1) ? 1 : 0;
+          if (da !== db) return da - db;
+          var ra = HAS_REC[a] ? 0 : 1;
+          var rb = HAS_REC[b] ? 0 : 1;
+          if (ra !== rb) return ra - rb;
+          var nsa = a.split(':')[0], nsb = b.split(':')[0];
+          var na = (nsa in NS_RANK) ? NS_RANK[nsa] : 50;
+          var nb = (nsb in NS_RANK) ? NS_RANK[nsb] : 50;
+          if (na !== nb) return na - nb;
+          return a < b ? -1 : (a > b ? 1 : 0);
+        });
 
         FILTERED = ALL_IDS.slice();
         var hash = '';
