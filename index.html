@@ -3,26 +3,484 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Server RPG Phép Thuật &amp; 9 Boss — Modpack Host</title>
+  <title>ConDanMC RPG · Mini Wiki &amp; Hướng Dẫn Vào Server (1.21.1)</title>
   <style>
-    body { margin: 0; font-family: system-ui, sans-serif; background: #0f172a; color: #e2e8f0; display: grid; place-items: center; min-height: 100vh; }
-    .card { background: #1e293b; border: 1px solid #334155; border-radius: 16px; padding: 32px; max-width: 540px; text-align: center; box-shadow: 0 20px 50px rgba(0,0,0,.45); }
-    h1 { margin: 0 0 12px; color: #fbbf24; font-size: 24px; }
-    .ok { display: inline-block; background: #064e3b; color: #6ee7b7; padding: 6px 14px; border-radius: 999px; font-weight: 600; margin-bottom: 16px; }
-    code { background: #0f172a; padding: 3px 8px; border-radius: 6px; color: #38bdf8; }
-    a.btn { display: inline-block; margin-top: 14px; background: #0284c7; color: #fff; padding: 10px 20px; border-radius: 10px; font-weight: 600; text-decoration: none; }
-    a.btn:hover { background: #0369a1; }
-    .meta { font-size: 14px; color: #94a3b8; margin-top: 16px; line-height: 1.7; }
+    :root {
+      --bg: #0b0e17;
+      --bg-soft: #111626;
+      --card: rgba(20, 26, 44, 0.85);
+      --border: rgba(148, 163, 184, 0.16);
+      --text: #e2e8f0;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --purple: #c084fc;
+      --gold: #fbbf24;
+      --green: #4ade80;
+      --red: #f87171;
+      --pink: #f472b6;
+      --radius: 16px;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Segoe UI', system-ui, -apple-system, Roboto, sans-serif;
+      background:
+        radial-gradient(900px 500px at 15% -10%, rgba(56, 189, 248, 0.14), transparent 60%),
+        radial-gradient(800px 500px at 85% 0%, rgba(192, 132, 252, 0.14), transparent 60%),
+        var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .container { max-width: 1120px; margin: 0 auto; padding: 0 20px; }
+
+    /* Top Navbar */
+    header {
+      position: sticky; top: 0; z-index: 50;
+      backdrop-filter: blur(14px);
+      background: rgba(11, 14, 23, 0.82);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav {
+      display: flex; align-items: center; justify-content: space-between;
+      flex-wrap: wrap; gap: 12px; padding: 12px 0;
+    }
+    .brand { font-weight: 800; font-size: 1.1rem; letter-spacing: 0.4px; color: #fff; display: flex; align-items: center; gap: 8px; }
+    .brand span { color: var(--purple); }
+    .nav-links { display: flex; flex-wrap: wrap; gap: 8px; }
+    .nav-links a {
+      padding: 6px 12px; border-radius: 999px; font-size: 0.88rem;
+      color: var(--muted); border: 1px solid transparent; transition: 0.2s;
+    }
+    .nav-links a:hover {
+      color: #fff; background: rgba(255,255,255,0.06);
+      border-color: var(--border); text-decoration: none;
+    }
+
+    /* Hero */
+    .hero { padding: 56px 0 36px; text-align: center; }
+    .pill {
+      display: inline-block; padding: 6px 14px; border-radius: 999px;
+      font-size: 0.84rem; font-weight: 600;
+      background: rgba(192, 132, 252, 0.14); color: var(--purple);
+      border: 1px solid rgba(192, 132, 252, 0.35); margin-bottom: 16px;
+    }
+    h1 {
+      font-size: clamp(2rem, 4.5vw, 3.1rem); line-height: 1.18; font-weight: 800;
+      background: linear-gradient(135deg, #fff 15%, #38bdf8 55%, #c084fc 95%);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+      margin-bottom: 14px;
+    }
+    .hero p { max-width: 720px; margin: 0 auto 24px; color: var(--muted); font-size: 1.05rem; }
+
+    .cta-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-bottom: 22px; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 12px 22px; border-radius: 12px; font-weight: 700; font-size: 0.96rem;
+      cursor: pointer; border: none; transition: transform 0.15s, box-shadow 0.2s;
+    }
+    .btn:hover { transform: translateY(-2px); text-decoration: none; }
+    .btn-primary {
+      background: linear-gradient(135deg, #2563eb, #9333ea);
+      color: #fff; box-shadow: 0 8px 24px rgba(147, 51, 234, 0.32);
+    }
+    .btn-copy {
+      background: var(--bg-soft); color: #fff;
+      border: 1px solid rgba(56, 189, 248, 0.45);
+    }
+    .btn-copy code { color: var(--accent); font-family: Consolas, monospace; font-size: 1rem; }
+
+    .alert-box {
+      max-width: 780px; margin: 0 auto;
+      padding: 14px 18px; border-radius: 12px; text-align: left;
+      background: rgba(251, 191, 36, 0.09); border: 1px solid rgba(251, 191, 36, 0.35);
+      color: #fde68a; font-size: 0.93rem;
+    }
+
+    /* Sections */
+    section { padding: 38px 0; }
+    .sec-head { margin-bottom: 20px; }
+    .sec-head h2 { font-size: 1.55rem; font-weight: 800; color: #fff; margin-bottom: 4px; }
+    .sec-head p { color: var(--muted); font-size: 0.95rem; }
+
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 16px; }
+    .card {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 20px;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.28);
+    }
+    .step-num {
+      display: inline-flex; align-items: center; justify-content: center;
+      width: 30px; height: 30px; border-radius: 8px; font-weight: 800; font-size: 0.9rem;
+      background: rgba(56, 189, 248, 0.18); color: var(--accent); margin-bottom: 10px;
+    }
+    .card h3 { font-size: 1.12rem; color: #fff; margin-bottom: 8px; }
+    .card p, .card li { color: var(--muted); font-size: 0.93rem; }
+
+    /* Class cards */
+    .class-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 14px; }
+    .class-card { border-top: 3px solid var(--accent); }
+    .class-card.kysi { border-top-color: #38bdf8; }
+    .class-card.phapsu { border-top-color: #c084fc; }
+    .class-card.kiemsi { border-top-color: #f87171; }
+    .class-card.cungthu { border-top-color: #4ade80; }
+    .class-card.trilieu { border-top-color: #fbbf24; }
+    .tag {
+      display: inline-block; padding: 2px 8px; border-radius: 6px;
+      font-size: 0.78rem; font-weight: 700; margin-bottom: 8px;
+      background: rgba(255,255,255,0.08); color: #fff;
+    }
+    .stat-list { list-style: none; margin: 10px 0; font-size: 0.88rem; }
+    .stat-list li { margin-bottom: 3px; }
+    .skill-box {
+      margin-top: 10px; padding: 10px; border-radius: 10px;
+      background: rgba(15, 23, 42, 0.75); border: 1px solid var(--border);
+      font-size: 0.85rem;
+    }
+    .skill-box strong { color: #fff; display: block; margin-bottom: 2px; }
+
+    /* Timeline */
+    .timeline { display: grid; grid-template-columns: repeat(auto-fit, minmax(165px, 1fr)); gap: 12px; }
+    .tier {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 12px; padding: 14px; position: relative;
+    }
+    .tier .t-badge { font-size: 0.75rem; font-weight: 700; color: var(--gold); text-transform: uppercase; }
+    .tier h4 { color: #fff; margin: 4px 0; font-size: 1rem; }
+    .tier p { font-size: 0.84rem; color: var(--muted); }
+
+    /* Boss table / cards */
+    .boss-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 14px; }
+    .boss-card { display: flex; flex-direction: column; gap: 6px; }
+    .boss-meta { font-size: 0.82rem; color: var(--accent); font-weight: 600; }
+    .relic { font-size: 0.86rem; color: var(--gold); }
+    .dragon-banner {
+      margin-top: 18px; border: 1px solid rgba(192, 132, 252, 0.45);
+      background: linear-gradient(135deg, rgba(88, 28, 135, 0.28), rgba(15, 23, 42, 0.92));
+    }
+    .dragon-phases { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin-top: 14px; }
+    .phase-item {
+      padding: 12px; border-radius: 10px;
+      background: rgba(11, 14, 23, 0.68); border: 1px solid rgba(192, 132, 252, 0.25);
+      font-size: 0.88rem;
+    }
+    .phase-item b { color: #fff; display: block; margin-bottom: 4px; }
+
+    code.cmd {
+      background: rgba(56, 189, 248, 0.14); color: #bae6fd;
+      padding: 2px 7px; border-radius: 6px; font-family: Consolas, monospace; font-size: 0.88em;
+    }
+
+    footer {
+      margin-top: 36px; padding: 28px 0 42px; text-align: center;
+      border-top: 1px solid var(--border); color: var(--muted); font-size: 0.88rem;
+    }
   </style>
 </head>
 <body>
-  <div class="card">
-    <div class="ok">● AutoModpack v5 Host đang hoạt động</div>
-    <h1>Server RPG Phép Thuật &amp; 9 Boss</h1>
-    <p>Phiên bản: <code>NeoForge 1.21.1</code></p>
-    <p>Chỉ cần thả đúng <strong>1 file</strong> <code>automodpack-5.0.0-rc.11.jar</code> vào thư mục <code>mods/</code> rồi bấm Join Server!</p>
-    <a class="btn" href="https://modrinth.com/mod/automodpack/version/5.0.0-rc.11" target="_blank">Tải AutoModpack v5 (5.0.0-rc.11)</a>
-    <div class="meta">Mọi mod, shader và bản cập nhật sẽ tự động đồng bộ mỗi khi mở game.</div>
-  </div>
+  <header>
+    <div class="container nav">
+      <div class="brand">⚔️ ConDanMC <span>RPG Wiki</span></div>
+      <nav class="nav-links">
+        <a href="#install">Cài đặt 3 bước</a>
+        <a href="#classes">5 Nghề &amp; /skill</a>
+        <a href="#worlds">6 Tầng Thế Giới</a>
+        <a href="#bosses">9 Siêu Boss &amp; Rồng 5M</a>
+        <a href="#faq">Quests &amp; Sửa lỗi</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div class="pill">NeoForge 1.21.1 (21.1.268) · 150+ Mods · Việt Hóa 97.8%</div>
+      <h1>Thế Giới RPG Phép Thuật &amp; 9 Siêu Cấp Boss</h1>
+      <p>
+        Server Co-op bạn bè được cân bằng chống lạm phát sức mạnh, tích hợp sẵn 5 Nghề RPG kèm Kỹ năng Chủ động,
+        60 nhiệm vụ FTB Quests tiếng Việt, giao diện 3D Ender Dragon và hệ thống tự động tải modpack chỉ bằng 1 file.
+      </p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="https://modrinth.com/mod/automodpack/version/5.0.0-rc.11" target="_blank" rel="noopener">
+          ⬇️ Tải AutoModpack 5.0.0-rc.11 (NeoForge 1.21.1)
+        </a>
+        <button class="btn btn-copy" id="copyBtn" onclick="copyDomain()">
+          📋 Địa chỉ Server: <code id="domainText">sur.condanmc.online</code>
+        </button>
+      </div>
+      <div class="alert-box">
+        <strong>⚠️ Lưu ý bắt buộc:</strong> Mọi người chơi cần cài đúng <strong>Minecraft 1.21.1 + NeoForge 21.1.268</strong> và dùng đúng
+        <strong>AutoModpack 5.0.0-rc.11</strong> (không dùng bản rc.10 hoặc v4 cũ) để tránh lỗi <em>Server identity mismatch</em> khi vào game.
+      </div>
+    </section>
+
+    <section id="install">
+      <div class="sec-head">
+        <h2>🚀 Hướng Dẫn Cài Đặt &amp; Vào Game Trong 3 Bước</h2>
+        <p>Không cần tự gửi file nặng hàng trăm MB qua Google Drive — hệ thống đồng bộ tự động qua CDN.</p>
+      </div>
+      <div class="grid-3">
+        <div class="card">
+          <div class="step-num">1</div>
+          <h3>Tạo Profile NeoForge 1.21.1</h3>
+          <p>Dùng Prism Launcher, Modrinth App hoặc TLauncher tạo profile <strong>Minecraft 1.21.1</strong> với loader <strong>NeoForge 21.1.268</strong> (khuyến nghị cấp 4–6 GB RAM).</p>
+        </div>
+        <div class="card">
+          <div class="step-num">2</div>
+          <h3>Bỏ đúng 1 file Mod vào mods/</h3>
+          <p>Tải <a href="https://modrinth.com/mod/automodpack/version/5.0.0-rc.11" target="_blank" rel="noopener">automodpack-5.0.0-rc.11.jar</a> bỏ vào thư mục <code class="cmd">mods/</code> (đảm bảo thư mục mods sạch, không trộn mod cũ).</p>
+        </div>
+        <div class="card">
+          <div class="step-num">3</div>
+          <h3>Vào <code class="cmd">sur.condanmc.online</code></h3>
+          <p>Bấm Multiplayer → Add Server → nhập <code class="cmd">sur.condanmc.online</code> → Join. AutoModpack sẽ tự tải toàn bộ 150+ mod, gói Việt Hóa RPG, Magma Rank &amp; 3D Rồng!</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="classes">
+      <div class="sec-head">
+        <h2>🛡️ Hệ Thống 5 Nghề (<code class="cmd">/class</code>) &amp; Kỹ Năng Chủ Động (<code class="cmd">/skill</code>)</h2>
+        <p>Chọn nghề lần đầu miễn phí bằng <code class="cmd">/class &lt;tên&gt;</code>; đổi nghề sau cần <strong>Thẻ Đổi Nghề</strong>. Tung chiêu bằng <code class="cmd">/skill</code> hoặc <code class="cmd">/class skill</code>.</p>
+      </div>
+      <div class="class-grid">
+        <div class="card class-card kysi">
+          <span class="tag">[Kị Sĩ] · Tanker</span>
+          <h3>/class kysi</h3>
+          <ul class="stat-list">
+            <li>❤️ Máu: <strong>20 HP (10 tim)</strong></li>
+            <li>⚔️ Sát thương: <span style="color:var(--red)">-25%</span></li>
+            <li>🛡️ Giáp: <span style="color:var(--green)">+10 Giáp, +4 Tough</span></li>
+          </ul>
+          <div class="skill-box">
+            <strong>⚡ Khiên Thánh (45s CD)</strong>
+            Kháng Sát Thương IV (3s) + Hấp Thụ IV (10s) bản thân &amp; giáp bảo hộ đồng đội trong 12 block.
+          </div>
+        </div>
+
+        <div class="card class-card phapsu">
+          <span class="tag">[Pháp Sư] · Dồn Sát Thương</span>
+          <h3>/class phapsu</h3>
+          <ul class="stat-list">
+            <li>❤️ Máu: <span style="color:var(--red)">10 HP (5 tim)</span></li>
+            <li>⚔️ Sát thương: <span style="color:var(--green)">+45% DMG</span></li>
+            <li>🛡️ Giáp: <span style="color:var(--red)">-4 Giáp</span></li>
+          </ul>
+          <div class="skill-box">
+            <strong>⚡ Thiên Thạch Sấm Sét (30s CD)</strong>
+            Giáng sét + 35 sát thương ma pháp diện rộng lên tối đa 5 quái trong bán kính 16 block.
+          </div>
+        </div>
+
+        <div class="card class-card kiemsi">
+          <span class="tag">[Kiếm Sĩ] · Đấu Sĩ</span>
+          <h3>/class kiemsi</h3>
+          <ul class="stat-list">
+            <li>❤️ Máu: <span style="color:var(--green)">28 HP (14 tim)</span></li>
+            <li>⚔️ Sát thương: <span style="color:var(--green)">+35% DMG</span></li>
+            <li>🛡️ Giáp: <span style="color:var(--red)">-3 Giáp</span></li>
+          </ul>
+          <div class="skill-box">
+            <strong>⚡ Huyết Nộ (40s CD)</strong>
+            Sức Mạnh II + Đào Nhanh II (8s). Dưới 50% máu tăng thành Sức Mạnh III + hồi +4 HP!
+          </div>
+        </div>
+
+        <div class="card class-card cungthu">
+          <span class="tag">[Cung Thủ] · Cơ Động</span>
+          <h3>/class cungthu</h3>
+          <ul class="stat-list">
+            <li>❤️ Máu: <span style="color:var(--gold)">16 HP (8 tim)</span></li>
+            <li>⚔️ Sát thương: <span style="color:var(--green)">+25% DMG</span></li>
+            <li>💨 Tốc chạy: <span style="color:var(--green)">+15%</span> · -2 Giáp</li>
+          </ul>
+          <div class="skill-box">
+            <strong>⚡ Bậc Thầy Né Tránh (25s CD)</strong>
+            Lướt nhanh theo hướng nhìn + Tàng Hình (4s) + Tốc Độ II &amp; Nhảy Cao II (5s).
+          </div>
+        </div>
+
+        <div class="card class-card trilieu">
+          <span class="tag">[Trị Liệu] · Hỗ Trợ Đội</span>
+          <h3>/class trilieu</h3>
+          <ul class="stat-list">
+            <li>❤️ Máu: <span style="color:var(--red)">14 HP (7 tim)</span></li>
+            <li>⚔️ Sát thương: <span style="color:var(--red)">-45% DMG</span></li>
+            <li>💚 Nội tại: <span style="color:var(--green)">Hồi máu đội 12b</span> · +20% Tốc</li>
+          </ul>
+          <div class="skill-box">
+            <strong>⚡ Phép Màu Hồi Sinh (60s CD)</strong>
+            Hồi đầy 100% máu + xóa sạch hiệu ứng xấu + Hồi Phục II &amp; Hấp Thụ II cho cả đội trong 16 block!
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="worlds">
+      <div class="sec-head">
+        <h2>🌍 Lộ Trình 6 Tầng Thế Giới (World Progression Gate)</h2>
+        <p>Các chiều không gian được mở khóa tuần tự theo tiến độ hạ Boss của đội (lưu tiến trình trực tiếp trên server).</p>
+      </div>
+      <div class="timeline">
+        <div class="tier">
+          <div class="t-badge">Tầng 1</div>
+          <h4>Overworld</h4>
+          <p>Chọn <code class="cmd">/class</code>, cày cấp kỹ năng, nâng tầng Apotheosis (<code class="cmd">Ctrl+T</code>), săn Rồng Lửa &amp; Wroughtnaut.</p>
+        </div>
+        <div class="tier">
+          <div class="t-badge">Tầng 2</div>
+          <h4>The Nether</h4>
+          <p>Địa ngục mở rộng, quái trâu gấp đôi. Đối đầu <strong>Ignis</strong> &amp; <strong>Netherite Monstrosity</strong>.</p>
+        </div>
+        <div class="tier">
+          <div class="t-badge">Tầng 3</div>
+          <h4>Twilight Forest</h4>
+          <p>Hố nước 2x2 viền hoa + ném Kim Cương. Hạ <strong>Hydra</strong> để đoạt Hydra Trophy.</p>
+        </div>
+        <div class="tier">
+          <div class="t-badge">Tầng 4</div>
+          <h4>The Aether</h4>
+          <p>Khung Glowstone + Xô nước. Vượt Hầm Đồng, Đền Bạc (<strong>Valkyrie Queen</strong>), Đền Vàng &amp; Deep Aether.</p>
+        </div>
+        <div class="tier">
+          <div class="t-badge">Tầng 5</div>
+          <h4>Otherside</h4>
+          <p>Hạ <strong>Warden</strong> lấy Heart of the Deep kích hoạt cổng Ancient City xuống vực sâu.</p>
+        </div>
+        <div class="tier">
+          <div class="t-badge">Tầng 6 → End</div>
+          <h4>Starlight &amp; The End</h4>
+          <p>Chinh phục <strong>Eternal Starlight</strong> rồi gom đủ 9 Thánh Vật ghép 12 Mắt Ender mở The End!</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="bosses">
+      <div class="sec-head">
+        <h2>🐉 9 Siêu Cấp Boss &amp; Đại Chiến Ender Dragon 5.000.000 HP</h2>
+        <p>Công thức Eye of Ender thường đã bị khóa. Toàn bộ 9 Siêu Boss đều có Phase 2 Cuồng Nộ ở <strong>≤ 50% HP</strong>!</p>
+      </div>
+      <div class="boss-grid">
+        <div class="card boss-card">
+          <div class="boss-meta">1. The Nether · Cataclysm</div>
+          <h3>Ignis · Bạo Chúa Dung Nham</h3>
+          <p>Phase 2 bùng phát bão lửa Wither thiêu đốt cận chiến.</p>
+          <div class="relic">🔑 Thánh Vật: Ignitium Ingot</div>
+        </div>
+        <div class="card boss-card">
+          <div class="boss-meta">2. The Nether · Cataclysm</div>
+          <h3>Netherite Monstrosity</h3>
+          <p>Phase 2 đập đất tạo sóng chấn động hất tung &amp; làm chậm.</p>
+          <div class="relic">🔑 Thánh Vật: Monstrous Horn</div>
+        </div>
+        <div class="card boss-card">
+          <div class="boss-meta">3. Sunken City · Cataclysm</div>
+          <h3>The Leviathan</h3>
+          <p>Phase 2 phủ bóng tối &amp; giáng sét vực thẳm giữa lòng đại dương.</p>
+          <div class="relic">🔑 Thánh Vật: Abyssal Egg</div>
+        </div>
+        <div class="card boss-card">
+          <div class="boss-meta">4. Twilight Forest</div>
+          <h3>Hydra · Mãng Xà Ba Đầu</h3>
+          <p>Phase 2 tái tạo vảy rồng hồi máu &amp; phun mưa lửa liên hoàn.</p>
+          <div class="relic">🔑 Thánh Vật: Hydra Trophy</div>
+        </div>
+        <div class="card boss-card">
+          <div class="boss-meta">5. The Aether · Đền Bạc</div>
+          <h3>Valkyrie Queen</h3>
+          <p>Cần 10 Victory Medal để khiêu chiến; Phase 2 giáng thiên lôi đa mục tiêu.</p>
+          <div class="relic">🔑 Thánh Vật: Victory Medal</div>
+        </div>
+        <div class="card boss-card">
+          <div class="boss-meta">6. Ancient City / Otherside</div>
+          <h3>Warden · Kẻ Gác Đền</h3>
+          <p>Phase 2 tung Sonic Boom tầm xa &amp; che phủ tầm nhìn bóng tối.</p>
+          <div class="relic">🔑 Thánh Vật: Heart of the Deep</div>
+        </div>
+        <div class="card boss-card">
+          <div class="boss-meta">7. Overworld · Mowzie's Mobs</div>
+          <h3>Ferrous Wroughtnaut</h3>
+          <p>Chỉ nhận sát thương sau lưng khi rìu cắm đất; Phase 2 gây tê liệt địa chấn.</p>
+          <div class="relic">🔑 Thánh Vật: Wrought Helmet</div>
+        </div>
+        <div class="card boss-card">
+          <div class="boss-meta">8. Biển Băng · Aquamirae</div>
+          <h3>Captain Cornelia</h3>
+          <p>Phase 2 giải phóng bão tuyết đóng băng &amp; giảm tốc độ đánh cả đội.</p>
+          <div class="relic">🔑 Thánh Vật: Abyssal Amethyst</div>
+        </div>
+        <div class="card boss-card">
+          <div class="boss-meta">9. Overworld · Ice &amp; Fire CE</div>
+          <h3>Hỏa Long Cổ Đại</h3>
+          <p>Rồng khổng lồ với Phase 2 bão lửa &amp; sét rồng càn quét.</p>
+          <div class="relic">🔑 Thánh Vật: Fire Dragon Blood</div>
+        </div>
+      </div>
+
+      <div class="card dragon-banner">
+        <h3>👑 FINAL RAID: ENDER DRAGON — 5.000.000 HP (3 PHASE)</h3>
+        <p style="margin-top:4px;">Model 3D cánh rồng riêng, chữ hiển thị máu đổi màu qua từng giai đoạn:</p>
+        <div class="dragon-phases">
+          <div class="phase-item">
+            <b>Phase 1 &amp; 2 (100% → 33% HP)</b>
+            Mốc 66% gọi 6 Enderman Hộ Vệ &amp; giáng sét hư không; hơi thở rồng 1.21.1 liên hoàn.
+          </div>
+          <div class="phase-item">
+            <b>Phase 3 Cuồng Nộ (≤ 33% HP)</b>
+            Tăng tốc tung kỹ năng mỗi 3.5 giây. Dưới <strong>5% HP</strong> tự hồi 2% máu mỗi phút + khóa chiêu 1 đổi 1 (5p CD)!
+          </div>
+          <div class="phase-item">
+            <b>Đại Chiêu Cuối (1 HP · Bất Tử 20s)</b>
+            Gồng 10s → 5s cuối giáng sét dồn dập → nổ <em>Sonic Boom</em> xuyên giáp toàn đảo (không phá giáp, <strong style="color:var(--gold)">cầm sẵn Totem of Undying để sống!</strong>).
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="faq">
+      <div class="sec-head">
+        <h2>📘 Nhiệm Vụ FTB Quests &amp; Mẹo Chơi / Sửa Lỗi Nhanh</h2>
+        <p>Mở bảng nhiệm vụ trong game để theo dõi toàn bộ 9 Chương (60 nhiệm vụ tiếng Việt) + Rương Thưởng Ngẫu Nhiên.</p>
+      </div>
+      <div class="grid-2">
+        <div class="card">
+          <h3>📖 Hệ thống Chế Tạo &amp; Nâng Cấp Chính</h3>
+          <ul class="stat-list">
+            <li>• <strong>Apotheosis (<code class="cmd">Ctrl + T</code>):</strong> Tăng Tầng Thế Giới để rớt đồ Mythic &amp; Ngọc quý (chỉ số đã được cân bằng tránh one-shot boss).</li>
+            <li>• <strong>Iron's Spells &amp; Ars Nouveau:</strong> Đúc Cuộn Phép, ghép Glyph tự do trên Sách Phép để phối hợp với <code class="cmd">/class phapsu</code>.</li>
+            <li>• <strong>Ice &amp; Fire + Mystical Agriculture:</strong> Luyện thép rồng &amp; trồng tinh chất Supremium cho giai đoạn Late Game.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>🛠️ Khắc Phục Sự Cố Thường Gặp</h3>
+          <ul class="stat-list">
+            <li>• <strong>Lỗi <em>Server identity mismatch</em>:</strong> Kiểm tra lại đúng phiên bản <strong>Minecraft 1.21.1 + NeoForge 21.1.268 + AutoModpack 5.0.0-rc.11</strong>; nếu từng lưu địa chỉ cũ, xóa server trong Multiplayer và thêm lại <code class="cmd">sur.condanmc.online</code>.</li>
+            <li>• <strong>Quạt máy kêu to / nóng máy:</strong> Giới hạn Max Framerate bằng 60–90 FPS hoặc bật VSync, tắt Distant Horizons khi đứng AFK trong căn cứ.</li>
+            <li>• <strong>Lệnh hữu ích:</strong> <code class="cmd">/class</code> (chọn nghề), <code class="cmd">/skill</code> (tung chiêu), <code class="cmd">/ftbquests</code> (mở nhiệm vụ).</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      ConDanMC RPG Server (1.21.1 NeoForge) · Domain kết nối: <strong>sur.condanmc.online</strong> · Đồng bộ tự động bởi AutoModpack v5
+    </div>
+  </footer>
+
+  <script>
+    function copyDomain() {
+      var txt = document.getElementById('domainText').textContent;
+      navigator.clipboard.writeText(txt).then(function() {
+        var btn = document.getElementById('copyBtn');
+        btn.innerHTML = '✅ Đã copy: <code>' + txt + '</code>';
+        setTimeout(function() {
+          btn.innerHTML = '📋 Địa chỉ Server: <code id="domainText">' + txt + '</code>';
+        }, 2200);
+      });
+    }
+  </script>
 </body>
 </html>
