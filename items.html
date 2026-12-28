@@ -414,8 +414,8 @@
   <div id="toast" class="toast"></div>
 
   <script>
-    var ASSET_VER = '20261228_v4';
-    var META = { sheets: 4, cols: 64, tile: 16 };
+    var ASSET_VER = '20261228_v5';
+    var META = { sheets: 4, cols: 64, tile: 32, ext: 'webp' };
     var ITEMS = {}, TAGS = {}, RECIPES = [];
     var ALL_IDS = [], BY_OUT = {}, BY_IN = {}, BY_MOD = {}, HAS_REC = {};
     var FILTERED = [], PAGE = 0, PAGE_SIZE = 144;
@@ -536,7 +536,8 @@
         var xp = (col / denom * 100).toFixed(4);
         var yp = (row / denom * 100).toFixed(4);
         var bs = (META.cols * 100);
-        return '<span class="mc-ico" style="width:' + size + 'px;height:' + size + 'px;background-image:url(sprites/atlas_' + s + '.png?v=' + ASSET_VER + ');background-size:' + bs + '% ' + bs + '%;background-position:' + xp + '% ' + yp + '%;"></span>';
+        var ext = META.ext || 'webp';
+        return '<span class="mc-ico" style="width:' + size + 'px;height:' + size + 'px;background-image:url(sprites/atlas_' + s + '.' + ext + '?v=' + ASSET_VER + ');background-size:' + bs + '% ' + bs + '%;background-position:' + xp + '% ' + yp + '%;"></span>';
       }
       var txt = (info.vi || id || '?').slice(0, 2);
       return '<span class="mc-ico-fallback" style="width:' + size + 'px;height:' + size + 'px;">' + esc(txt) + '</span>';
@@ -1012,8 +1013,9 @@
         }
 
         document.getElementById('statsLabel').textContent =
-          ALL_IDS.length.toLocaleString() + ' vật phẩm · ' +
-          (META.icons || 0).toLocaleString() + ' ảnh thật · ' +
+          ALL_IDS.length.toLocaleString() + ' đồ · ' +
+          (META.icons3d || 0).toLocaleString() + ' khối 3D · ' +
+          (META.icons2d || 0).toLocaleString() + ' ảnh 2D · ' +
           RECIPES.length.toLocaleString() + ' công thức';
 
         var NS_RANK = {
@@ -1041,6 +1043,14 @@
         });
 
         FILTERED = ALL_IDS.slice();
+        var params = new URLSearchParams(location.search);
+        var qMod = params.get('mod');
+        if (qMod && BY_MOD[qMod]) {
+          document.getElementById('modSelect').value = qMod;
+          applyFilters();
+          if (FILTERED.length) selectItem(FILTERED[0], false);
+          return;
+        }
         var hash = '';
         try { hash = decodeURIComponent((location.hash || '').slice(1)); } catch (e) {}
         var def = ITEMS[hash] ? hash : (ITEMS['server:end_gate_key'] ? 'server:end_gate_key' : ALL_IDS[0]);
