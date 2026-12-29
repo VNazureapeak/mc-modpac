@@ -504,11 +504,15 @@ a.panel:hover { transform: translateY(-2px); border-color: var(--accent); text-d
   margin-top: auto;
   padding-top: 8px;
   display: flex;
+  flex-wrap: wrap;
   justify-content: space-between;
   align-items: center;
-  gap: 10px;
+  gap: 8px 10px;
   font-size: var(--text-sm);
 }
+.ore-foot .meta { min-width: 0; max-width: 100%; overflow-wrap: anywhere; }
+.ore-foot code { word-break: break-all; }
+.ore-foot a { white-space: nowrap; flex-shrink: 0; }
 
 /* Teacher Step Lessons */
 .lesson {
