@@ -3,149 +3,174 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ConDanMC RPG · Cẩm nang server NeoForge 1.21.1</title>
+  <title>Trang chủ · ConDanMC RPG</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=8" />
-  <script src="ui.js?v=8"></script>
+  <link rel="stylesheet" href="styles.css?v=9" />
+  <script src="ui.js?v=9"></script>
 </head>
 <body>
-  <header class="navbar">
-    <div class="nav-inner">
-      <a class="brand" href="index.html">ConDanMC <span>RPG</span></a>
-      <nav class="nav-links">
-        <a class="active" href="index.html">Trang chủ</a>
-        <a href="ngoc.html">Khảm ngọc</a>
-        <a href="phep.html">Phép thuật</a>
-        <a href="kynang.html">Kỹ năng &amp; Phím</a>
-        <a href="faq.html">Hỏi đáp</a>
+  <div class="dash-backdrop" id="dashBackdrop"></div>
+  <div class="app-shell">
+    <aside class="dash-sidebar" id="dashSidebar" aria-label="Menu điều hướng">
+      <a class="side-brand" href="index.html?v=9">
+        <div class="side-brand-title">ConDanMC <span>RPG</span></div>
+        <div class="side-brand-sub">NeoForge 1.21.1 · <code>sur.condanmc.online</code></div>
+      </a>
+      <nav class="side-nav">
+        <div class="side-group">Cẩm nang chính</div>
+        <a class="side-link active" href="index.html?v=9"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg><span>Tổng quan</span></a>
+        <a class="side-link" href="thegioi.html?v=9"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M3.6 9h16.8M3.6 15h16.8M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg><span>7 Thế giới & Mod</span></a>
+        <a class="side-link" href="quang.html?v=9"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 3h12l4 6-10 12L2 9z"/><path d="M2 9h20M12 21L8.5 9 12 3l3.5 6z"/></svg><span>Khoáng sản & Quặng</span></a>
+        <div class="side-group">Hệ thống chuyên sâu</div>
+        <a class="side-link" href="ngoc.html?v=9"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 19 8.5 16 20 8 20 5 8.5"/></svg><span>Khảm ngọc</span></a>
+        <a class="side-link" href="phep.html?v=9"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg><span>Phép thuật</span></a>
+        <a class="side-link" href="kynang.html?v=9"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg><span>Kỹ năng & Phím</span></a>
+        <div class="side-group">Tra cứu</div>
+        <a class="side-link" href="faq.html?v=9"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg><span>Hỏi đáp nhanh</span></a>
+        <a class="side-link" href="items.html?v=9"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg><span>Web JEI (3D & 2D)</span></a>
       </nav>
-      <a class="nav-cta" href="items.html?v=8">Mở Web JEI</a>
-    </div>
-  </header>
+      <div class="side-foot">
+        <button type="button" class="theme-btn" id="themeToggle">Giao diện: Sáng</button>
+      </div>
+    </aside>
 
-  <div class="hero">
-    <div class="hero-inner">
-      <h1>Chinh phục <span>ConDanMC RPG</span> từ bước đầu đến Rồng Cổ Đại</h1>
-      <p>Cẩm nang server NeoForge 1.21.1 tại <code>sur.condanmc.online</code>: cốt truyện 6 tầng thế giới, 9 Siêu Boss, phép thuật, khảm ngọc và Web JEI đầy đủ công thức.</p>
-      <a class="btn-primary" href="items.html?v=8">Mở Web JEI (3D &amp; 2D)</a>
+    <div class="dash-main">
+      <header class="dash-topbar">
+        <div class="topbar-left">
+          <button type="button" class="menu-toggle" id="menuToggle" aria-label="Mở menu" aria-expanded="false">☰</button>
+          <div class="topbar-titles">
+            <h1>Tổng quan Server RPG</h1>
+            <p class="top-sub">Lộ trình 7 thế giới, 9 Siêu Boss, Rồng 5M HP & 5 nghề RPG · sur.condanmc.online</p>
+          </div>
+        </div>
+        <a class="nav-cta" href="items.html?v=9">Mở Web JEI</a>
+      </header>
+      <nav class="toc-bar" aria-label="Mục lục nhanh">
+        <a href="#worlds-strip">7 Thế giới</a>
+        <a href="#bosses">Chìa Khóa &amp; 9 Siêu Boss</a>
+        <a href="#dragon">Rồng 5M HP</a>
+        <a href="#classes">5 nghề RPG</a>
+        <a href="#guides">Cẩm nang tách riêng</a>
+        <a href="#join">Cài đặt vào server</a>
+</nav>
+
+      <main class="wrap">
+        <section id="worlds-strip">
+          <h2>Lộ trình 7 Thế giới (Phiên bản RPG 1.21.1)</h2>
+          <p class="sec-sub">Thế giới mạnh dần theo từng ngày server vận hành (<code>/mobday</code>). Xem phân tích chi tiết từng mod, boss và vật phẩm tại <a href="thegioi.html?v=9">trang 7 Thế giới</a> và toàn bộ các loại quặng tại <a href="quang.html?v=9">trang Khoáng sản</a>.</p>
+          <div class="grid-3">
+            <a class="world-thumb" href="thegioi.html?v=9#overworld"><img src="images/world_overworld.webp?v=9" alt="Overworld" loading="lazy" /><div class="world-thumb-body"><h3>1. Overworld (Mở sẵn)</h3><p>Terralith, Mowzie's Mobs, Ice &amp; Fire, Aquamirae, 5 mod phép thuật &amp; ngọc.</p></div></a>
+            <a class="world-thumb" href="thegioi.html?v=9#nether"><img src="images/world_nether.webp?v=9" alt="The Nether" loading="lazy" /><div class="world-thumb-body"><h3>2. The Nether</h3><p>Yêu cầu Wrought Helmet hoặc Máu Rồng Lửa. Săn Ignis, Monstrosity &amp; quặng Iesnium.</p></div></a>
+            <a class="world-thumb" href="thegioi.html?v=9#twilight"><img src="images/world_twilight.webp?v=9" alt="Twilight Forest" loading="lazy" /><div class="world-thumb-body"><h3>3. Twilight Forest</h3><p>Hạ Ignis xong ném Kim Cương vào hồ hoa. Đấu Naga, Lich, Minoshroom, Hydra.</p></div></a>
+            <a class="world-thumb" href="thegioi.html?v=9#aether"><img src="images/world_aether.webp?v=9" alt="The Aether" loading="lazy" /><div class="world-thumb-body"><h3>4. The Aether &amp; Deep Aether</h3><p>Cổng Glowstone + nước. Đấu Valkyrie Queen và đào Zanite, Gravitite, Skyjade.</p></div></a>
+            <a class="world-thumb" href="thegioi.html?v=9#otherside"><img src="images/world_otherside.webp?v=9" alt="The Otherside" loading="lazy" /><div class="world-thumb-body"><h3>5. Deep Dark &amp; Otherside</h3><p>Deeper and Darker: hạ Warden mở cổng Ancient City, rèn giáp Warden &amp; farm mỏ Sculk.</p></div></a>
+            <a class="world-thumb" href="thegioi.html?v=9#starlight"><img src="images/world_starlight.webp?v=9" alt="Eternal Starlight" loading="lazy" /><div class="world-thumb-body"><h3>6. Eternal Starlight</h3><p>Mở khóa bởi Heart of the Deep. Săn Starlight Golem và quặng Tinh Không.</p></div></a>
+            <a class="world-thumb" href="thegioi.html?v=9#end"><img src="images/world_end.webp?v=9" alt="The End" loading="lazy" /><div class="world-thumb-body"><h3>7. The End · Rồng 5M HP</h3><p>Cần Chìa Khóa The End ghép từ 9 Thánh Vật. Nullscape, Enderitium &amp; Rồng 3 Phase.</p></div></a>
+          </div>
+          <div class="inline-links">
+            <a href="thegioi.html?v=9">Xem phân tích đầy đủ 7 Thế giới &amp; Mod →</a>
+            <a href="quang.html?v=9">Tra cứu toàn bộ 12 mod quặng &amp; công dụng →</a>
+          </div>
+        </section>
+
+        <section id="bosses">
+          <h2>Chìa Khóa The End &amp; 9 Siêu Boss</h2>
+          <p class="sec-sub">Công thức Mắt Ender thường vẫn mở để chế đồ mod và ném tìm Stronghold, nhưng bị chặn gắn vào khung cổng. Xếp đủ 9 Thánh Vật bất kỳ ô nào trên bàn 3×3 để ghép chìa khóa.</p>
+
+          <div class="recipe-stage">
+            <div class="grid-3x3">
+              <div class="rslot"><b>Ignitium Ingot</b><span>Ignis</span></div>
+              <div class="rslot"><b>Monstrous Horn</b><span>Monstrosity</span></div>
+              <div class="rslot"><b>Abyssal Egg</b><span>Leviathan</span></div>
+              <div class="rslot"><b>Hydra Trophy</b><span>Hydra</span></div>
+              <div class="rslot"><b>Victory Medal</b><span>Valkyrie Queen</span></div>
+              <div class="rslot"><b>Heart of the Deep</b><span>Warden</span></div>
+              <div class="rslot"><b>Wrought Helmet</b><span>Wroughtnaut</span></div>
+              <div class="rslot"><b>Abyssal Amethyst</b><span>Cornelia</span></div>
+              <div class="rslot"><b>Fire Dragon Blood</b><span>Rồng Lửa</span></div>
+            </div>
+            <div style="font-size:1.5rem;color:var(--accent);font-weight:700">→</div>
+            <div class="res-slot">
+              <b>Chìa Khóa The End</b>
+              <div class="meta">Chuột phải khung cổng tại Stronghold<br>tự động điền kín 12 ô và mở cổng.</div>
+              <div class="inline-links" style="justify-content:center;margin-top:10px"><a href="items.html?v=9#server:end_gate_key">Xem công thức</a></div>
+            </div>
+          </div>
+
+          <div class="tbl-wrap">
+            <table>
+              <thead><tr><th>Boss</th><th>Vị trí &amp; vật phẩm tìm</th><th>Cách triệu hồi / lấy đồ</th><th>Thánh vật rơi</th></tr></thead>
+              <tbody>
+                <tr><td><strong>Ignis</strong></td><td>Nether · <code>flame_eye</code></td><td>Đặt Burning Ashes lên Altar of Fire ở Burning Arena</td><td><code>Ignitium Ingot</code></td></tr>
+                <tr><td><strong>Netherite Monstrosity</strong></td><td>Nether · <code>monstrous_eye</code></td><td>Có sẵn ở Soul Blacksmith, lại gần tự thức tỉnh</td><td><code>Monstrous Horn</code></td></tr>
+                <tr><td><strong>The Leviathan</strong></td><td>Đáy biển sâu · <code>abyss_eye</code></td><td>Dùng Abyssal Sacrifice vào Altar of the Abyss ở Sunken City</td><td><code>Abyssal Egg</code></td></tr>
+                <tr><td><strong>Hydra</strong></td><td>Twilight Forest · Fire Swamp</td><td>Hạ Naga, Lich, ăn Meef Stroganoff mở khóa đầm lầy lửa</td><td><code>Hydra Trophy</code></td></tr>
+                <tr><td><strong>Valkyrie Queen</strong></td><td>The Aether · Silver Dungeon</td><td>Hạ Valkyrie thường gom đủ 10 Victory Medal rồi thách đấu</td><td><code>Victory Medal</code></td></tr>
+                <tr><td><strong>Warden</strong></td><td>Ancient City (Y ≈ -51)</td><td>Kích hoạt Sculk Shrieker tự nhiên 4 lần</td><td><code>Heart of the Deep</code></td></tr>
+                <tr><td><strong>Ferrous Wroughtnaut</strong></td><td>Overworld ngầm · <code>wrought_chamber</code></td><td>Né cú bổ rìu kẹt đất rồi vòng ra chém sau lưng</td><td><code>Wrought Helmet</code></td></tr>
+                <tr><td><strong>Captain Cornelia</strong></td><td>Biển băng Ice Maze</td><td>Thổi kèn Shell Horn tại Ice Maze để gọi boss</td><td><code>Abyssal Amethyst</code></td></tr>
+                <tr><td><strong>Rồng Lửa</strong></td><td>Tổ rồng / hang ngầm Ice &amp; Fire</td><td>Hạ xong cầm bình thủy tinh trống chuột phải xác lấy máu trước khi lột xương</td><td><code>Fire Dragon Blood</code></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section id="dragon">
+          <h2>Rồng Ender Cổ Đại (5.000.000 HP, 3 Phase)</h2>
+          <p class="sec-sub">Trùm cuối tại The End đòi hỏi cả nhóm phối hợp đủ vai trò Tank, DPS và Trị Liệu.</p>
+          <div class="grid-3">
+            <div class="panel"><h3>Phase 1 &amp; 2 (100% đến 33%)</h3><p>Phá hết trụ End Crystal trước. Khi xuống dưới 66% HP, tên boss đổi màu, tăng tốc độ tung cầu lửa và sét xung kích.</p></div>
+            <div class="panel"><h3>Phase 3 (dưới 33% HP)</h3><p>Boss bước vào trạng thái cuồng nộ. Khi còn dưới 5% HP, mỗi 1 phút tự hồi lại 2% máu (hồi chiêu 5 phút).</p></div>
+            <div class="panel"><h3>Đại chiêu cuối (1 HP)</h3><p>Bất tử 20 giây, gồng 10 giây rồi giáng 5 giây sét liên tục cùng Sonic Boom toàn đấu trường. Bắt buộc cầm Totem of Undying.</p></div>
+          </div>
+        </section>
+
+        <section id="classes">
+          <h2>5 nghề RPG đã cân bằng</h2>
+          <p class="sec-sub">Chọn lần đầu miễn phí bằng <code>/class &lt;nghề&gt;</code>, đổi nghề khác cần Thẻ Đổi Nghề. Khi vào giao tranh gõ <code>/sk</code> để kích hoạt chiêu chủ động.</p>
+          <div class="tbl-wrap">
+            <table>
+              <thead><tr><th>Nghề</th><th>Chỉ số</th><th>Kỹ năng chủ động (<code>/sk</code>)</th><th>Hồi chiêu</th></tr></thead>
+              <tbody>
+                <tr><td><strong>Kị Sĩ</strong> (<code>kysi</code>)</td><td>30 HP · +8 Giáp · +4 Tough · -20% DMG · -15% tốc</td><td>Khiên Thánh: Kháng ST IV &amp; Hấp Thụ IV bản thân, bảo hộ đồng đội 10 block</td><td>1p30s</td></tr>
+                <tr><td><strong>Kiếm Sĩ</strong> (<code>kiemsi</code>)</td><td>22 HP · +2 Giáp · +30% DMG · -5% tốc</td><td>Huyết Nộ: Sức Mạnh II, Đào Nhanh II, Tốc Độ I (≤50% máu: Str III &amp; hồi 4 HP)</td><td>3p</td></tr>
+                <tr><td><strong>Pháp Sư</strong> (<code>phapsu</code>)</td><td>12 HP (6 tim) · -3 Giáp · +40% DMG</td><td>Thiên Thạch Sấm Sét: Sét 5 quái (35 DMG phép) + buff +70% DMG trong 3s</td><td>2p</td></tr>
+                <tr><td><strong>Cung Thủ</strong> (<code>cungthu</code>)</td><td>18 HP · -2 Giáp · +25% DMG · +10% tốc</td><td>Bậc Thầy Né Tránh: Lướt gió, Tốc Độ III (5s), Nhảy Cao II (5s), Kháng ST II (3s)</td><td>2p</td></tr>
+                <tr><td><strong>Trị Liệu</strong> (<code>trilieu</code>)</td><td>16 HP · -2 Giáp · -20% DMG · +25% tốc · Aura 10b</td><td>Phép Màu Hồi Sinh (10b): Xóa hiệu ứng hại, Hồi Phục III (13s), Hấp Thụ I (15s), Str II (12s), Kháng Cự I (14s)</td><td>3p</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section id="guides">
+          <h2>Cẩm nang từng mảng tách riêng</h2>
+          <p class="sec-sub">Mỗi hệ thống được tách ra thành một trang hướng dẫn từng bước độc lập, không chồng chéo giữa các mod.</p>
+          <div class="grid-3">
+            <a class="panel" href="thegioi.html?v=9"><h3>7 Thế giới &amp; Mod</h3><p>Phân tích từng mod đang chạy tại Overworld, Nether, Twilight, Aether, Otherside, Starlight và The End.</p></a>
+            <a class="panel" href="quang.html?v=9"><h3>Khoáng sản &amp; Quặng</h3><p>Toàn bộ quặng từ 12 mod: độ sâu đào, cuốc yêu cầu, cơ chế ẩn (Iesnium, Gravitite) và công dụng chế đồ.</p></a>
+            <a class="panel" href="ngoc.html?v=9"><h3>Khảm ngọc &amp; Đồ Mythic</h3><p>Quy trình Apotheosis từ mở <code>Ctrl+T</code>, đập Bụi Ngọc, tách đồ, nâng ngọc, đục lỗ đến đập dòng Mythic.</p></a>
+            <a class="panel" href="phep.html?v=9"><h3>Phép thuật &amp; Sách phép</h3><p>Hướng dẫn từng bước 4 hệ riêng: Iron's Spells, Ars Nouveau, Occultism và RPG Series.</p></a>
+            <a class="panel" href="kynang.html?v=9"><h3>Kỹ năng &amp; Sửa trùng phím</h3><p>Tách rõ 3 nhánh kỹ năng và hướng dẫn gỡ sạch trùng phím bằng nút Show Conflicts.</p></a>
+            <a class="panel" href="items.html?v=9"><h3>Web JEI Toàn Năng</h3><p>13.674 vật phẩm kèm icon 3D/2D thật và 11.620 công thức từ mọi bàn chế tạo, vạc và nghi lễ.</p></a>
+          </div>
+        </section>
+
+        <section id="join">
+          <h2>Cài đặt và vào server</h2>
+          <p class="sec-sub">Toàn bộ 159 mod client và gói Việt hóa được đồng bộ tự động qua AutoModpack v5.</p>
+          <div class="grid-3">
+            <div class="panel"><h3>Bước 1: Cài NeoForge 1.21.1</h3><p>Tạo hồ sơ Minecraft 1.21.1 với NeoForge trên launcher của bạn, khuyến nghị cấp 6 đến 8 GB RAM.</p></div>
+            <div class="panel"><h3>Bước 2: Thêm AutoModpack v5</h3><p>Đặt đúng một file <code>automodpack-5.0.0-rc.11.jar</code> vào thư mục <code>mods/</code> rồi khởi động game.</p></div>
+            <div class="panel"><h3>Bước 3: Kết nối &amp; Đăng nhập</h3><p>Vào địa chỉ <code>sur.condanmc.online</code>, chờ tải xong rồi restart game 1 lần. Lần đầu vào gõ <code>/register &lt;mật_khẩu&gt; &lt;mật_khẩu&gt;</code>, các lần sau gõ <code>/login &lt;mật_khẩu&gt;</code>.</p></div>
+          </div>
+        </section>
+      </main>
+
+      <footer>ConDanMC RPG · NeoForge 1.21.1 · Chơi tại <code>sur.condanmc.online</code> · <a href="thegioi.html?v=9">7 Thế giới</a> · <a href="quang.html?v=9">Khoáng sản</a> · <a href="items.html?v=9">Web JEI</a></footer>
     </div>
   </div>
 
-  <nav class="toc-bar" aria-label="Mục lục nhanh">
-    <a href="#story">6 tầng thế giới</a>
-    <a href="#bosses">Chìa Khóa &amp; 9 Siêu Boss</a>
-    <a href="#dragon">Rồng 5M HP</a>
-    <a href="#classes">5 nghề RPG</a>
-    <a href="#guides">Trang hướng dẫn riêng</a>
-    <a href="#join">Cài đặt vào server</a>
-  </nav>
-
-  <main class="wrap">
-    <section id="story">
-      <h2>Hành trình 6 tầng thế giới</h2>
-      <p class="sec-sub">Thế giới mạnh dần theo từng ngày server vận hành (<code>/mobday</code>). Cổng The End đã bị phong ấn, cần gom đủ 9 Thánh Vật Siêu Boss để ghép Chìa Khóa.</p>
-      <div class="grid-3">
-        <div class="panel"><h3>Overworld</h3><p>Chọn nghề <code>/class</code>, nâng cây kỹ năng <code>K</code>, săn Ferrous Wroughtnaut, Captain Cornelia và Rồng Lửa Ice &amp; Fire.</p></div>
-        <div class="panel"><h3>The Nether</h3><p>Xây khung Obsidian + Bật lửa. Mở tầng thế giới <code>Ctrl+T</code> và hạ 2 boss Cataclysm: Ignis cùng Netherite Monstrosity.</p></div>
-        <div class="panel"><h3>Twilight Forest</h3><p>Đào hố nước 2×2×1, trồng hoa quanh viền rồi ném 1 Kim Cương xuống nước. Hạ Naga, Lich, Minoshroom rồi tới Hydra.</p></div>
-        <div class="panel"><h3>The Aether</h3><p>Xây khung cổng bằng Glowstone rồi đổ nước vào trong. Gom đủ 10 Victory Medal trong Silver Dungeon để đấu Valkyrie Queen.</p></div>
-        <div class="panel"><h3>Deep Dark &amp; Otherside</h3><p>Hạ Warden ở Ancient City lấy Heart of the Deep, kích hoạt khung đá trung tâm mở cổng sang The Otherside.</p></div>
-        <div class="panel"><h3>Eternal Starlight &amp; The End</h3><p>Khám phá chiều ánh sao, sau đó ghép Chìa Khóa The End mở thẳng cổng đối đầu Ender Dragon 5.000.000 HP (3 Phase).</p></div>
-      </div>
-    </section>
-
-    <section id="bosses">
-      <h2>Chìa Khóa The End &amp; 9 Siêu Boss</h2>
-      <p class="sec-sub">Công thức Mắt Ender thường vẫn mở để chế đồ mod và ném tìm Stronghold, nhưng bị chặn gắn vào khung cổng. Xếp đủ 9 Thánh Vật bất kỳ ô nào trên bàn 3×3 để ghép chìa khóa.</p>
-
-      <div class="recipe-stage">
-        <div class="grid-3x3">
-          <div class="rslot"><b>Ignitium Ingot</b><span>Ignis</span></div>
-          <div class="rslot"><b>Monstrous Horn</b><span>Monstrosity</span></div>
-          <div class="rslot"><b>Abyssal Egg</b><span>Leviathan</span></div>
-          <div class="rslot"><b>Hydra Trophy</b><span>Hydra</span></div>
-          <div class="rslot"><b>Victory Medal</b><span>Valkyrie Queen</span></div>
-          <div class="rslot"><b>Heart of the Deep</b><span>Warden</span></div>
-          <div class="rslot"><b>Wrought Helmet</b><span>Wroughtnaut</span></div>
-          <div class="rslot"><b>Abyssal Amethyst</b><span>Cornelia</span></div>
-          <div class="rslot"><b>Fire Dragon Blood</b><span>Rồng Lửa</span></div>
-        </div>
-        <div style="font-size:1.5rem;color:var(--accent);font-weight:700">→</div>
-        <div class="res-slot">
-          <b>Chìa Khóa The End</b>
-          <div class="meta">Chuột phải khung cổng tại Stronghold<br>tự động điền kín 12 ô và mở cổng.</div>
-          <div class="inline-links" style="justify-content:center;margin-top:10px"><a href="items.html?v=8#server:end_gate_key">Xem công thức</a></div>
-        </div>
-      </div>
-
-      <div class="tbl-wrap">
-        <table>
-          <thead><tr><th>Boss</th><th>Vị trí &amp; vật phẩm tìm</th><th>Cách triệu hồi / lấy đồ</th><th>Thánh vật rơi</th></tr></thead>
-          <tbody>
-            <tr><td><strong>Ignis</strong></td><td>Nether · <code>flame_eye</code></td><td>Đặt Burning Ashes lên Altar of Fire ở Burning Arena</td><td><code>Ignitium Ingot</code></td></tr>
-            <tr><td><strong>Netherite Monstrosity</strong></td><td>Nether · <code>monstrous_eye</code></td><td>Có sẵn ở Soul Blacksmith, lại gần tự thức tỉnh</td><td><code>Monstrous Horn</code></td></tr>
-            <tr><td><strong>The Leviathan</strong></td><td>Đáy biển sâu · <code>abyss_eye</code></td><td>Dùng Abyssal Sacrifice vào Altar of the Abyss ở Sunken City</td><td><code>Abyssal Egg</code></td></tr>
-            <tr><td><strong>Hydra</strong></td><td>Twilight Forest · Fire Swamp</td><td>Hạ Naga, Lich, ăn Meef Stroganoff mở khóa đầm lầy lửa</td><td><code>Hydra Trophy</code></td></tr>
-            <tr><td><strong>Valkyrie Queen</strong></td><td>The Aether · Silver Dungeon</td><td>Hạ Valkyrie thường gom đủ 10 Victory Medal rồi thách đấu</td><td><code>Victory Medal</code></td></tr>
-            <tr><td><strong>Warden</strong></td><td>Ancient City (Y ≈ -51)</td><td>Kích hoạt Sculk Shrieker tự nhiên 4 lần</td><td><code>Heart of the Deep</code></td></tr>
-            <tr><td><strong>Ferrous Wroughtnaut</strong></td><td>Overworld · <code>wrought_chamber</code></td><td>Né cú bổ rìu kẹt đất rồi vòng ra chém sau lưng</td><td><code>Wrought Helmet</code></td></tr>
-            <tr><td><strong>Captain Cornelia</strong></td><td>Biển băng Ice Maze</td><td>Thổi kèn Shell Horn tại Ice Maze để gọi boss</td><td><code>Abyssal Amethyst</code></td></tr>
-            <tr><td><strong>Rồng Lửa</strong></td><td>Tổ rồng / hang ngầm Ice &amp; Fire</td><td>Hạ xong cầm bình thủy tinh trống chuột phải xác lấy máu trước khi lột xương</td><td><code>Fire Dragon Blood</code></td></tr>
-          </tbody>
-        </table>
-      </div>
-    </section>
-
-    <section id="dragon">
-      <h2>Rồng Ender Cổ Đại (5.000.000 HP, 3 Phase)</h2>
-      <p class="sec-sub">Trùm cuối tại The End đòi hỏi cả nhóm phối hợp đủ vai trò Tank, DPS và Trị Liệu.</p>
-      <div class="grid-3">
-        <div class="panel"><h3>Phase 1 &amp; 2 (100% đến 33%)</h3><p>Phá hết trụ End Crystal trước. Khi xuống dưới 66% HP, tên boss đổi màu, tăng tốc độ tung cầu lửa và sét xung kích.</p></div>
-        <div class="panel"><h3>Phase 3 (dưới 33% HP)</h3><p>Boss bước vào trạng thái cuồng nộ. Khi còn dưới 5% HP, mỗi 1 phút tự hồi lại 2% máu (hồi chiêu 5 phút).</p></div>
-        <div class="panel"><h3>Đại chiêu cuối (1 HP)</h3><p>Bất tử 20 giây, gồng 10 giây rồi giáng 5 giây sét liên tục cùng Sonic Boom toàn đấu trường. Bắt buộc cầm Totem of Undying.</p></div>
-      </div>
-    </section>
-
-    <section id="classes">
-      <h2>5 nghề RPG đã cân bằng</h2>
-      <p class="sec-sub">Chọn lần đầu miễn phí bằng <code>/class &lt;nghề&gt;</code>, đổi nghề khác cần Thẻ Đổi Nghề. Khi vào giao tranh gõ <code>/sk</code> để kích hoạt chiêu chủ động.</p>
-      <div class="tbl-wrap">
-        <table>
-          <thead><tr><th>Nghề</th><th>Chỉ số</th><th>Kỹ năng chủ động (<code>/sk</code>)</th><th>Hồi chiêu</th></tr></thead>
-          <tbody>
-            <tr><td><strong>Kị Sĩ</strong> (<code>kysi</code>)</td><td>30 HP · +8 Giáp · +4 Tough · -20% DMG · -15% tốc</td><td>Khiên Thánh: Kháng ST IV &amp; Hấp Thụ IV bản thân, bảo hộ đồng đội 10 block</td><td>1p30s</td></tr>
-            <tr><td><strong>Kiếm Sĩ</strong> (<code>kiemsi</code>)</td><td>22 HP · +2 Giáp · +30% DMG · -5% tốc</td><td>Huyết Nộ: Sức Mạnh II, Đào Nhanh II, Tốc Độ I (≤50% máu: Str III &amp; hồi 4 HP)</td><td>3p</td></tr>
-            <tr><td><strong>Pháp Sư</strong> (<code>phapsu</code>)</td><td>12 HP (6 tim) · -3 Giáp · +40% DMG</td><td>Thiên Thạch Sấm Sét: Sét 5 quái (35 DMG phép) + buff +70% DMG trong 3s</td><td>2p</td></tr>
-            <tr><td><strong>Cung Thủ</strong> (<code>cungthu</code>)</td><td>18 HP · -2 Giáp · +25% DMG · +10% tốc</td><td>Bậc Thầy Né Tránh: Lướt gió, Tốc Độ III (5s), Nhảy Cao II (5s), Kháng ST II (3s)</td><td>2p</td></tr>
-            <tr><td><strong>Trị Liệu</strong> (<code>trilieu</code>)</td><td>16 HP · -2 Giáp · -20% DMG · +25% tốc · Aura 10b</td><td>Phép Màu Hồi Sinh (10b): Xóa hiệu ứng hại, Hồi Phục III (13s), Hấp Thụ I (15s), Str II (12s), Kháng Cự I (14s)</td><td>3p</td></tr>
-          </tbody>
-        </table>
-      </div>
-    </section>
-
-    <section id="guides">
-      <h2>Học nhanh từng mảng tách riêng</h2>
-      <p class="sec-sub">Mỗi hệ thống được tách ra thành một trang hướng dẫn từng bước độc lập, không chồng chéo giữa các mod.</p>
-      <div class="grid-3">
-        <a class="panel" href="ngoc.html" style="text-decoration:none"><h3>Khảm ngọc &amp; Đồ Mythic</h3><p>Quy trình Apotheosis từ mở <code>Ctrl+T</code>, đập Bụi Ngọc, tách đồ, nâng ngọc, đục lỗ đến đập dòng Mythic.</p></a>
-        <a class="panel" href="phep.html" style="text-decoration:none"><h3>Phép thuật &amp; Sách phép</h3><p>Hướng dẫn từng bước 4 hệ riêng: Iron's Spells, Ars Nouveau, Occultism và RPG Series.</p></a>
-        <a class="panel" href="kynang.html" style="text-decoration:none"><h3>Kỹ năng &amp; Sửa trùng phím</h3><p>Tách rõ 3 nhánh kỹ năng và hướng dẫn gỡ sạch trùng phím bằng nút Show Conflicts.</p></a>
-      </div>
-    </section>
-
-    <section id="join">
-      <h2>Cài đặt và vào server</h2>
-      <p class="sec-sub">Toàn bộ 159 mod và gói Việt hóa được đồng bộ tự động qua AutoModpack v5.</p>
-      <div class="grid-3">
-        <div class="panel"><h3>Bước 1: Cài NeoForge 1.21.1</h3><p>Tạo hồ sơ Minecraft 1.21.1 với NeoForge trên launcher của bạn, khuyến nghị cấp 6 đến 8 GB RAM.</p></div>
-        <div class="panel"><h3>Bước 2: Thêm AutoModpack v5</h3><p>Đặt đúng một file <code>automodpack-5.0.0-rc.11.jar</code> vào thư mục <code>mods/</code> rồi khởi động game.</p></div>
-        <div class="panel"><h3>Bước 3: Kết nối máy chủ</h3><p>Thêm địa chỉ <code>sur.condanmc.online</code>, chờ game tự tải xong mod và Việt hóa, sau đó khởi động lại game một lần.</p></div>
-      </div>
-    </section>
-  </main>
-
-  <footer>ConDanMC RPG · NeoForge 1.21.1 · Tham gia tại <code>sur.condanmc.online</code> · <a href="items.html?v=8">Web JEI</a> · <a href="faq.html">Hỏi đáp nhanh</a></footer>
 </body>
 </html>

@@ -3,23 +3,32 @@
   try { saved = localStorage.getItem('condanmc_theme'); } catch (e) {}
   if (saved === 'light') document.documentElement.setAttribute('data-theme', 'light');
 
+  window.CDMC_ASSET_VER = '20261229_v9';
+  window.CDMC_SPRITE = function (sp, size, meta) {
+    var sz = size || 32;
+    if (!Array.isArray(sp) || sp.length < 3) {
+      return '<span class="mc-ico" style="width:' + sz + 'px;height:' + sz + 'px"></span>';
+    }
+    var cols = (meta && meta.cols) || 64;
+    var ext = (meta && meta.ext) || 'webp';
+    var denom = Math.max(1, cols - 1);
+    var xp = (sp[1] / denom * 100).toFixed(4);
+    var yp = (sp[2] / denom * 100).toFixed(4);
+    var bs = cols * 100;
+    return '<span class="mc-ico" style="width:' + sz + 'px;height:' + sz + 'px;background-image:url(sprites/atlas_' + sp[0] + '.' + ext + '?v=' + window.CDMC_ASSET_VER + ');background-size:' + bs + '% ' + bs + '%;background-position:' + xp + '% ' + yp + '%;"></span>';
+  };
+
   function updateBtn(btn) {
     if (!btn) return;
     var isLight = document.documentElement.getAttribute('data-theme') === 'light';
-    btn.textContent = isLight ? 'Tối' : 'Sáng';
+    btn.textContent = isLight ? 'Giao diện: Tối' : 'Giao diện: Sáng';
     btn.setAttribute('aria-label', isLight ? 'Chuyển sang giao diện tối' : 'Chuyển sang giao diện sáng');
   }
 
   document.addEventListener('DOMContentLoaded', function () {
-    // 1. Inject clean Light/Dark reading toggle into navbar
-    var nav = document.querySelector('.nav-inner');
-    var cta = nav && nav.querySelector('.nav-cta');
-    if (nav) {
-      var right = document.createElement('div');
-      right.className = 'nav-right';
-      var btn = document.createElement('button');
-      btn.type = 'button';
-      btn.className = 'theme-btn';
+    // 1. Theme toggle in sidebar footer
+    var btn = document.getElementById('themeToggle');
+    if (btn) {
       updateBtn(btn);
       btn.addEventListener('click', function () {
         var next = document.documentElement.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
@@ -28,12 +37,28 @@
         try { localStorage.setItem('condanmc_theme', next); } catch (e) {}
         updateBtn(btn);
       });
-      right.appendChild(btn);
-      if (cta) right.appendChild(cta);
-      nav.appendChild(right);
     }
 
-    // 2. Back-to-top button
+    // 2. Mobile drawer navigation
+    var sidebar = document.getElementById('dashSidebar');
+    var backdrop = document.getElementById('dashBackdrop');
+    var toggle = document.getElementById('menuToggle');
+    function setDrawer(open) {
+      if (!sidebar || !backdrop) return;
+      sidebar.classList.toggle('open', open);
+      backdrop.classList.toggle('open', open);
+      if (toggle) toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    }
+    if (toggle) toggle.addEventListener('click', function () { setDrawer(!sidebar.classList.contains('open')); });
+    if (backdrop) backdrop.addEventListener('click', function () { setDrawer(false); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') setDrawer(false); });
+    if (sidebar) {
+      sidebar.querySelectorAll('a').forEach(function (a) {
+        a.addEventListener('click', function () { setDrawer(false); });
+      });
+    }
+
+    // 3. Back-to-top button
     var btt = document.createElement('button');
     btt.type = 'button';
     btt.className = 'btt-btn';
@@ -45,7 +70,7 @@
       btt.classList.toggle('show', window.scrollY > 420);
     }, { passive: true });
 
-    // 3. Click-to-copy for server address & commands
+    // 4. Click-to-copy for server address & commands
     var toast = document.createElement('div');
     toast.className = 'copy-toast';
     document.body.appendChild(toast);

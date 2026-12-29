@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>7 Thế giới & Mod · ConDanMC RPG</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css?v=9" />
+  <script src="ui.js?v=9"></script>
+</head>
+<body>
+  <div class="dash-backdrop" id="dashBackdrop"></div>
+  <div class="app-shell">
+    <aside class="dash-sidebar" id="dashSidebar" aria-label="Menu điều hướng">
+      <a class="side-brand" href="index.html?v=9">
+        <div class="side-brand-title">ConDanMC <span>RPG</span></div>
+        <div class="side-brand-sub">NeoForge 1.21.1 · <code>sur.condanmc.online</code></div>
+      </a>
+      <nav class="side-nav">
+        <div class="side-group">Cẩm nang chính</div>
+        <a class="side-link" href="index.html?v=9"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg><span>Tổng quan</span></a>
+        <a class="side-link active" href="thegioi.html?v=9"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M3.6 9h16.8M3.6 15h16.8M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg><span>7 Thế giới & Mod</span></a>
+        <a class="side-link" href="quang.html?v=9"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 3h12l4 6-10 12L2 9z"/><path d="M2 9h20M12 21L8.5 9 12 3l3.5 6z"/></svg><span>Khoáng sản & Quặng</span></a>
+        <div class="side-group">Hệ thống chuyên sâu</div>
+        <a class="side-link" href="ngoc.html?v=9"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 19 8.5 16 20 8 20 5 8.5"/></svg><span>Khảm ngọc</span></a>
+        <a class="side-link" href="phep.html?v=9"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg><span>Phép thuật</span></a>
+        <a class="side-link" href="kynang.html?v=9"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg><span>Kỹ năng & Phím</span></a>
+        <div class="side-group">Tra cứu</div>
+        <a class="side-link" href="faq.html?v=9"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg><span>Hỏi đáp nhanh</span></a>
+        <a class="side-link" href="items.html?v=9"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg><span>Web JEI (3D & 2D)</span></a>
+      </nav>
+      <div class="side-foot">
+        <button type="button" class="theme-btn" id="themeToggle">Giao diện: Sáng</button>
+      </div>
+    </aside>
+
+    <div class="dash-main">
+      <header class="dash-topbar">
+        <div class="topbar-left">
+          <button type="button" class="menu-toggle" id="menuToggle" aria-label="Mở menu" aria-expanded="false">☰</button>
+          <div class="topbar-titles">
+            <h1>7 Thế giới & Phân tích Mod</h1>
+            <p class="top-sub">Phân tích từng mod đang chạy, boss mở khóa, và vật phẩm cốt lõi mỗi chiều không gian</p>
+          </div>
+        </div>
+        <a class="nav-cta" href="items.html?v=9">Mở Web JEI</a>
+      </header>
+
+      <main class="wrap">
+        <section>
+          <div class="controls">
+            <input id="worldSearch" type="search" placeholder="Lọc nhanh theo tên mod, boss hoặc vật phẩm (vd: Cataclysm, Dragon, Gravitite, Iesnium)..." />
+          </div>
+          <div class="seg-tabs" id="worldTabs">
+            <button class="seg-tab active" data-w="all">Tất cả 7 thế giới</button>
+            <button class="seg-tab" data-w="overworld">1. Overworld</button>
+            <button class="seg-tab" data-w="nether">2. Nether</button>
+            <button class="seg-tab" data-w="twilight">3. Twilight Forest</button>
+            <button class="seg-tab" data-w="aether">4. Aether</button>
+            <button class="seg-tab" data-w="otherside">5. Otherside</button>
+            <button class="seg-tab" data-w="starlight">6. Eternal Starlight</button>
+            <button class="seg-tab" data-w="end">7. The End</button>
+          </div>
+          <div id="worldsRoot"><p class="meta">Đang tải dữ liệu 7 thế giới...</p></div>
+        </section>
+      </main>
+
+      <footer>ConDanMC RPG · NeoForge 1.21.1 · Chơi tại <code>sur.condanmc.online</code> · <a href="thegioi.html?v=9">7 Thế giới</a> · <a href="quang.html?v=9">Khoáng sản</a> · <a href="items.html?v=9">Web JEI</a></footer>
+    </div>
+  </div>
+  <script>
+    var WORLDS = [], META = {}, ACTIVE_W = 'all';
+    function esc(s){ return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+    function syncHashTab(){
+      var h = (location.hash || '').replace('#', '').trim();
+      var valid = ['overworld','nether','twilight','aether','otherside','starlight','end'];
+      if (valid.indexOf(h) !== -1) {
+        ACTIVE_W = h;
+        document.querySelectorAll('#worldTabs .seg-tab').forEach(function(b){
+          b.classList.toggle('active', b.getAttribute('data-w') === h);
+        });
+      }
+    }
+    function renderWorlds(){
+      var q = (document.getElementById('worldSearch').value || '').trim().toLowerCase();
+      var list = WORLDS.filter(function(w){
+        if (!q && ACTIVE_W !== 'all' && w.id !== ACTIVE_W) return false;
+        if (q) {
+          var hay = (w.name + ' ' + w.en + ' ' + w.unlock + ' ' + w.portal + ' ' +
+            w.mods.map(function(m){ return m.name + ' ' + m.role; }).join(' ') + ' ' +
+            w.bosses.join(' ') + ' ' +
+            w.items.map(function(it){ return it.id + ' ' + it.vi + ' ' + it.en + ' ' + it.role + ' ' + it.desc; }).join(' ')).toLowerCase();
+          if (hay.indexOf(q) === -1) return false;
+        }
+        return true;
+      });
+      var root = document.getElementById('worldsRoot');
+      if (!list.length) {
+        root.innerHTML = '<div class="panel"><p class="meta">Không tìm thấy thế giới / mod phù hợp từ khóa.</p></div>';
+        return;
+      }
+      root.innerHTML = list.map(function(w){
+        var modsHtml = w.mods.map(function(m){
+          return '<li><strong>' + esc(m.name) + ':</strong> ' + esc(m.role) + '</li>';
+        }).join('');
+        var bossesHtml = w.bosses.map(function(b){
+          return '<li>' + esc(b) + '</li>';
+        }).join('');
+        var itemsHtml = w.items.map(function(it){
+          return '<a class="witem-card" href="items.html?v=9#' + encodeURIComponent(it.id) + '">' +
+            '<div class="sprite-box">' + window.CDMC_SPRITE(it.sp, 34, META) + '</div>' +
+            '<div class="witem-info">' +
+              '<div class="witem-title">' + esc(it.vi) + (it.en ? ' <span class="meta">(' + esc(it.en) + ')</span>' : '') + '</div>' +
+              '<div class="witem-role">' + esc(it.role) + '</div>' +
+              '<div class="witem-desc">' + esc(it.desc) + '</div>' +
+            '</div></a>';
+        }).join('');
+        return '<article class="world-card" id="' + esc(w.id) + '">' +
+          '<div class="world-banner">' +
+            '<img src="' + esc(w.image) + '?v=9" alt="' + esc(w.name) + '" loading="lazy" />' +
+            '<div class="world-banner-scrim">' +
+              '<div class="world-banner-step">Tầng ' + esc(w.step) + ' / 7 · ' + esc(w.en) + '</div>' +
+              '<h2 class="world-banner-title">' + esc(w.name) + '</h2>' +
+            '</div>' +
+          '</div>' +
+          '<div class="world-body">' +
+            '<div class="world-meta-grid">' +
+              '<div class="world-meta-box"><div class="world-meta-label">Điều kiện mở khóa trên server</div><p>' + esc(w.unlock) + '</p></div>' +
+              '<div class="world-meta-box"><div class="world-meta-label">Cách mở cổng &amp; vào thế giới</div><p>' + esc(w.portal) + '</p></div>' +
+            '</div>' +
+            '<div class="world-split">' +
+              '<div><h3>Các mod hoạt động tại ' + esc(w.en) + '</h3><ul class="mod-list-clean">' + modsHtml + '</ul></div>' +
+              '<div><h3>Boss &amp; Mục tiêu chính</h3><ul class="mod-list-clean">' + bossesHtml + '</ul><div class="inline-links"><a href="quang.html?v=9#' + esc(w.id) + '">Xem khoáng sản vùng này →</a></div></div>' +
+            '</div>' +
+            '<h3>Vật phẩm &amp; Thánh vật cốt lõi (bấm để xem công thức JEI)</h3>' +
+            '<div class="witem-grid" style="margin-top:10px">' + itemsHtml + '</div>' +
+          '</div>' +
+        '</article>';
+      }).join('');
+    }
+    document.getElementById('worldTabs').addEventListener('click', function(ev){
+      var b = ev.target.closest('.seg-tab'); if (!b) return;
+      ACTIVE_W = b.getAttribute('data-w');
+      document.querySelectorAll('#worldTabs .seg-tab').forEach(function(x){ x.classList.remove('active'); });
+      b.classList.add('active');
+      renderWorlds();
+    });
+    document.getElementById('worldSearch').addEventListener('input', renderWorlds);
+    window.addEventListener('hashchange', function(){ syncHashTab(); renderWorlds(); });
+    fetch('worlds_ores_data.json?v=9', {cache:'no-store'}).then(function(r){ return r.json(); }).then(function(d){
+      META = d.meta || {};
+      WORLDS = d.worlds || [];
+      syncHashTab();
+      renderWorlds();
+    });
+  </script>
+</body>
+</html>

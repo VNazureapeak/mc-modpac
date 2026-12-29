@@ -7,39 +7,63 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=8" />
-  <script src="ui.js?v=8"></script>
+  <link rel="stylesheet" href="styles.css?v=9" />
+  <script src="ui.js?v=9"></script>
 </head>
 <body>
-  <header class="navbar">
-    <div class="nav-inner">
-      <a class="brand" href="index.html">ConDanMC <span>RPG</span></a>
-      <nav class="nav-links">
-        <a href="index.html">Trang chủ</a>
-        <a href="ngoc.html">Khảm ngọc</a>
-        <a href="phep.html">Phép thuật</a>
-        <a href="kynang.html">Kỹ năng &amp; Phím</a>
-        <a class="active" href="faq.html">Hỏi đáp</a>
+  <div class="dash-backdrop" id="dashBackdrop"></div>
+  <div class="app-shell">
+    <aside class="dash-sidebar" id="dashSidebar" aria-label="Menu điều hướng">
+      <a class="side-brand" href="index.html?v=9">
+        <div class="side-brand-title">ConDanMC <span>RPG</span></div>
+        <div class="side-brand-sub">NeoForge 1.21.1 · <code>sur.condanmc.online</code></div>
+      </a>
+      <nav class="side-nav">
+        <div class="side-group">Cẩm nang chính</div>
+        <a class="side-link" href="index.html?v=9"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg><span>Tổng quan</span></a>
+        <a class="side-link" href="thegioi.html?v=9"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M3.6 9h16.8M3.6 15h16.8M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg><span>7 Thế giới & Mod</span></a>
+        <a class="side-link" href="quang.html?v=9"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 3h12l4 6-10 12L2 9z"/><path d="M2 9h20M12 21L8.5 9 12 3l3.5 6z"/></svg><span>Khoáng sản & Quặng</span></a>
+        <div class="side-group">Hệ thống chuyên sâu</div>
+        <a class="side-link" href="ngoc.html?v=9"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 19 8.5 16 20 8 20 5 8.5"/></svg><span>Khảm ngọc</span></a>
+        <a class="side-link" href="phep.html?v=9"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg><span>Phép thuật</span></a>
+        <a class="side-link" href="kynang.html?v=9"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg><span>Kỹ năng & Phím</span></a>
+        <div class="side-group">Tra cứu</div>
+        <a class="side-link active" href="faq.html?v=9"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg><span>Hỏi đáp nhanh</span></a>
+        <a class="side-link" href="items.html?v=9"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg><span>Web JEI (3D & 2D)</span></a>
       </nav>
-      <a class="nav-cta" href="items.html?v=8">Mở Web JEI</a>
+      <div class="side-foot">
+        <button type="button" class="theme-btn" id="themeToggle">Giao diện: Sáng</button>
+      </div>
+    </aside>
+
+    <div class="dash-main">
+      <header class="dash-topbar">
+        <div class="topbar-left">
+          <button type="button" class="menu-toggle" id="menuToggle" aria-label="Mở menu" aria-expanded="false">☰</button>
+          <div class="topbar-titles">
+            <h1>Hỏi đáp nhanh</h1>
+            <p class="top-sub">20 câu hỏi trọng tâm nhất khi chơi server ConDanMC RPG</p>
+          </div>
+        </div>
+        <a class="nav-cta" href="items.html?v=9">Mở Web JEI</a>
+      </header>
+
+      <main class="wrap">
+        <section>
+          <p class="sec-sub">Chỉ giữ lại <span id="tot">20</span> câu hay hỏi nhất về server. Giải thích chi tiết từng vật phẩm và công thức đã nằm trong <a href="items.html?v=9">Web JEI</a>.</p>
+          <div id="faqList"></div>
+        </section>
+      </main>
+
+      <footer>ConDanMC RPG · NeoForge 1.21.1 · Chơi tại <code>sur.condanmc.online</code> · <a href="thegioi.html?v=9">7 Thế giới</a> · <a href="quang.html?v=9">Khoáng sản</a> · <a href="items.html?v=9">Web JEI</a></footer>
     </div>
-  </header>
-
-  <main class="wrap" style="padding-top:36px">
-    <h1 style="margin:0 0 8px;font-size:clamp(1.8rem,3.5vw,2.5rem);letter-spacing:-0.03em">Hỏi đáp nhanh</h1>
-    <p class="sec-sub">Chỉ giữ lại <span id="tot">20</span> câu hay hỏi nhất về server. Toàn bộ giải thích vật phẩm và công thức chi tiết đã nằm trong <a href="items.html?v=8">Web JEI</a>.</p>
-    <div id="faqList"></div>
-  </main>
-
-  <footer>ConDanMC RPG · <a href="index.html">Trang chủ</a> · <a href="items.html?v=8">Web JEI</a></footer>
-
+  </div>
   <script>
-    function esc(s){return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
-    function fmt(s){return esc(s).replace(/\*\*([^*]+)\*\*/g,'<strong style="color:#eef1f4">$1</strong>').replace(/`([^`]+)`/g,'<code>$1</code>');}
-    fetch('faq_data.json?v=20261229_v6',{cache:'no-store'}).then(function(r){return r.json();}).then(function(d){
-      var arr=d.items||[]; document.getElementById('tot').textContent=arr.length;
-      document.getElementById('faqList').innerHTML=arr.map(function(f,i){
-        return '<details class="qa"'+(i<2?' open':'')+'><summary>'+esc(f.q)+'</summary><div class="ans">'+fmt(f.a)+(f.i?'<div style="margin-top:8px"><a href="items.html?v=8#'+encodeURIComponent(f.i)+'">Xem trong Web JEI</a></div>':'')+'</div></details>';
+    function esc(s){ return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+    fetch('faq_data.json?v=20261229_v9',{cache:'no-store'}).then(function(r){return r.json();}).then(function(d){
+      var list=d.faqs||[]; document.getElementById('tot').textContent=list.length;
+      document.getElementById('faqList').innerHTML=list.map(function(f,i){
+        return '<details class="qa"'+(i<2?' open':'')+'><summary><span>'+esc(f.q)+'</span></summary><div class="ans">'+esc(f.a)+'</div></details>';
       }).join('');
     });
   </script>

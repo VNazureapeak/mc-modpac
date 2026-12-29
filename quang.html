@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Khoáng sản & Quặng · ConDanMC RPG</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css?v=9" />
+  <script src="ui.js?v=9"></script>
+</head>
+<body>
+  <div class="dash-backdrop" id="dashBackdrop"></div>
+  <div class="app-shell">
+    <aside class="dash-sidebar" id="dashSidebar" aria-label="Menu điều hướng">
+      <a class="side-brand" href="index.html?v=9">
+        <div class="side-brand-title">ConDanMC <span>RPG</span></div>
+        <div class="side-brand-sub">NeoForge 1.21.1 · <code>sur.condanmc.online</code></div>
+      </a>
+      <nav class="side-nav">
+        <div class="side-group">Cẩm nang chính</div>
+        <a class="side-link" href="index.html?v=9"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg><span>Tổng quan</span></a>
+        <a class="side-link" href="thegioi.html?v=9"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M3.6 9h16.8M3.6 15h16.8M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg><span>7 Thế giới & Mod</span></a>
+        <a class="side-link active" href="quang.html?v=9"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 3h12l4 6-10 12L2 9z"/><path d="M2 9h20M12 21L8.5 9 12 3l3.5 6z"/></svg><span>Khoáng sản & Quặng</span></a>
+        <div class="side-group">Hệ thống chuyên sâu</div>
+        <a class="side-link" href="ngoc.html?v=9"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 19 8.5 16 20 8 20 5 8.5"/></svg><span>Khảm ngọc</span></a>
+        <a class="side-link" href="phep.html?v=9"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg><span>Phép thuật</span></a>
+        <a class="side-link" href="kynang.html?v=9"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg><span>Kỹ năng & Phím</span></a>
+        <div class="side-group">Tra cứu</div>
+        <a class="side-link" href="faq.html?v=9"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg><span>Hỏi đáp nhanh</span></a>
+        <a class="side-link" href="items.html?v=9"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg><span>Web JEI (3D & 2D)</span></a>
+      </nav>
+      <div class="side-foot">
+        <button type="button" class="theme-btn" id="themeToggle">Giao diện: Sáng</button>
+      </div>
+    </aside>
+
+    <div class="dash-main">
+      <header class="dash-topbar">
+        <div class="topbar-left">
+          <button type="button" class="menu-toggle" id="menuToggle" aria-label="Mở menu" aria-expanded="false">☰</button>
+          <div class="topbar-titles">
+            <h1>Khoáng sản & Toàn bộ Quặng</h1>
+            <p class="top-sub">Đầy đủ 12 mod quặng: độ sâu đào, điều kiện đặc biệt và công dụng chế đồ</p>
+          </div>
+        </div>
+        <a class="nav-cta" href="items.html?v=9">Mở Web JEI</a>
+      </header>
+
+      <main class="wrap">
+        <section>
+          <p class="sec-sub">Tổng hợp <strong id="oreCount">0</strong> dòng quặng đại diện cho toàn bộ <strong>12 mod khoáng sản</strong> đang chạy trên server. Có sẵn hình quặng 3D/2D thật, độ sâu đào, điều kiện đặc biệt và công dụng chế đồ.</p>
+          <div class="controls">
+            <input id="oreSearch" type="search" placeholder="Tìm tên quặng, thế giới, mod hoặc công dụng (vd: Iesnium, Gravitite, Mithril, giáp Warden, Altar)..." />
+          </div>
+          <div class="seg-tabs" id="oreTabs">
+            <button class="seg-tab active" data-w="all">Tất cả thế giới</button>
+            <button class="seg-tab" data-w="overworld">Overworld</button>
+            <button class="seg-tab" data-w="nether">The Nether</button>
+            <button class="seg-tab" data-w="aether">The Aether</button>
+            <button class="seg-tab" data-w="otherside">The Otherside</button>
+            <button class="seg-tab" data-w="starlight">Eternal Starlight</button>
+            <button class="seg-tab" data-w="end_tw">Twilight &amp; The End</button>
+          </div>
+          <div class="ore-grid" id="oreGrid"><p class="meta">Đang tải danh sách khoáng sản...</p></div>
+        </section>
+      </main>
+
+      <footer>ConDanMC RPG · NeoForge 1.21.1 · Chơi tại <code>sur.condanmc.online</code> · <a href="thegioi.html?v=9">7 Thế giới</a> · <a href="quang.html?v=9">Khoáng sản</a> · <a href="items.html?v=9">Web JEI</a></footer>
+    </div>
+  </div>
+  <script>
+    var ORES = [], META = {}, ACTIVE_W = 'all';
+    function esc(s){ return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+    function syncOreHash(){
+      var h = (location.hash || '').replace('#', '').trim();
+      var map = {overworld:'overworld', nether:'nether', aether:'aether', otherside:'otherside', starlight:'starlight', end:'end_tw', twilight:'end_tw'};
+      if (map[h]) {
+        ACTIVE_W = map[h];
+        document.querySelectorAll('#oreTabs .seg-tab').forEach(function(b){
+          b.classList.toggle('active', b.getAttribute('data-w') === ACTIVE_W);
+        });
+      }
+    }
+    function renderOres(){
+      var q = (document.getElementById('oreSearch').value || '').trim().toLowerCase();
+      var list = ORES.filter(function(o){
+        if (ACTIVE_W === 'end_tw') {
+          if (o.world !== 'end' && o.world !== 'twilight') return false;
+        } else if (ACTIVE_W !== 'all' && o.world !== ACTIVE_W) {
+          return false;
+        }
+        if (q) {
+          var hay = (o.vi + ' ' + o.en + ' ' + o.id + ' ' + o.result_vi + ' ' + o.world_label + ' ' + o.mod + ' ' + o.tier + ' ' + o.where + ' ' + o.special + ' ' + o.uses).toLowerCase();
+          if (hay.indexOf(q) === -1) return false;
+        }
+        return true;
+      });
+      document.getElementById('oreCount').textContent = list.length;
+      var grid = document.getElementById('oreGrid');
+      if (!list.length) {
+        grid.innerHTML = '<div class="panel"><p class="meta">Không có quặng nào khớp bộ lọc.</p></div>';
+        return;
+      }
+      grid.innerHTML = list.map(function(o){
+        var same = o.result_id === o.id;
+        return '<article class="ore-card">' +
+          '<div class="ore-head">' +
+            '<div class="sprite-box">' + window.CDMC_SPRITE(o.sp, 34, META) + '</div>' +
+            (same ? '' : '<span style="color:var(--accent);font-weight:700">→</span><div class="sprite-box">' + window.CDMC_SPRITE(o.result_sp, 32, META) + '</div>') +
+            '<div class="ore-names">' +
+              '<div class="ore-vi">' + esc(o.vi) + '</div>' +
+              '<div class="ore-sub">' + esc(o.world_label) + ' · ' + esc(o.mod) + ' · Bậc ' + esc(o.tier) + '</div>' +
+            '</div>' +
+          '</div>' +
+          '<div class="ore-rows">' +
+            '<div><b>Nơi tìm:</b> ' + esc(o.where) + '</div>' +
+            '<div><b>Lưu ý khai thác:</b> ' + esc(o.special) + '</div>' +
+            '<div><b>Tác dụng:</b> ' + esc(o.uses) + '</div>' +
+          '</div>' +
+          '<div class="ore-foot">' +
+            '<span class="meta">Thu được: <strong>' + esc(o.result_vi) + '</strong></span>' +
+            '<a href="items.html?v=9#' + encodeURIComponent(o.result_id) + '">Công thức JEI →</a>' +
+          '</div>' +
+        '</article>';
+      }).join('');
+    }
+    document.getElementById('oreTabs').addEventListener('click', function(ev){
+      var b = ev.target.closest('.seg-tab'); if (!b) return;
+      ACTIVE_W = b.getAttribute('data-w');
+      document.querySelectorAll('#oreTabs .seg-tab').forEach(function(x){ x.classList.remove('active'); });
+      b.classList.add('active');
+      renderOres();
+    });
+    document.getElementById('oreSearch').addEventListener('input', renderOres);
+    window.addEventListener('hashchange', function(){ syncOreHash(); renderOres(); });
+    fetch('worlds_ores_data.json?v=9', {cache:'no-store'}).then(function(r){ return r.json(); }).then(function(d){
+      META = d.meta || {};
+      ORES = d.ores || [];
+      syncOreHash();
+      renderOres();
+    });
+  </script>
+</body>
+</html>
