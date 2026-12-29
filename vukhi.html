@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vũ khí & Giáp · ConDanMC RPG</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css?v=10" />
+  <script src="ui.js?v=10"></script>
+</head>
+<body>
+  <div class="dash-backdrop" id="dashBackdrop"></div>
+  <div class="app-shell">
+    <aside class="dash-sidebar" id="dashSidebar" aria-label="Menu điều hướng">
+      <a class="side-brand" href="index.html?v=10">
+        <div class="side-brand-title">ConDanMC <span>RPG</span></div>
+        <div class="side-brand-sub">NeoForge 1.21.1 · <code>sur.condanmc.online</code></div>
+      </a>
+      <nav class="side-nav">
+        <div class="side-group">Cẩm nang chính</div>
+        <a class="side-link" href="index.html?v=10"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg><span>Tổng quan</span></a>
+        <a class="side-link" href="thegioi.html?v=10"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M3.6 9h16.8M3.6 15h16.8M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg><span>7 Thế giới & Mod</span></a>
+        <a class="side-link" href="quang.html?v=10"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 3h12l4 6-10 12L2 9z"/><path d="M2 9h20M12 21L8.5 9 12 3l3.5 6z"/></svg><span>Khoáng sản & Quặng</span></a>
+        <a class="side-link active" href="vukhi.html?v=10"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14.5 17.5 3 6V3h3l11.5 11.5"/><path d="M13 19l6-6"/><path d="M16 16l4 4"/><path d="M19 21l2-2"/></svg><span>Vũ khí & Giáp</span></a>
+        <div class="side-group">Hệ thống chuyên sâu</div>
+        <a class="side-link" href="ngoc.html?v=10"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 19 8.5 16 20 8 20 5 8.5"/></svg><span>Khảm ngọc & 23 Gem</span></a>
+        <a class="side-link" href="phep.html?v=10"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg><span>Phép thuật</span></a>
+        <a class="side-link" href="kynang.html?v=10"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg><span>Kỹ năng & Nghề</span></a>
+        <a class="side-link" href="phim.html?v=10"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="6" width="20" height="12" rx="2"/><path d="M6 10h.01M10 10h.01M14 10h.01M18 10h.01M8 14h8"/></svg><span>Phím bấm & Trùng phím</span></a>
+        <div class="side-group">Tra cứu</div>
+        <a class="side-link" href="faq.html?v=10"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg><span>Hỏi đáp nhanh</span></a>
+        <a class="side-link" href="items.html?v=10"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg><span>Web JEI (3D & 2D)</span></a>
+      </nav>
+      <div class="side-foot">
+        <button type="button" class="theme-btn" id="themeToggle">Giao diện: Sáng</button>
+      </div>
+    </aside>
+
+    <div class="dash-main">
+      <header class="dash-topbar">
+        <div class="topbar-left">
+          <button type="button" class="menu-toggle" id="menuToggle" aria-label="Mở menu" aria-expanded="false">☰</button>
+          <div class="topbar-titles">
+            <h1>Vũ khí có Kỹ năng & Bộ Giáp đặc trưng</h1>
+            <p class="top-sub">Tổng hợp kiếm/búa có chiêu thức riêng và bộ giáp Ignitium, Cursium, Warden, Stratus...</p>
+          </div>
+        </div>
+        <a class="nav-cta" href="items.html?v=10">Mở Web JEI</a>
+      </header>
+      <nav class="toc-bar" aria-label="Mục lục nhanh">
+        <a href="#weapons-sec">Vũ khí có kỹ năng (<span id="wCnt">30</span>)</a>
+        <a href="#armors-sec">Bộ giáp đặc trưng (<span id="aCnt">14</span>)</a>
+</nav>
+
+      <main class="wrap">
+        <section>
+          <p class="sec-sub">Vũ khí và giáp của các mod RPG đều có kỹ năng chủ động/bị động riêng. Một số chiêu kích hoạt bằng <strong>Chuột phải / giữ Chuột phải</strong>, số khác dùng phím riêng của mod (<code>Simply Swords Ability</code>, <code>Cataclysm Ability</code>, <code>Stratus Dash</code> — xem chi tiết ở <a href="phim.html?v=10">trang Phím bấm</a>).</p>
+          <div class="controls">
+            <input id="gearSearch" type="search" placeholder="Tìm tên vũ khí, bộ giáp, mod hoặc hiệu ứng kỹ năng (vd: Ignitium, Brimstone, hút máu, sét)..." />
+          </div>
+          <div class="seg-tabs" id="gearTabs">
+            <button class="seg-tab active" data-f="all">Tất cả</button>
+            <button class="seg-tab" data-f="simplyswords">Simply Swords</button>
+            <button class="seg-tab" data-f="cataclysm">Cataclysm</button>
+            <button class="seg-tab" data-f="legendary">Legendary Monsters</button>
+            <button class="seg-tab" data-f="world_boss">Boss Thế giới</button>
+            <button class="seg-tab" data-f="magic">Phép thuật &amp; Giáp đặc biệt</button>
+          </div>
+        </section>
+
+        <section id="weapons-sec">
+          <h2>Vũ khí có kỹ năng đặc biệt</h2>
+          <div class="ore-grid" id="weaponsGrid"><p class="meta">Đang tải danh sách vũ khí...</p></div>
+        </section>
+
+        <section id="armors-sec">
+          <h2>Bộ giáp đặc trưng &amp; Hiệu ứng riêng</h2>
+          <div class="ore-grid" id="armorsGrid"><p class="meta">Đang tải danh sách giáp...</p></div>
+        </section>
+      </main>
+
+      <footer>ConDanMC RPG · NeoForge 1.21.1 · Chơi tại <code>sur.condanmc.online</code> · <a href="vukhi.html?v=10">Vũ khí &amp; Giáp</a> · <a href="ngoc.html?v=10">23 Gem</a> · <a href="phim.html?v=10">Chỉnh phím</a> · <a href="items.html?v=10">Web JEI</a></footer>
+    </div>
+  </div>
+  <script>
+    var WEAPONS = [], ARMORS = [], META = {}, FILTER_CAT = 'all';
+    function esc(s){ return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+    function renderGearList(list, elId){
+      var el = document.getElementById(elId);
+      if (!list.length) {
+        el.innerHTML = '<div class="panel"><p class="meta">Không có món nào khớp bộ lọc.</p></div>';
+        return;
+      }
+      el.innerHTML = list.map(function(g){
+        return '<article class="ore-card">' +
+          '<div class="ore-head">' +
+            '<div class="sprite-box">' + window.CDMC_SPRITE(g.sp, 34, META) + '</div>' +
+            '<div class="ore-names">' +
+              '<div class="ore-vi">' + esc(g.vi) + (g.en && g.en !== g.vi ? ' <span class="meta">(' + esc(g.en) + ')</span>' : '') + '</div>' +
+              '<div class="ore-sub">' + esc(g.mod) + '</div>' +
+            '</div>' +
+          '</div>' +
+          '<div class="ore-rows">' +
+            '<div><b>Kích hoạt:</b> ' + esc(g.trigger) + '</div>' +
+            '<div><b>Kỹ năng / Hiệu ứng:</b> ' + esc(g.skill) + '</div>' +
+          '</div>' +
+          '<div class="ore-foot">' +
+            '<span class="meta"><code>' + esc(g.id) + '</code></span>' +
+            '<a href="items.html?v=10#' + encodeURIComponent(g.id) + '">Công thức JEI →</a>' +
+          '</div>' +
+        '</article>';
+      }).join('');
+    }
+    function applyGearFilter(){
+      var q = (document.getElementById('gearSearch').value || '').trim().toLowerCase();
+      function filt(arr){
+        return arr.filter(function(g){
+          if (FILTER_CAT !== 'all' && g.cat !== FILTER_CAT) return false;
+          if (q) {
+            var hay = (g.vi + ' ' + g.en + ' ' + g.id + ' ' + g.mod + ' ' + g.trigger + ' ' + g.skill).toLowerCase();
+            if (hay.indexOf(q) === -1) return false;
+          }
+          return true;
+        });
+      }
+      var w = filt(WEAPONS), a = filt(ARMORS);
+      document.getElementById('wCnt').textContent = w.length;
+      document.getElementById('aCnt').textContent = a.length;
+      renderGearList(w, 'weaponsGrid');
+      renderGearList(a, 'armorsGrid');
+    }
+    document.getElementById('gearTabs').addEventListener('click', function(ev){
+      var b = ev.target.closest('.seg-tab'); if (!b) return;
+      FILTER_CAT = b.getAttribute('data-f');
+      document.querySelectorAll('#gearTabs .seg-tab').forEach(function(x){ x.classList.remove('active'); });
+      b.classList.add('active');
+      applyGearFilter();
+    });
+    document.getElementById('gearSearch').addEventListener('input', applyGearFilter);
+    fetch('gear_gems_data.json?v=10', {cache:'no-store'}).then(function(r){ return r.json(); }).then(function(d){
+      META = d.meta || {};
+      WEAPONS = d.weapons || [];
+      ARMORS = d.armors || [];
+      applyGearFilter();
+    });
+  </script>
+</body>
+</html>

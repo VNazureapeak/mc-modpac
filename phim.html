@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Phím bấm & Trùng phím · ConDanMC RPG</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css?v=10" />
+  <script src="ui.js?v=10"></script>
+</head>
+<body>
+  <div class="dash-backdrop" id="dashBackdrop"></div>
+  <div class="app-shell">
+    <aside class="dash-sidebar" id="dashSidebar" aria-label="Menu điều hướng">
+      <a class="side-brand" href="index.html?v=10">
+        <div class="side-brand-title">ConDanMC <span>RPG</span></div>
+        <div class="side-brand-sub">NeoForge 1.21.1 · <code>sur.condanmc.online</code></div>
+      </a>
+      <nav class="side-nav">
+        <div class="side-group">Cẩm nang chính</div>
+        <a class="side-link" href="index.html?v=10"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg><span>Tổng quan</span></a>
+        <a class="side-link" href="thegioi.html?v=10"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M3.6 9h16.8M3.6 15h16.8M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg><span>7 Thế giới & Mod</span></a>
+        <a class="side-link" href="quang.html?v=10"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 3h12l4 6-10 12L2 9z"/><path d="M2 9h20M12 21L8.5 9 12 3l3.5 6z"/></svg><span>Khoáng sản & Quặng</span></a>
+        <a class="side-link" href="vukhi.html?v=10"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14.5 17.5 3 6V3h3l11.5 11.5"/><path d="M13 19l6-6"/><path d="M16 16l4 4"/><path d="M19 21l2-2"/></svg><span>Vũ khí & Giáp</span></a>
+        <div class="side-group">Hệ thống chuyên sâu</div>
+        <a class="side-link" href="ngoc.html?v=10"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 19 8.5 16 20 8 20 5 8.5"/></svg><span>Khảm ngọc & 23 Gem</span></a>
+        <a class="side-link" href="phep.html?v=10"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg><span>Phép thuật</span></a>
+        <a class="side-link" href="kynang.html?v=10"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg><span>Kỹ năng & Nghề</span></a>
+        <a class="side-link active" href="phim.html?v=10"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="6" width="20" height="12" rx="2"/><path d="M6 10h.01M10 10h.01M14 10h.01M18 10h.01M8 14h8"/></svg><span>Phím bấm & Trùng phím</span></a>
+        <div class="side-group">Tra cứu</div>
+        <a class="side-link" href="faq.html?v=10"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg><span>Hỏi đáp nhanh</span></a>
+        <a class="side-link" href="items.html?v=10"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg><span>Web JEI (3D & 2D)</span></a>
+      </nav>
+      <div class="side-foot">
+        <button type="button" class="theme-btn" id="themeToggle">Giao diện: Sáng</button>
+      </div>
+    </aside>
+
+    <div class="dash-main">
+      <header class="dash-topbar">
+        <div class="topbar-left">
+          <button type="button" class="menu-toggle" id="menuToggle" aria-label="Mở menu" aria-expanded="false">☰</button>
+          <div class="topbar-titles">
+            <h1>Phím bấm thuận tay & Sửa trùng phím</h1>
+            <p class="top-sub">Giải đáp nút lướt R, lăn Z, bảng phím 0 trùng và tra cứu 298 phím mod</p>
+          </div>
+        </div>
+        <a class="nav-cta" href="items.html?v=10">Mở Web JEI</a>
+      </header>
+      <nav class="toc-bar" aria-label="Mục lục nhanh">
+        <a href="#rz-explain">2 nút Lướt R &amp; Lăn Z</a>
+        <a href="#ergo">Bảng phím thuận tay (0 trùng)</a>
+        <a href="#howto-fix">Cách chỉnh phím Controlling</a>
+        <a href="#allkeys">Tra cứu 298 phím mod</a>
+</nav>
+
+      <main class="wrap">
+        <section id="rz-explain">
+          <h2>Giải đáp 2 nút Lướt (R) và Lăn (Z)</h2>
+          <p class="sec-sub">Hai động tác né đòn này đến từ <strong>2 mod khác nhau</strong> chạy song song trong server:</p>
+          <div class="grid-2">
+            <div class="lesson">
+              <div class="lesson-head"><span class="lesson-title">Nút R — Lướt nhanh (Roll / Dash)</span><span class="lesson-step">Mod: Combat Roll</span></div>
+              <p>Đẩy nhân vật lướt nhanh về hướng đang đi kèm thanh hồi stamina ở góc màn hình. Phù hợp để né chiêu diện rộng của Rồng hoặc boss.</p>
+              <div class="note-warn"><strong>Vì sao hay bị trùng?</strong> Mặc định <code>R</code> cũng là nút <strong>Bánh xe phép Iron's Spells</strong> (và nút xem công thức JEI khi mở túi). Khuyên đổi Combat Roll sang <code>Left Alt</code> hoặc <code>V</code>/<code>Chuột hông</code>!</div>
+            </div>
+            <div class="lesson">
+              <div class="lesson-head"><span class="lesson-title">Nút Z — Lăn né (Dodge Roll)</span><span class="lesson-step">Mod: Block Factory's Bosses</span></div>
+              <p>Thực hiện động tác nhào lộn lăn về phía trước với <strong>tư thế miễn nhiễm khoảnh khắc</strong> để lách qua đòn vung rìu/kiếm của boss (tìm trong cài đặt với từ khóa <code>Dodge Roll</code>).</p>
+              <div class="note-ok"><strong>Mẹo:</strong> Bạn có thể giữ nguyên <code>Z</code> cho <em>Dodge Roll</em> vì ngón áp út bấm rất gọn, hoặc tắt bớt 1 trong 2 nếu không quen dùng cả 2 kiểu né.</div>
+            </div>
+          </div>
+        </section>
+
+        <section id="ergo">
+          <h2>Bảng bố trí phím thuận tay (Không trùng nhau)</h2>
+          <p class="sec-sub">Gợi ý sắp xếp toàn bộ cụm phím chiến đấu quanh tay trái (<code>WASD</code>) để không bao giờ bấm nhầm hay bị trùng giữa 159 mod:</p>
+          <div class="tbl-wrap">
+            <table>
+              <thead><tr><th>Nhóm</th><th>Chức năng &amp; Mod</th><th>Phím khuyên dùng</th><th>Từ khóa tìm trong Phím tắt</th></tr></thead>
+              <tbody>
+                <tr><td><strong>Né đòn</strong></td><td>Lướt nhanh (Combat Roll)</td><td><code>Left Alt</code> (hoặc <code>Chuột hông</code>)</td><td><code>Roll</code> (mục Combat Roll)</td></tr>
+                <tr><td><strong>Né đòn</strong></td><td>Lăn nhào về trước (Block Factory's Bosses)</td><td><code>Z</code> (giữ mặc định)</td><td><code>Dodge Roll</code></td></tr>
+                <tr><td><strong>Vũ khí</strong></td><td>Kỹ năng vũ khí Simply Swords (tay chính / phụ)</td><td><code>X</code> / <code>Shift + X</code></td><td><code>Use Mainhand Weapon Ability</code></td></tr>
+                <tr><td><strong>Giáp</strong></td><td>Chiêu Mũ / Áo / Ủng Cataclysm (Ignitium, Cursium...)</td><td><code>H</code> · <code>G</code> · <code>N</code></td><td><code>Cataclysm</code></td></tr>
+                <tr><td><strong>Giáp</strong></td><td>Chiêu Giáp Legendary Monsters / Stratus Dash / Gravitite</td><td><code>U</code> (khi không mở túi) hoặc <code>Left Ctrl + Space</code></td><td><code>Legendary Monsters</code> · <code>Stratus Dash</code> · <code>Gravitite Jump</code></td></tr>
+                <tr><td><strong>Phép thuật</strong></td><td>Iron's Spells: Chọn phép / Tung phép</td><td><code>R</code> (chọn) / <code>V</code> (tung)</td><td><code>Spell Wheel</code> · <code>Cast Selected</code></td></tr>
+                <tr><td><strong>Phép thuật</strong></td><td>Ars Nouveau: Ghép phép / Đổi khe / Ma thú</td><td><code>C</code> · <code>[ ]</code> (hoặc cuộn)</td><td><code>Open Book</code> · <code>Ars Nouveau</code></td></tr>
+                <tr><td><strong>Tăng sức mạnh</strong></td><td>World Tiers (Apotheosis) &amp; Cây kỹ năng (Pufferfish)</td><td><code>Ctrl + T</code> · <code>K</code></td><td><code>World Tiers</code> · <code>Open Skill Tree</code></td></tr>
+                <tr><td><strong>Tiện ích</strong></td><td>Mở Ba lô / Bản đồ lớn / Tạo Waypoint</td><td><code>B</code> · <code>M</code> · <code>J</code></td><td><code>Backpack</code> · <code>World Map</code></td></tr>
+                <tr><td><strong>Tra cứu</strong></td><td>JEI xem công thức / dùng để chế gì (chỉ khi mở túi <code>E</code>)</td><td><code>R</code> / <code>U</code></td><td><code>JEI</code></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section id="howto-fix">
+          <h2>Cách chỉnh phím &amp; Gỡ trùng phím trong 30 giây</h2>
+          <p class="sec-sub">Server đã cài sẵn mod <strong>Controlling</strong> giúp tìm và lọc phím trùng cực nhanh:</p>
+          <div class="lesson">
+            <div class="lesson-head"><span class="lesson-title">4 bước tự chỉnh phím thuận tay</span><span class="lesson-step">Mod Controlling</span></div>
+            <ol>
+              <li>Vào game bấm <code>ESC</code> → chọn <strong>Tùy chọn (Options)</strong> → <strong>Điều khiển (Controls)</strong> → <strong>Phím tắt (Key Binds)</strong>.</li>
+              <li>Bấm nút <strong><code>Show Conflicts</code></strong> ở góc dưới màn hình: game sẽ lọc ra <strong>chỉ những phím đang bị đè màu đỏ</strong>.</li>
+              <li>Để tìm riêng một mod (ví dụ muốn chuyển nút <code>R</code> của Combat Roll hoặc chỉnh chiêu giáp Cataclysm), gõ tên mod hoặc tên nút vào thanh tìm kiếm (vd: <code>Roll</code>, <code>Cataclysm</code>, <code>Simply Swords</code>, <code>Iron</code>).</li>
+              <li>Bấm vào ô phím muốn đổi rồi ấn phím mới. Nếu muốn <strong>tắt hẳn một nút không dùng tới</strong>, bấm vào ô đó rồi ấn <code>ESC</code> (sẽ thành <em>Chưa gán / Unbound</em>). Bấm <strong>Done</strong> để lưu.</li>
+            </ol>
+          </div>
+        </section>
+
+        <section id="allkeys">
+          <h2>Tra cứu toàn bộ <span id="keyCnt">298</span> phím tắt của mods</h2>
+          <p class="sec-sub">Gõ tên chức năng hoặc tên mod để biết chính xác phím đó thuộc mod nào.</p>
+          <div class="controls">
+            <input id="keySearch" type="search" placeholder="Tìm phím tắt theo tên hoặc tên mod (vd: roll, cataclysm, simplyswords, ars)..." />
+          </div>
+          <div class="grid-3" id="keyGrid"></div>
+          <div style="text-align:center" id="keyMore"></div>
+        </section>
+      </main>
+
+      <footer>ConDanMC RPG · NeoForge 1.21.1 · Chơi tại <code>sur.condanmc.online</code> · <a href="vukhi.html?v=10">Vũ khí &amp; Giáp</a> · <a href="ngoc.html?v=10">23 Gem</a> · <a href="phim.html?v=10">Chỉnh phím</a> · <a href="items.html?v=10">Web JEI</a></footer>
+    </div>
+  </div>
+  <script>
+    var KEYS=[], KEY_LIM=36;
+    function esc(s){ return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+    function renderKeys(){
+      var q=(document.getElementById('keySearch').value||'').trim().toLowerCase();
+      var list=KEYS.filter(function(x){return !q||(x.vi+' '+x.en+' '+x.mod+' '+x.key).toLowerCase().indexOf(q)!==-1;});
+      document.getElementById('keyGrid').innerHTML=list.slice(0,KEY_LIM).map(function(x){
+        return '<div class="data-item"><div class="data-item-top"><span class="data-item-title">'+esc(x.vi)+'</span><span class="data-item-meta">'+esc(x.mod)+'</span></div><div style="margin-top:4px"><code>'+esc(x.key)+'</code>'+(x.en && x.en!==x.vi ? ' <span class="meta">('+esc(x.en)+')</span>' : '')+'</div></div>';
+      }).join('') || '<div class="panel"><p class="meta">Không tìm thấy phím tắt phù hợp.</p></div>';
+      var mk=document.getElementById('keyMore');
+      if(list.length>KEY_LIM){mk.innerHTML='<button class="load-more" id="kM">Hiện thêm ('+(list.length-KEY_LIM)+')</button>';document.getElementById('kM').onclick=function(){KEY_LIM+=60;renderKeys();};} else mk.innerHTML='';
+    }
+    document.getElementById('keySearch').addEventListener('input',function(){KEY_LIM=36;renderKeys();});
+    fetch('wiki_data.json?v=20261229_v=10',{cache:'no-store'}).then(function(r){return r.json();}).then(function(d){
+      KEYS=d.keybinds||[];
+      document.getElementById('keyCnt').textContent=KEYS.length;
+      renderKeys();
+    });
+  </script>
+</body>
+</html>

@@ -3,7 +3,7 @@
   try { saved = localStorage.getItem('condanmc_theme'); } catch (e) {}
   if (saved === 'light') document.documentElement.setAttribute('data-theme', 'light');
 
-  window.CDMC_ASSET_VER = '20261229_v9';
+  window.CDMC_ASSET_VER = '20261229_v10';
   window.CDMC_SPRITE = function (sp, size, meta) {
     var sz = size || 32;
     if (!Array.isArray(sp) || sp.length < 3) {
