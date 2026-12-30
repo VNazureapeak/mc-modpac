@@ -3,7 +3,7 @@
   try { saved = localStorage.getItem('condanmc_theme'); } catch (e) {}
   if (saved === 'light') document.documentElement.setAttribute('data-theme', 'light');
 
-  window.CDMC_ASSET_VER = '20261230_v12';
+  window.CDMC_ASSET_VER = '20261231_v13';
   window.CDMC_SPRITE = function (sp, size, meta) {
     var sz = size || 32;
     if (!Array.isArray(sp) || sp.length < 3) {
@@ -93,5 +93,23 @@
         });
       }
     });
+    // 5. Active scroll-spy highlight for .toc-bar links
+    var tocLinks = Array.prototype.slice.call(document.querySelectorAll('.toc-bar a[href^="#"]'));
+    if (tocLinks.length > 0) {
+      var pairs = tocLinks.map(function (a) {
+        var id = a.getAttribute('href').slice(1);
+        return { a: a, el: document.getElementById(id) };
+      }).filter(function (p) { return !!p.el; });
+      var syncToc = function () {
+        var y = window.scrollY + 120;
+        var active = pairs[0];
+        for (var i = 0; i < pairs.length; i++) {
+          if (pairs[i].el.offsetTop <= y) active = pairs[i];
+        }
+        pairs.forEach(function (p) { p.a.classList.toggle('active', p === active); });
+      };
+      window.addEventListener('scroll', syncToc, { passive: true });
+      syncToc();
+    }
   });
 })();
