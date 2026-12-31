@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>141 Phù phép &amp; Sách Enchant · ConDanMC RPG</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css?v=14" />
+  <script src="ui.js?v=14"></script>
+</head>
+<body>
+  <div class="dash-backdrop" id="dashBackdrop"></div>
+  <div class="app-shell">
+    <aside class="dash-sidebar" id="dashSidebar" aria-label="Menu điều hướng">
+      <a class="side-brand" href="index.html?v=14">
+        <div class="side-brand-title">ConDanMC <span>RPG</span></div>
+        <div class="side-brand-sub">NeoForge 1.21.1 · <code>sur.condanmc.online</code></div>
+      </a>
+      <nav class="side-nav">
+        <div class="side-group">Cẩm nang chính</div>
+        <a class="side-link" href="index.html?v=14"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg><span>Tổng quan</span></a>
+        <a class="side-link" href="phuongan.html?v=14"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg><span>Phương án chiến đấu</span></a>
+        <a class="side-link" href="thegioi.html?v=14"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M3.6 9h16.8M3.6 15h16.8M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg><span>7 Thế giới &amp; Mod</span></a>
+        <a class="side-link" href="quang.html?v=14"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 3h12l4 6-10 12L2 9z"/><path d="M2 9h20M12 21L8.5 9 12 3l3.5 6z"/></svg><span>Khoáng sản &amp; Quặng</span></a>
+        <a class="side-link" href="vukhi.html?v=14"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14.5 17.5 3 6V3h3l11.5 11.5"/><path d="M13 19l6-6"/><path d="M16 16l4 4"/><path d="M19 21l2-2"/></svg><span>Vũ khí &amp; Giáp</span></a>
+        <a class="side-link" href="ban.html?v=14"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg><span>Bàn &amp; Block Chức Năng</span></a>
+        <div class="side-group">Hệ thống chuyên sâu</div>
+        <a class="side-link" href="ngoc.html?v=14"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 19 8.5 16 20 8 20 5 8.5"/></svg><span>Khảm ngọc &amp; 23 Gem</span></a>
+        <a class="side-link active" href="phuphep.html?v=14"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/><path d="M12 6v6M9 9h6"/></svg><span>141 Phù phép (Enchant)</span></a>
+        <a class="side-link" href="nangcap.html?v=14"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 19V5M5 12l7-7 7 7"/></svg><span>Vật phẩm nâng cấp</span></a>
+        <a class="side-link" href="phep.html?v=14"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg><span>Phép thuật</span></a>
+        <a class="side-link" href="trongtrot.html?v=14"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 20h10"/><path d="M10 20c5.5-2.5.8-6.4 3-10"/><path d="M9.5 9.4c1.1.8 1.8 2.2 2.3 3.7-2 .4-3.5.4-4.8-.3-1.2-.6-2.3-1.9-3-4.2 2.8-.5 4.4 0 5.5.8z"/><path d="M14.1 6a7 7 0 0 0-1.1 4c1.9-.1 3.3-.6 4.3-1.4 1-1 1.6-2.3 1.7-4.6-2.7.1-4 1-4.9 2z"/></svg><span>Trồng trọt A–Z</span></a>
+        <a class="side-link" href="kynang.html?v=14"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg><span>Kỹ năng &amp; Nghề</span></a>
+        <a class="side-link" href="phim.html?v=14"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="6" width="20" height="12" rx="2"/><path d="M6 10h.01M10 10h.01M14 10h.01M18 10h.01M8 14h8"/></svg><span>Phím bấm &amp; Trùng phím</span></a>
+        <div class="side-group">Tra cứu</div>
+        <a class="side-link" href="faq.html?v=14"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg><span>Hỏi đáp nhanh</span></a>
+        <a class="side-link" href="items.html?v=14"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg><span>Web JEI (3D &amp; 2D)</span></a>
+      </nav>
+      <div class="side-foot">
+        <button type="button" class="theme-btn" id="themeToggle">Giao diện: Sáng</button>
+      </div>
+    </aside>
+
+    <div class="dash-main">
+      <header class="dash-topbar">
+        <div class="topbar-left">
+          <button type="button" class="menu-toggle" id="menuToggle" aria-label="Mở menu" aria-expanded="false">☰</button>
+          <div class="topbar-titles">
+            <h1>141 Phù phép &amp; Sách Enchant</h1>
+            <p class="top-sub">Giải thích tiếng Việt chuẩn cho toàn bộ phù phép Minecraft 1.21.1 &amp; 20 mod RPG (đồng bộ với VietHoa_ServerRPG.zip)</p>
+          </div>
+        </div>
+        <a class="nav-cta" href="items.html?v=14">Mở Web JEI</a>
+      </header>
+
+      <main class="wrap">
+        <section id="ench-list">
+          <h2>Tra cứu tác dụng từng dòng phù phép</h2>
+          <p class="sec-sub">Toàn bộ 141 dòng phù phép dưới đây đã được gắn mô tả tiếng Việt trực tiếp vào gói tài nguyên <code>VietHoa_ServerRPG.zip</code> (hiện ngay trên tooltip sách phù phép &amp; Thư Viện Phù Phép trong game). Gõ tên tiếng Việt, tiếng Anh hoặc tác dụng để lọc nhanh.</p>
+
+          <div class="seg-tabs" id="enchScope">
+            <button type="button" class="seg-tab active" data-scope="all">Tất cả (<span id="cntAll">141</span>)</button>
+            <button type="button" class="seg-tab" data-scope="mod">Phù phép Mod (<span id="cntMod">99</span>)</button>
+            <button type="button" class="seg-tab" data-scope="vanilla">Minecraft gốc (<span id="cntVan">42</span>)</button>
+          </div>
+
+          <div class="controls">
+            <input id="enchQ" type="search" placeholder="Tìm phù phép (vd: hút máu, chùy, cung, sét, sculk, life_mending)..." />
+            <select id="enchMod"><option value="">Tất cả mod</option></select>
+          </div>
+
+          <p class="sec-sub" id="enchCount" style="margin-bottom:14px">Đang tải danh sách phù phép...</p>
+          <div class="grid-2" id="enchGrid"></div>
+        </section>
+      </main>
+
+      <footer>ConDanMC RPG · NeoForge 1.21.1 · Chơi tại <code>sur.condanmc.online</code> · <a href="vukhi.html?v=14">Vũ khí &amp; Giáp</a> · <a href="ngoc.html?v=14">23 Gem</a> · <a href="phuphep.html?v=14">141 Phù phép</a> · <a href="items.html?v=14">Web JEI</a></footer>
+    </div>
+  </div>
+  <script>
+    var ALL = [], SCOPE = 'all';
+    function esc(s){ return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+    function render(){
+      var q = (document.getElementById('enchQ').value || '').trim().toLowerCase();
+      var m = document.getElementById('enchMod').value;
+      var list = ALL.filter(function(x){
+        if (SCOPE === 'vanilla' && x.mod !== 'minecraft') return false;
+        if (SCOPE === 'mod' && x.mod === 'minecraft') return false;
+        if (m && x.mod !== m) return false;
+        if (!q) return true;
+        return (x.vi + ' ' + x.id + ' ' + x.modLabel + ' ' + x.desc).toLowerCase().indexOf(q) !== -1;
+      });
+      document.getElementById('enchCount').textContent = 'Đang hiển thị ' + list.length + ' / ' + ALL.length + ' dòng phù phép.';
+      document.getElementById('enchGrid').innerHTML = list.map(function(x){
+        return '<div class="data-item">' +
+          '<div class="data-item-top"><span class="data-item-title">' + esc(x.vi) + '</span><span class="data-item-meta">' + esc(x.modLabel) + '</span></div>' +
+          '<div class="data-item-desc" style="margin:6px 0 8px">' + esc(x.desc) + '</div>' +
+          '<div class="ore-foot" style="border-top:1px solid var(--line);padding-top:6px;margin-top:4px"><code>' + esc(x.id) + '</code></div>' +
+        '</div>';
+      }).join('');
+    }
+    document.getElementById('enchScope').addEventListener('click', function(ev){
+      var b = ev.target.closest('.seg-tab'); if (!b) return;
+      SCOPE = b.getAttribute('data-scope');
+      document.querySelectorAll('#enchScope .seg-tab').forEach(function(x){ x.classList.remove('active'); });
+      b.classList.add('active');
+      render();
+    });
+    document.getElementById('enchQ').addEventListener('input', render);
+    document.getElementById('enchMod').addEventListener('change', render);
+    fetch('enchants_data.json?v=14', { cache: 'no-store' }).then(function(r){ return r.json(); }).then(function(d){
+      ALL = d.items || [];
+      var van = ALL.filter(function(x){ return x.mod === 'minecraft'; }).length;
+      document.getElementById('cntAll').textContent = ALL.length;
+      document.getElementById('cntVan').textContent = van;
+      document.getElementById('cntMod').textContent = ALL.length - van;
+      var mods = {};
+      ALL.forEach(function(x){ mods[x.mod] = x.modLabel; });
+      var sel = document.getElementById('enchMod');
+      Object.keys(mods).sort(function(a,b){ return mods[a].localeCompare(mods[b], 'vi'); }).forEach(function(k){
+        var o = document.createElement('option'); o.value = k; o.textContent = mods[k]; sel.appendChild(o);
+      });
+      render();
+    });
+  </script>
+</body>
+</html>
