@@ -1187,8 +1187,8 @@
       ],
       "cat": "templates",
       "mod": "Vanilla",
-      "where_use": "Bàn Rèn (Smithing Table) · Ô đầu tiên",
-      "effect": "Bắt buộc để nâng đồ Kim Cương + Thỏi Netherite → Đồ Netherite."
+      "where_use": "Bàn Rèn (Smithing Table) · Ô đầu tiên (Đồ Kim Cương + Thỏi Netherite)",
+      "effect": "Bắt buộc để nâng đồ Kim Cương → Netherite. Là bước nền để lên hầu hết các bộ giáp Endgame (Ignitium, Cursium, Warden, Annihilator)."
     },
     {
       "id": "deeperdarker:warden_upgrade_smithing_template",
@@ -1201,8 +1201,8 @@
       ],
       "cat": "templates",
       "mod": "Deeper and Darker",
-      "where_use": "Bàn Rèn (Smithing Table) · Ô đầu tiên",
-      "effect": "Nâng Giáp/Công cụ Netherite + Reinforced Echo Shard → Bộ Warden siêu trâu."
+      "where_use": "Bàn Rèn (Smithing Table) · Ô đầu tiên (Đồ Netherite + Mảnh Vỡ Vang Cường Hóa)",
+      "effect": "Bộ giáp & vũ khí cực trâu, chuyên chống chọi quái mạnh và sát thương âm thanh trong Otherside."
     },
     {
       "id": "cataclysm:ignitium_upgrade_smithing_template",
@@ -1215,8 +1215,8 @@
       ],
       "cat": "templates",
       "mod": "L_Ender's Cataclysm",
-      "where_use": "Bàn Rèn (Smithing Table) · Ô đầu tiên",
-      "effect": "Nâng Giáp Netherite + Ignitium Ingot → Bộ Giáp Ignitium của Ignis."
+      "where_use": "Bàn Rèn (Smithing Table) · Ô đầu tiên (Đồ Netherite + Thỏi Ignitium)",
+      "effect": "Mũ: Nhìn xuyên dung nham (Lava Vision) & đánh dấu mục tiêu bùng cháy · Áo: Kết hợp được với Elytra · Quần: Phản xạ ngọn lửa (Flame Reflex) · Giày: Đi trên dung nham (Lava Walker)."
     },
     {
       "id": "cataclysm:cursium_upgrade_smithing_template",
@@ -1229,8 +1229,8 @@
       ],
       "cat": "templates",
       "mod": "L_Ender's Cataclysm",
-      "where_use": "Bàn Rèn (Smithing Table) · Ô đầu tiên",
-      "effect": "Nâng Giáp Netherite + Cursium Ingot → Bộ Giáp Cursium né đòn & cứu mạng."
+      "where_use": "Bàn Rèn (Smithing Table) · Ô đầu tiên (Đồ Netherite + Thỏi Cursium)",
+      "effect": "Mũ: Nhìn xuyên tường làm phát sáng sinh vật (Ghost Vision) · Áo: Hồi sinh khi chết về 5 HP + bất tử 5s (hồi chiêu 6 phút) & kết hợp Elytra · Quần: Né đòn bóng ma (Ghost Dodge)."
     },
     {
       "id": "legendary_monsters:enderitium_upgrade_smithing_template",
@@ -1243,8 +1243,8 @@
       ],
       "cat": "templates",
       "mod": "Legendary Monsters",
-      "where_use": "Bàn Rèn (Smithing Table) · Ô đầu tiên",
-      "effect": "Nâng đồ Netherite + Enderitium Ingot → Vũ khí Endgame The End."
+      "where_use": "Bàn Rèn (Smithing Table) · Ô đầu tiên (Đồ Kim Cương + Thỏi Enderitium)",
+      "effect": "Bộ trang bị & vũ khí chuyên chiến đấu ở The End."
     },
     {
       "id": "aquamirae:abyssal_upgrade_smithing_template",
@@ -1257,8 +1257,8 @@
       ],
       "cat": "templates",
       "mod": "Aquamirae",
-      "where_use": "Bàn Rèn (Smithing Table) · Ô đầu tiên",
-      "effect": "Nâng đồ thành Bộ Giáp Vực Thẳm (Abyssal Armor) chống nước & tăng thủ. Có thể chế tạo từ Bản Mẫu Rèn Khủng Khiếp + Abyssal Amethyst + Ship Graveyard Echo."
+      "where_use": "Bàn Rèn (Smithing Table) · Ô đầu tiên (Giáp Kim Cương + Thạch Anh Tím Vực Thẳm)",
+      "effect": "Nâng thành bộ giáp chuyên đánh nước / lặn sâu, chống nước & tăng thủ cao. Có thể chế tạo từ Bản Mẫu Rèn Khủng Khiếp + Abyssal Amethyst + Ship Graveyard Echo."
     },
     {
       "id": "eternal_starlight:flowglaze_upgrade_smithing_template",
@@ -1271,8 +1271,8 @@
       ],
       "cat": "templates",
       "mod": "Eternal Starlight",
-      "where_use": "Bàn Rèn (Smithing Table) · Ô đầu tiên",
-      "effect": "Nâng trang bị Tinh Không bằng vật liệu Flowglaze / Starfire."
+      "where_use": "Bàn Rèn (Smithing Table) · Ô đầu tiên (Đồ Glacite + Flowglaze)",
+      "effect": "Vũ khí: Đánh liên tiếp vào 1 mục tiêu càng tăng sát thương · Công cụ: Đào quá ngưỡng thời gian phá khối ngay lập tức · Cung: Mũi tên bay càng xa sát thương càng cao · Khiên: Phản đạn khi chặn."
     },
     {
       "id": "aquamirae:terrible_upgrade_smithing_template",
@@ -1285,8 +1285,8 @@
       ],
       "cat": "templates",
       "mod": "Aquamirae",
-      "where_use": "Bàn Rèn (Smithing Table) · Ô đầu tiên",
-      "effect": "Nâng Áo Giáp Sắt + Vây Cá (Fin) → Bộ Giáp Khủng Khiếp (Terrible Armor) giảm sát thương từ quái Mê Cung Băng. Cũng dùng để chế tạo Bản Mẫu Rèn Vực Thẳm (Abyssal)."
+      "where_use": "Bàn Rèn (Smithing Table) · Ô đầu tiên (Áo Giáp Sắt + Vây Cá)",
+      "effect": "Tăng phòng thủ trước quái Mê Cung Băng; hiệu ứng nhiễm Độc lên kẻ tấn công khi mặc bộ. Cũng dùng để chế tạo Bản Mẫu Rèn Vực Thẳm (Abyssal)."
     },
     {
       "id": "apotheosis:iron_upgrade_smithing_template",
@@ -1299,8 +1299,8 @@
       ],
       "cat": "templates",
       "mod": "Apotheosis",
-      "where_use": "Bàn Rèn (Smithing Table) · Ô đầu tiên",
-      "effect": "Nâng Giáp Xích + Thỏi Sắt → Đồ Sắt (giữ nguyên Affix, ngọc khảm & phù phép cũ)."
+      "where_use": "Bàn Rèn (Smithing Table) · Ô đầu tiên (Giáp Xích + Thỏi Sắt)",
+      "effect": "Nâng đồ Giáp Xích → Sắt mà giữ nguyên Affix, ngọc khảm và phù phép cũ. Rất tiện khi nhặt được đồ phẩm cao nhưng phôi thấp."
     },
     {
       "id": "apotheosis:gold_upgrade_smithing_template",
@@ -1313,8 +1313,8 @@
       ],
       "cat": "templates",
       "mod": "Apotheosis",
-      "where_use": "Bàn Rèn (Smithing Table) · Ô đầu tiên",
-      "effect": "Nâng Đồ Sắt + Thỏi Vàng → Đồ Vàng (giữ nguyên Affix, ngọc khảm & phù phép cũ)."
+      "where_use": "Bàn Rèn (Smithing Table) · Ô đầu tiên (Đồ Sắt + Thỏi Vàng)",
+      "effect": "Nâng đồ Sắt → Vàng mà giữ nguyên toàn bộ Affix, ngọc khảm và phù phép cũ."
     },
     {
       "id": "apotheosis:diamond_upgrade_smithing_template",
@@ -1327,8 +1327,8 @@
       ],
       "cat": "templates",
       "mod": "Apotheosis",
-      "where_use": "Bàn Rèn (Smithing Table) · Ô đầu tiên",
-      "effect": "Nâng Đồ Vàng + Kim Cương → Đồ Kim Cương (giữ nguyên Affix, ngọc khảm & phù phép cũ)."
+      "where_use": "Bàn Rèn (Smithing Table) · Ô đầu tiên (Đồ Vàng + Kim Cương)",
+      "effect": "Nâng đồ Vàng → Kim Cương mà giữ nguyên toàn bộ Affix, ngọc khảm và phù phép cũ."
     },
     {
       "id": "deeperdarker:resonarium_upgrade_smithing_template",
@@ -1341,8 +1341,8 @@
       ],
       "cat": "templates",
       "mod": "Deeper and Darker",
-      "where_use": "Bàn Rèn (Smithing Table) · Ô đầu tiên",
-      "effect": "Nâng Đồ Kim Cương + Tấm Resonarium → Bộ Resonarium (bước đệm trong Otherside trước khi lên Warden)."
+      "where_use": "Bàn Rèn (Smithing Table) · Ô đầu tiên (Đồ Sắt/Kim Cương + Tấm Cộng Hưởng)",
+      "effect": "Bộ trang bị bước đệm ở tầng trung Otherside, giúp sống sót tốt hơn trước khi đủ nguyên liệu lên Warden."
     },
     {
       "id": "deep_aether:stormforged_smithing_template",
@@ -1355,8 +1355,8 @@
       ],
       "cat": "templates",
       "mod": "Deep Aether",
-      "where_use": "Bàn Rèn (Smithing Table) · Ô đầu tiên",
-      "effect": "Nâng Bộ Giáp Skyjade → Bộ Giáp Stormforged (tăng sức mạnh & phòng thủ ở Aether)."
+      "where_use": "Bàn Rèn (Smithing Table) · Ô đầu tiên (Giáp Skyjade + nguyên liệu Bão Tố)",
+      "effect": "Nâng sức mạnh & phòng thủ khi thám hiểm Đảo Trời (Aether)."
     },
     {
       "id": "deep_aether:stratus_smithing_template",
@@ -1369,8 +1369,8 @@
       ],
       "cat": "templates",
       "mod": "Deep Aether",
-      "where_use": "Bàn Rèn (Smithing Table) · Ô đầu tiên",
-      "effect": "Nâng Đồ Gravitite + Stratus Ingot → Bộ Trang Bị Stratus (Endgame Aether)."
+      "where_use": "Bàn Rèn (Smithing Table) · Ô đầu tiên (Đồ Gravitite + Thỏi Stratus)",
+      "effect": "Bộ trang bị Endgame của Aether, rất mạnh khi leo tháp và đánh boss trên trời."
     },
     {
       "id": "eternal_starlight:starfire_upgrade_smithing_template",
@@ -1383,8 +1383,8 @@
       ],
       "cat": "templates",
       "mod": "Eternal Starlight",
-      "where_use": "Bàn Rèn (Smithing Table) · Ô đầu tiên",
-      "effect": "Nâng đồ Thermal Springstone / Nỏ thường → Trang bị Hỏa Tinh (Starfire) trong thế giới Tinh Không."
+      "where_use": "Bàn Rèn (Smithing Table) · Ô đầu tiên (Đồ Thermal Springstone + Starfire)",
+      "effect": "Gây hiệu ứng Lửa Tinh Không (Starfire): mục tiêu trúng đòn hoặc chết sẽ lan sát thương sang quái xung quanh."
     },
     {
       "id": "eternal_starlight:pungency_fruit_upgrade_smithing_template",
@@ -1397,8 +1397,8 @@
       ],
       "cat": "templates",
       "mod": "Eternal Starlight",
-      "where_use": "Bàn Rèn (Smithing Table) · Ô đầu tiên",
-      "effect": "Nâng Rìu / Giáo Malarite → Vũ khí Pungency Fruit của Eternal Starlight."
+      "where_use": "Bàn Rèn (Smithing Table) · Ô đầu tiên (Rìu/Giáo Malarite + Quả Cay)",
+      "effect": "Nâng cấp sát thương cận chiến & hiệu ứng vũ khí hệ Eternal Starlight."
     },
     {
       "id": "legendary_monsters:annihilator_upgrade_smithing_template",
@@ -1411,8 +1411,8 @@
       ],
       "cat": "templates",
       "mod": "Legendary Monsters",
-      "where_use": "Bàn Rèn (Smithing Table) · Ô đầu tiên",
-      "effect": "Nâng Giáp Netherite → Bộ Giáp Hủy Diệt (Annihilator Armor) từ Legendary Monsters."
+      "where_use": "Bàn Rèn (Smithing Table) · Ô đầu tiên (Đồ Netherite + Mảnh Cổng Dịch Chuyển)",
+      "effect": "Bộ giáp Hủy Diệt (Annihilator) hạng nặng từ Legendary Monsters."
     },
     {
       "id": "netherexp:pump_charge_upgrade_smithing_template",
@@ -1425,8 +1425,8 @@
       ],
       "cat": "templates",
       "mod": "Nether Expansion",
-      "where_use": "Bàn Rèn (Smithing Table) · Ô đầu tiên",
-      "effect": "Nâng Shotgun Fist → Pump-Charge Shotgun (súng tầm gần nâng cấp ở Nether)."
+      "where_use": "Bàn Rèn (Smithing Table) · Ô đầu tiên (Shotgun Fist + Tia lửa phản bội)",
+      "effect": "Nâng cấp thành Pump-Charge Shotgun — súng tầm gần hỏa lực cao ở Nether."
     },
     {
       "id": "apotheosis:frontier_spawner_upgrade_rune",
