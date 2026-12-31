@@ -57,12 +57,12 @@
 
       <main class="wrap">
         <section>
-          <p class="sec-sub">Giải thích toàn bộ <strong id="upgCnt">41</strong> vật phẩm nâng cấp tiêu biểu chia theo <strong>6 nhóm rõ ràng</strong> (đúng những món bạn thấy khi tìm từ khóa <code>nâng cấp</code> trong Web JEI): gắn ở bàn nào, dùng để làm gì!</p>
+          <p class="sec-sub">Giải thích toàn bộ <strong id="upgCnt">52</strong> vật phẩm nâng cấp tiêu biểu chia theo <strong>6 nhóm rõ ràng</strong> (đúng những món bạn thấy khi tìm từ khóa <code>nâng cấp</code> trong Web JEI): gắn ở bàn nào, dùng để làm gì!</p>
           <div class="controls">
             <input id="upgSearch" type="search" placeholder="Tìm tên vật phẩm nâng cấp hoặc công dụng (vd: ba lô, magnet, lửa, mana, warden, spawner, bay)..." />
           </div>
           <div class="seg-tabs" id="upgTabs">
-            <button class="seg-tab active" data-c="all">Tất cả (41)</button>
+            <button class="seg-tab active" data-c="all">Tất cả (52)</button>
             <button class="seg-tab" data-c="orbs">Quả cầu phép (Arcane Anvil)</button>
             <button class="seg-tab" data-c="backpack">Thẻ Ba Lô (Phím B)</button>
             <button class="seg-tab" data-c="templates">Khuôn Rèn Giáp (Smithing)</button>
@@ -110,7 +110,7 @@
       renderUpgs();
     });
     document.getElementById('upgSearch').addEventListener('input', renderUpgs);
-    fetch('v12_guides_data.json?v=14',{cache:'no-store'}).then(function(r){return r.json();}).then(function(d){
+    fetch('v12_guides_data.json?v=15',{cache:'no-store'}).then(function(r){return r.json();}).then(function(d){
       META=d.meta||{}; UPGS=d.upgrades||[]; renderUpgs();
     });
   </script>
