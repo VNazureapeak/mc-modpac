@@ -9,7 +9,8 @@
     "icons": 13658,
     "icons3d": 4287,
     "icons2d": 9371,
-    "proxies": 1017
+    "proxies": 1017,
+    "upgrades_count": 52
   },
   "builds": [
     {
@@ -1177,7 +1178,7 @@
     },
     {
       "id": "minecraft:netherite_upgrade_smithing_template",
-      "vi": "Mẫu rèn",
+      "vi": "Bản Mẫu Rèn: Nâng Cấp Netherite",
       "en": "Smithing Template",
       "sp": [
         2,
@@ -1191,7 +1192,7 @@
     },
     {
       "id": "deeperdarker:warden_upgrade_smithing_template",
-      "vi": "Mẫu Rèn",
+      "vi": "Bản Mẫu Rèn: Nâng Cấp Warden",
       "en": "Smithing Template",
       "sp": [
         1,
@@ -1205,7 +1206,7 @@
     },
     {
       "id": "cataclysm:ignitium_upgrade_smithing_template",
-      "vi": "Smithing_Template",
+      "vi": "Bản Mẫu Rèn: Nâng Cấp Ignitium",
       "en": "Smithing Template",
       "sp": [
         0,
@@ -1219,7 +1220,7 @@
     },
     {
       "id": "cataclysm:cursium_upgrade_smithing_template",
-      "vi": "Cursium Upgrade Smithing Template",
+      "vi": "Bản Mẫu Rèn: Nâng Cấp Cursium",
       "en": "",
       "sp": [
         0,
@@ -1233,7 +1234,7 @@
     },
     {
       "id": "legendary_monsters:enderitium_upgrade_smithing_template",
-      "vi": "Khuôn rèn",
+      "vi": "Bản Mẫu Rèn: Nâng Cấp Enderitium",
       "en": "Smithing Template",
       "sp": [
         1,
@@ -1247,7 +1248,7 @@
     },
     {
       "id": "aquamirae:abyssal_upgrade_smithing_template",
-      "vi": "Bản Mẫu Rèn",
+      "vi": "Bản Mẫu Rèn: Nâng Cấp Vực Thẳm (Abyssal)",
       "en": "Smithing Template",
       "sp": [
         0,
@@ -1257,11 +1258,11 @@
       "cat": "templates",
       "mod": "Aquamirae",
       "where_use": "Bàn Rèn (Smithing Table) · Ô đầu tiên",
-      "effect": "Nâng đồ thành Bộ Giáp Vực Thẳm (Abyssal Armor) chống nước & tăng thủ."
+      "effect": "Nâng đồ thành Bộ Giáp Vực Thẳm (Abyssal Armor) chống nước & tăng thủ. Có thể chế tạo từ Bản Mẫu Rèn Khủng Khiếp + Abyssal Amethyst + Ship Graveyard Echo."
     },
     {
       "id": "eternal_starlight:flowglaze_upgrade_smithing_template",
-      "vi": "Mẫu rèn",
+      "vi": "Bản Mẫu Rèn: Nâng Cấp Flowglaze",
       "en": "Smithing Template",
       "sp": [
         1,
@@ -1272,6 +1273,160 @@
       "mod": "Eternal Starlight",
       "where_use": "Bàn Rèn (Smithing Table) · Ô đầu tiên",
       "effect": "Nâng trang bị Tinh Không bằng vật liệu Flowglaze / Starfire."
+    },
+    {
+      "id": "aquamirae:terrible_upgrade_smithing_template",
+      "vi": "Bản Mẫu Rèn: Nâng Cấp Khủng Khiếp (Terrible)",
+      "en": "Terrible Upgrade Smithing Template",
+      "sp": [
+        0,
+        38,
+        12
+      ],
+      "cat": "templates",
+      "mod": "Aquamirae",
+      "where_use": "Bàn Rèn (Smithing Table) · Ô đầu tiên",
+      "effect": "Nâng Áo Giáp Sắt + Vây Cá (Fin) → Bộ Giáp Khủng Khiếp (Terrible Armor) giảm sát thương từ quái Mê Cung Băng. Cũng dùng để chế tạo Bản Mẫu Rèn Vực Thẳm (Abyssal)."
+    },
+    {
+      "id": "apotheosis:iron_upgrade_smithing_template",
+      "vi": "Bản Mẫu Rèn: Nâng Cấp Sắt",
+      "en": "Iron Upgrade Smithing Template",
+      "sp": [
+        0,
+        5,
+        10
+      ],
+      "cat": "templates",
+      "mod": "Apotheosis",
+      "where_use": "Bàn Rèn (Smithing Table) · Ô đầu tiên",
+      "effect": "Nâng Giáp Xích + Thỏi Sắt → Đồ Sắt (giữ nguyên Affix, ngọc khảm & phù phép cũ)."
+    },
+    {
+      "id": "apotheosis:gold_upgrade_smithing_template",
+      "vi": "Bản Mẫu Rèn: Nâng Cấp Vàng",
+      "en": "Gold Upgrade Smithing Template",
+      "sp": [
+        0,
+        62,
+        9
+      ],
+      "cat": "templates",
+      "mod": "Apotheosis",
+      "where_use": "Bàn Rèn (Smithing Table) · Ô đầu tiên",
+      "effect": "Nâng Đồ Sắt + Thỏi Vàng → Đồ Vàng (giữ nguyên Affix, ngọc khảm & phù phép cũ)."
+    },
+    {
+      "id": "apotheosis:diamond_upgrade_smithing_template",
+      "vi": "Bản Mẫu Rèn: Nâng Cấp Kim Cương",
+      "en": "Diamond Upgrade Smithing Template",
+      "sp": [
+        0,
+        50,
+        9
+      ],
+      "cat": "templates",
+      "mod": "Apotheosis",
+      "where_use": "Bàn Rèn (Smithing Table) · Ô đầu tiên",
+      "effect": "Nâng Đồ Vàng + Kim Cương → Đồ Kim Cương (giữ nguyên Affix, ngọc khảm & phù phép cũ)."
+    },
+    {
+      "id": "deeperdarker:resonarium_upgrade_smithing_template",
+      "vi": "Bản Mẫu Rèn: Nâng Cấp Resonarium",
+      "en": "Resonarium Upgrade Smithing Template",
+      "sp": [
+        1,
+        22,
+        2
+      ],
+      "cat": "templates",
+      "mod": "Deeper and Darker",
+      "where_use": "Bàn Rèn (Smithing Table) · Ô đầu tiên",
+      "effect": "Nâng Đồ Kim Cương + Tấm Resonarium → Bộ Resonarium (bước đệm trong Otherside trước khi lên Warden)."
+    },
+    {
+      "id": "deep_aether:stormforged_smithing_template",
+      "vi": "Bản Mẫu Rèn: Nâng Cấp Stormforged",
+      "en": "Stormforged Smithing Template",
+      "sp": [
+        0,
+        0,
+        60
+      ],
+      "cat": "templates",
+      "mod": "Deep Aether",
+      "where_use": "Bàn Rèn (Smithing Table) · Ô đầu tiên",
+      "effect": "Nâng Bộ Giáp Skyjade → Bộ Giáp Stormforged (tăng sức mạnh & phòng thủ ở Aether)."
+    },
+    {
+      "id": "deep_aether:stratus_smithing_template",
+      "vi": "Bản Mẫu Rèn: Nâng Cấp Stratus",
+      "en": "Stratus Smithing Template",
+      "sp": [
+        0,
+        2,
+        61
+      ],
+      "cat": "templates",
+      "mod": "Deep Aether",
+      "where_use": "Bàn Rèn (Smithing Table) · Ô đầu tiên",
+      "effect": "Nâng Đồ Gravitite + Stratus Ingot → Bộ Trang Bị Stratus (Endgame Aether)."
+    },
+    {
+      "id": "eternal_starlight:starfire_upgrade_smithing_template",
+      "vi": "Bản Mẫu Rèn: Nâng Cấp Starfire",
+      "en": "Starfire Upgrade Smithing Template",
+      "sp": [
+        1,
+        55,
+        20
+      ],
+      "cat": "templates",
+      "mod": "Eternal Starlight",
+      "where_use": "Bàn Rèn (Smithing Table) · Ô đầu tiên",
+      "effect": "Nâng đồ Thermal Springstone / Nỏ thường → Trang bị Hỏa Tinh (Starfire) trong thế giới Tinh Không."
+    },
+    {
+      "id": "eternal_starlight:pungency_fruit_upgrade_smithing_template",
+      "vi": "Bản Mẫu Rèn: Nâng Cấp Pungency Fruit",
+      "en": "Pungency Fruit Upgrade Smithing Template",
+      "sp": [
+        1,
+        35,
+        18
+      ],
+      "cat": "templates",
+      "mod": "Eternal Starlight",
+      "where_use": "Bàn Rèn (Smithing Table) · Ô đầu tiên",
+      "effect": "Nâng Rìu / Giáo Malarite → Vũ khí Pungency Fruit của Eternal Starlight."
+    },
+    {
+      "id": "legendary_monsters:annihilator_upgrade_smithing_template",
+      "vi": "Bản Mẫu Rèn: Nâng Cấp Annihilator",
+      "en": "Annihilator Upgrade Smithing Template",
+      "sp": [
+        1,
+        12,
+        53
+      ],
+      "cat": "templates",
+      "mod": "Legendary Monsters",
+      "where_use": "Bàn Rèn (Smithing Table) · Ô đầu tiên",
+      "effect": "Nâng Giáp Netherite → Bộ Giáp Hủy Diệt (Annihilator Armor) từ Legendary Monsters."
+    },
+    {
+      "id": "netherexp:pump_charge_upgrade_smithing_template",
+      "vi": "Bản Mẫu Rèn: Nâng Cấp Pump-Charge",
+      "en": "Pump-Charge Upgrade Smithing Template",
+      "sp": [
+        2,
+        43,
+        40
+      ],
+      "cat": "templates",
+      "mod": "Nether Expansion",
+      "where_use": "Bàn Rèn (Smithing Table) · Ô đầu tiên",
+      "effect": "Nâng Shotgun Fist → Pump-Charge Shotgun (súng tầm gần nâng cấp ở Nether)."
     },
     {
       "id": "apotheosis:frontier_spawner_upgrade_rune",
