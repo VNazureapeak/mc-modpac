@@ -110,7 +110,7 @@
       renderUpgs();
     });
     document.getElementById('upgSearch').addEventListener('input', renderUpgs);
-    fetch('v12_guides_data.json?v=15',{cache:'no-store'}).then(function(r){return r.json();}).then(function(d){
+    fetch('v12_guides_data.json?v=16',{cache:'no-store'}).then(function(r){return r.json();}).then(function(d){
       META=d.meta||{}; UPGS=d.upgrades||[]; renderUpgs();
     });
   </script>
